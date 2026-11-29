@@ -2443,3 +2443,72 @@ body.space-background--fallback .hero-page .hero-ship-trigger { display: none; }
   .editorial-project a:focus-visible,.editorial-architecture summary:focus-visible,.contact-links a:focus-visible { outline: 2px solid var(--ion); outline-offset: 5px; }
  }
 }
+/* Desktop reading support inherits the existing journey reveal opacity.
+   Every ellipse fades to transparent before its bounds: no section-wide scrim. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    --reading-shadow: 0 1px 1px #05070a, 1px 0 1px #05070a,
+      -1px 0 1px #05070a, 0 -1px 1px #05070a,
+      0 2px 4px #05070a, 0 0 10px rgb(5 7 10 / 95%);
+    --reading-heading-shadow: 0 2px 2px #05070a, 1px 0 1px #05070a,
+      -1px 0 1px #05070a, 0 -1px 1px #05070a,
+      0 4px 8px #05070a, 0 0 18px rgb(5 7 10 / 90%);
+    --reading-strength: .30;
+    --reading-center: 45%;
+    --editorial-muted: #f5f1e9;
+
+    /* Chronological footage moves the sun under research, education and contact copy. */
+    #toolkit { --reading-strength: .32; --reading-center: 46%; }
+    #projects { --reading-strength: .36; --reading-center: 47%; }
+    #research { --reading-strength: .44; --reading-center: 50%; }
+    #experience { --reading-strength: .46; --reading-center: 52%; }
+    #contact { --reading-strength: .46; --reading-center: 50%; }
+    .chapter-introduction { --reading-strength: .22; --reading-center: 45%; }
+
+    :is(.content-section, .chapter-introduction, .chapter-navigation, .site-header, .cockpit-frame) {
+      text-shadow: var(--reading-shadow);
+    }
+    .content-section :is(p, li), .chapter-introduction p {
+      color: var(--editorial-muted);
+      font-size: clamp(16px, 1.15vw, 18px);
+      font-weight: 500;
+      line-height: 1.75;
+    }
+    :is(.content-section, .chapter-introduction) :is(h1, h2, h3) {
+      color: #fff9ee;
+      font-weight: 600;
+      text-shadow: var(--reading-heading-shadow);
+    }
+    .chapter-introduction h1 { line-height: 1.06; }
+    .chapter-introduction p { line-height: 1.6; }
+    .chapter-introduction .chapter-introduction__role { font-size: clamp(18px, 1.4vw, 24px); }
+    .content-section :is(h4, .section-kicker, .editorial-index, .research-objective),
+    .chapter-introduction .chapter-introduction__eyebrow,
+    .chapter-navigation__identity strong, .chapter-button,
+    .content-section :is(a, summary) { color: #ffd494; font-weight: 600; }
+    .content-section :is(.section-kicker, .experience-date, .content-note, .editorial-index),
+    .chapter-introduction .chapter-introduction__eyebrow { font-size: 13px; line-height: 1.65; }
+    .content-section .technology-stack li { font-size: 14px; line-height: 1.5; }
+    .chapter-navigation :is(span, small, a), .chapter-previous { color: #f5f1e9; font-weight: 500; }
+
+    /* Text-sized ellipses leave artwork visible between reading lines.
+       Isolation contains negative stacking; decoration never participates in hit testing. */
+    .content-section :is(h2, h3, h4, p, li, summary, .contact-links a),
+    .chapter-introduction > :is(h1, p, a), .chapter-navigation__identity {
+      position: relative;
+      isolation: isolate;
+    }
+    .content-section :is(h2, h3, h4, p, li, summary, .contact-links a)::before,
+    .chapter-introduction > :is(h1, p, a)::before, .chapter-navigation__identity::before {
+      content: "";
+      position: absolute;
+      inset: -12px -24px;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(ellipse 45% 50% at var(--reading-center) 50%,
+        rgb(5 7 10 / var(--reading-strength)) 0%,
+        rgb(5 7 10 / calc(var(--reading-strength) * .4)) 55%,
+        rgb(5 7 10 / 0%) 100%);
+    }
+  }
+}

@@ -1,0 +1,7013 @@
+{
+  "method": "Actual decoded-frame screenshot; unmodified native Edge/SwiftShader rendering. For each visible text run sample its first glyph outer left contour (foreground RGB within3), comparing to darkest support within3px, including the tight shadow. WCAG relative luminance calculation. Representative outlined-text samples, not certification of every glyph, antialiased edge or intermediate frame.",
+  "results": [
+    {
+      "width": 1024,
+      "name": "hero",
+      "time": 0,
+      "samples": [
+        {
+          "text": "Full-Stack & AI Developer",
+          "x": 128.34375,
+          "y": 120.5,
+          "left": 40.953125,
+          "top": 112,
+          "width": 174.78125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.62,
+          "pixels": 2,
+          "background": [
+            17,
+            8,
+            12
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Saurabh Pramanik",
+          "x": 119.7421875,
+          "y": 160.4375,
+          "left": 40.953125,
+          "top": 131.4375,
+          "width": 157.578125,
+          "height": 58,
+          "color": "rgb(255, 249, 238)",
+          "size": 44,
+          "weight": 600,
+          "ratio": 18.99,
+          "pixels": 12,
+          "background": [
+            255,
+            249,
+            238
+          ],
+          "target": 3
+        },
+        {
+          "text": "Saurabh Pramanik",
+          "x": 129.640625,
+          "y": 207.0625,
+          "left": 40.953125,
+          "top": 178.0625,
+          "width": 177.375,
+          "height": 58,
+          "color": "rgb(255, 249, 238)",
+          "size": 44,
+          "weight": 600,
+          "ratio": 18.95,
+          "pixels": 30,
+          "background": [
+            11,
+            8,
+            11
+          ],
+          "target": 3
+        },
+        {
+          "text": ".",
+          "x": 222.3359375,
+          "y": 207.0625,
+          "left": 218.328125,
+          "top": 178.0625,
+          "width": 8.015625,
+          "height": 58,
+          "color": "rgb(255, 249, 238)",
+          "size": 44,
+          "weight": 600,
+          "ratio": 19.2,
+          "pixels": 4,
+          "background": [
+            55,
+            25,
+            34
+          ],
+          "target": 3
+        },
+        {
+          "text": "Engineering intelligent experiences.",
+          "x": 188.2109375,
+          "y": 250.1875,
+          "left": 40.953125,
+          "top": 238.6875,
+          "width": 294.515625,
+          "height": 23,
+          "color": "rgb(243, 227, 200)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 16.2,
+          "pixels": 12,
+          "background": [
+            126,
+            117,
+            105
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "I build full-stack applications, intelligent software and reliabl",
+          "x": 223.15625,
+          "y": 283.484375,
+          "left": 40.953125,
+          "top": 273.484375,
+          "width": 364.40625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.02,
+          "pixels": 2,
+          "background": [
+            10,
+            7,
+            9
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "I build full-stack applications, intelligent software and reliabl",
+          "x": 151.7109375,
+          "y": 309.078125,
+          "left": 40.953125,
+          "top": 299.078125,
+          "width": 221.515625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.15,
+          "pixels": 2,
+          "background": [
+            245,
+            241,
+            233
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Begin Expedition",
+          "x": 110.8515625,
+          "y": 358.46875,
+          "left": 55.953125,
+          "top": 349.46875,
+          "width": 109.796875,
+          "height": 18,
+          "color": "rgb(255, 212, 148)",
+          "size": 14,
+          "weight": 600,
+          "ratio": 14.8,
+          "pixels": 4,
+          "background": [
+            61,
+            51,
+            40
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "name": "toolkit",
+      "time": 3.398583,
+      "samples": [
+        {
+          "text": "Tools I build with",
+          "x": 108.5390625,
+          "y": 138.5,
+          "left": 52,
+          "top": 130,
+          "width": 113.078125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.71,
+          "pixels": 1,
+          "background": [
+            141,
+            118,
+            84
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Frontend engineering",
+          "x": 157.8828125,
+          "y": 293.25,
+          "left": 52,
+          "top": 279.75,
+          "width": 211.765625,
+          "height": 27,
+          "color": "rgb(255, 249, 238)",
+          "size": 21,
+          "weight": 600,
+          "ratio": 19.2,
+          "pixels": 14,
+          "background": [
+            156,
+            153,
+            147
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Product interfaces and collaborative editing",
+          "x": 211.6953125,
+          "y": 329,
+          "left": 52,
+          "top": 319,
+          "width": 319.390625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.13,
+          "pixels": 3,
+          "background": [
+            182,
+            180,
+            175
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Backend and databases",
+          "x": 616.9375,
+          "y": 293.25,
+          "left": 498.796875,
+          "top": 279.75,
+          "width": 236.28125,
+          "height": 27,
+          "color": "rgb(255, 249, 238)",
+          "size": 21,
+          "weight": 600,
+          "ratio": 19.12,
+          "pixels": 14,
+          "background": [
+            255,
+            249,
+            238
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "APIs, persistent data and cache-first services",
+          "x": 665.0703125,
+          "y": 329,
+          "left": 498.796875,
+          "top": 319,
+          "width": 332.546875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.74,
+          "pixels": 1,
+          "background": [
+            14,
+            7,
+            9
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "AI and machine learning",
+          "x": 170.0234375,
+          "y": 592.5,
+          "left": 52,
+          "top": 579,
+          "width": 236.046875,
+          "height": 27,
+          "color": "rgb(255, 249, 238)",
+          "size": 21,
+          "weight": 600,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            22,
+            13,
+            15
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Model workflows and retrieval",
+          "x": 162.578125,
+          "y": 628.25,
+          "left": 52,
+          "top": 618.25,
+          "width": 221.15625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            22,
+            14,
+            19
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Systems and developer tools",
+          "x": 641.65625,
+          "y": 592.5,
+          "left": 498.796875,
+          "top": 579,
+          "width": 285.71875,
+          "height": 27,
+          "color": "rgb(255, 249, 238)",
+          "size": 21,
+          "weight": 600,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            41,
+            24,
+            28
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Queues, streaming, collaboration and delivery",
+          "x": 666.84375,
+          "y": 628.25,
+          "left": 498.796875,
+          "top": 618.25,
+          "width": 336.09375,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            30,
+            16,
+            21
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "name": "projects",
+      "time": 7.596833,
+      "samples": [
+        {
+          "text": "Selected work",
+          "x": 395.890625,
+          "y": 138.5,
+          "left": 349.4375,
+          "top": 130,
+          "width": 92.90625,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.43,
+          "pixels": 2,
+          "background": [
+            209,
+            173,
+            122
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Projects",
+          "x": 414.90625,
+          "y": 176.9375,
+          "left": 349.4375,
+          "top": 153.4375,
+          "width": 130.9375,
+          "height": 47,
+          "color": "rgb(255, 249, 238)",
+          "size": 36,
+          "weight": 600,
+          "ratio": 18.17,
+          "pixels": 25,
+          "background": [
+            255,
+            249,
+            238
+          ],
+          "target": 3
+        },
+        {
+          "text": "Selected backend and AI systems work.",
+          "x": 784.7109375,
+          "y": 179.75,
+          "left": 638.875,
+          "top": 169.75,
+          "width": 291.671875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.7,
+          "pixels": 3,
+          "background": [
+            237,
+            233,
+            225
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Support resolution agent",
+          "x": 490.765625,
+          "y": 273.84375,
+          "left": 349.4375,
+          "top": 258.34375,
+          "width": 282.65625,
+          "height": 31,
+          "color": "rgb(255, 249, 238)",
+          "size": 24,
+          "weight": 600,
+          "ratio": 19.12,
+          "pixels": 8,
+          "background": [
+            14,
+            11,
+            11
+          ],
+          "target": 3
+        },
+        {
+          "text": "A support resolution workflow with deterministic policies and hum",
+          "x": 617.203125,
+          "y": 315.34375,
+          "left": 349.4375,
+          "top": 304.34375,
+          "width": 535.53125,
+          "height": 22,
+          "color": "rgb(243, 227, 200)",
+          "size": 17,
+          "weight": 500,
+          "ratio": 15.92,
+          "pixels": 2,
+          "background": [
+            44,
+            23,
+            23
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "A support resolution workflow with deterministic policies and hum",
+          "x": 385.9921875,
+          "y": 345.09375,
+          "left": 349.4375,
+          "top": 334.09375,
+          "width": 73.109375,
+          "height": 22,
+          "color": "rgb(243, 227, 200)",
+          "size": 17,
+          "weight": 500,
+          "ratio": 16.11,
+          "pixels": 2,
+          "background": [
+            70,
+            65,
+            57
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Problem",
+          "x": 374.9375,
+          "y": 388.34375,
+          "left": 349.4375,
+          "top": 379.84375,
+          "width": 51,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 13.9,
+          "pixels": 9,
+          "background": [
+            12,
+            11,
+            9
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Customer support resolution needs policy enforcement and human re",
+          "x": 632.1875,
+          "y": 419.640625,
+          "left": 349.4375,
+          "top": 409.640625,
+          "width": 565.5,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 13.7,
+          "pixels": 5,
+          "background": [
+            219,
+            215,
+            208
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Customer support resolution needs policy enforcement and human re",
+          "x": 397.7890625,
+          "y": 447.640625,
+          "left": 349.4375,
+          "top": 437.640625,
+          "width": 96.703125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 15.85,
+          "pixels": 8,
+          "background": [
+            42,
+            33,
+            21
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Architecture",
+          "x": 387.046875,
+          "y": 489.140625,
+          "left": 349.4375,
+          "top": 480.640625,
+          "width": 75.21875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 13.22,
+          "pixels": 1,
+          "background": [
+            252,
+            209,
+            146
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LangGraph workflow where Gemini decides, Groq classifies and draf",
+          "x": 634.6640625,
+          "y": 520.4375,
+          "left": 349.4375,
+          "top": 510.4375,
+          "width": 570.453125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.07,
+          "pixels": 1,
+          "background": [
+            51,
+            40,
+            42
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LangGraph workflow where Gemini decides, Groq classifies and draf",
+          "x": 614.84375,
+          "y": 548.4375,
+          "left": 349.4375,
+          "top": 538.4375,
+          "width": 530.8125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.75,
+          "pixels": 1,
+          "background": [
+            4,
+            4,
+            9
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LangGraph workflow where Gemini decides, Groq classifies and draf",
+          "x": 378.2890625,
+          "y": 576.4375,
+          "left": 349.4375,
+          "top": 566.4375,
+          "width": 57.703125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.01,
+          "pixels": 1,
+          "background": [
+            234,
+            230,
+            222
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Deterministic policy engine",
+          "x": 468.84375,
+          "y": 622.4375,
+          "left": 369.4375,
+          "top": 612.4375,
+          "width": 198.8125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.65,
+          "pixels": 2,
+          "background": [
+            51,
+            30,
+            24
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Human approval step",
+          "x": 447.6328125,
+          "y": 656.4375,
+          "left": 369.4375,
+          "top": 646.4375,
+          "width": 156.390625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.82,
+          "pixels": 1,
+          "background": [
+            151,
+            149,
+            145
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Offline tests",
+          "x": 414.046875,
+          "y": 690.4375,
+          "left": 369.4375,
+          "top": 680.4375,
+          "width": 89.21875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.09,
+          "pixels": 5,
+          "background": [
+            6,
+            5,
+            9
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "19-ticket eval suite",
+          "x": 439.8125,
+          "y": 724.4375,
+          "left": 369.4375,
+          "top": 714.4375,
+          "width": 140.75,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            88,
+            49,
+            43
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "name": "research",
+      "time": 11.995,
+      "samples": [
+        {
+          "text": "Publication",
+          "x": 120.296875,
+          "y": 138.5,
+          "left": 83.203125,
+          "top": 130,
+          "width": 74.1875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.76,
+          "pixels": 3,
+          "background": [
+            6,
+            6,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Research",
+          "x": 157.8359375,
+          "y": 176.9375,
+          "left": 83.203125,
+          "top": 153.4375,
+          "width": 149.265625,
+          "height": 47,
+          "color": "rgb(255, 249, 238)",
+          "size": 36,
+          "weight": 600,
+          "ratio": 19.1,
+          "pixels": 25,
+          "background": [
+            68,
+            69,
+            67
+          ],
+          "target": 3
+        },
+        {
+          "text": "Cross-stack reproduction of a Quantum Elman Neural Network",
+          "x": 343.9765625,
+          "y": 236.25,
+          "left": 83.203125,
+          "top": 220.75,
+          "width": 521.546875,
+          "height": 31,
+          "color": "rgb(255, 249, 238)",
+          "size": 24,
+          "weight": 600,
+          "ratio": 19.28,
+          "pixels": 13,
+          "background": [
+            22,
+            10,
+            4
+          ],
+          "target": 3
+        },
+        {
+          "text": "Cross-stack reproduction of a Quantum Elman Neural Network",
+          "x": 169.953125,
+          "y": 266.25,
+          "left": 83.203125,
+          "top": 250.75,
+          "width": 173.5,
+          "height": 31,
+          "color": "rgb(255, 249, 238)",
+          "size": 24,
+          "weight": 600,
+          "ratio": 19.06,
+          "pixels": 16,
+          "background": [
+            212,
+            208,
+            199
+          ],
+          "target": 3
+        },
+        {
+          "text": "A cross-stack reproduction for stock closing-price prediction.",
+          "x": 306.4921875,
+          "y": 331.34375,
+          "left": 83.203125,
+          "top": 321.34375,
+          "width": 446.578125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.17,
+          "pixels": 1,
+          "background": [
+            69,
+            39,
+            13
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Accepted at",
+          "x": 126.9140625,
+          "y": 375.34375,
+          "left": 83.203125,
+          "top": 365.34375,
+          "width": 87.421875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.17,
+          "pixels": 1,
+          "background": [
+            245,
+            241,
+            233
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Elsevier ICMLDE 5.0",
+          "x": 248.359375,
+          "y": 375.34375,
+          "left": 174.40625,
+          "top": 365.34375,
+          "width": 147.90625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.11,
+          "pixels": 3,
+          "background": [
+            33,
+            16,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 326.5078125,
+          "y": 375.34375,
+          "left": 322.3125,
+          "top": 365.34375,
+          "width": 8.390625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            136,
+            111,
+            47
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 349.90625,
+          "y": 375.34375,
+          "left": 330.703125,
+          "top": 365.34375,
+          "width": 38.40625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.17,
+          "pixels": 2,
+          "background": [
+            130,
+            128,
+            125
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 225.15625,
+          "y": 489.140625,
+          "left": 83.203125,
+          "top": 479.140625,
+          "width": 283.90625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.64,
+          "pixels": 1,
+          "background": [
+            238,
+            234,
+            226
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 227.8046875,
+          "y": 517.140625,
+          "left": 83.203125,
+          "top": 507.140625,
+          "width": 289.203125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.64,
+          "pixels": 2,
+          "background": [
+            245,
+            241,
+            233
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 252.453125,
+          "y": 545.140625,
+          "left": 83.203125,
+          "top": 535.140625,
+          "width": 338.5,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.7,
+          "pixels": 9,
+          "background": [
+            15,
+            9,
+            5
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 232.9609375,
+          "y": 573.140625,
+          "left": 83.203125,
+          "top": 563.140625,
+          "width": 299.515625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.7,
+          "pixels": 2,
+          "background": [
+            8,
+            6,
+            6
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 175.09375,
+          "y": 601.140625,
+          "left": 83.203125,
+          "top": 591.140625,
+          "width": 183.78125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.85,
+          "pixels": 2,
+          "background": [
+            36,
+            19,
+            11
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Technology",
+          "x": 489.3671875,
+          "y": 457.84375,
+          "left": 455.203125,
+          "top": 449.34375,
+          "width": 68.328125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.07,
+          "pixels": 1,
+          "background": [
+            252,
+            209,
+            146
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Co-authors",
+          "x": 116.8828125,
+          "y": 666.640625,
+          "left": 83.203125,
+          "top": 658.140625,
+          "width": 67.359375,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.51,
+          "pixels": 2,
+          "background": [
+            177,
+            148,
+            104
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Yashraj Jadam, Pavitra Sharma",
+          "x": 197.078125,
+          "y": 697.9375,
+          "left": 83.203125,
+          "top": 687.9375,
+          "width": 227.75,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.15,
+          "pixels": 1,
+          "background": [
+            23,
+            12,
+            6
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Advisor",
+          "x": 478.125,
+          "y": 666.640625,
+          "left": 455.203125,
+          "top": 658.140625,
+          "width": 45.84375,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.41,
+          "pixels": 1,
+          "background": [
+            25,
+            20,
+            17
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Dr. Himanshu Agrawal",
+          "x": 536.3125,
+          "y": 697.9375,
+          "left": 455.203125,
+          "top": 687.9375,
+          "width": 162.21875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.23,
+          "pixels": 7,
+          "background": [
+            204,
+            201,
+            195
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 619.7265625,
+          "y": 697.9375,
+          "left": 617.421875,
+          "top": 687.9375,
+          "width": 4.609375,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            45,
+            24,
+            12
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "JIIT Noida",
+          "x": 493.9921875,
+          "y": 725.9375,
+          "left": 455.203125,
+          "top": 715.9375,
+          "width": 77.578125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            62,
+            29,
+            15
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "name": "experience",
+      "time": 16.193249,
+      "samples": [
+        {
+          "text": "Work and study",
+          "x": 102.7109375,
+          "y": 138.5,
+          "left": 52,
+          "top": 130,
+          "width": 101.421875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.7,
+          "pixels": 1,
+          "background": [
+            197,
+            164,
+            116
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "July 2025",
+          "x": 81.5,
+          "y": 251.25,
+          "left": 52,
+          "top": 242.75,
+          "width": 59,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 18.15,
+          "pixels": 2,
+          "background": [
+            21,
+            12,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "\u2013",
+          "x": 117.890625,
+          "y": 251.25,
+          "left": 111,
+          "top": 242.75,
+          "width": 13.78125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            196,
+            193,
+            189
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "December 2025",
+          "x": 172.515625,
+          "y": 251.25,
+          "left": 124.78125,
+          "top": 242.75,
+          "width": 95.46875,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 18.02,
+          "pixels": 2,
+          "background": [
+            230,
+            226,
+            219
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Backend Developer Intern",
+          "x": 197.2421875,
+          "y": 284.6875,
+          "left": 52,
+          "top": 269.1875,
+          "width": 290.484375,
+          "height": 31,
+          "color": "rgb(255, 249, 238)",
+          "size": 24,
+          "weight": 600,
+          "ratio": 19.32,
+          "pixels": 16,
+          "background": [
+            7,
+            5,
+            6
+          ],
+          "target": 3
+        },
+        {
+          "text": "Unified Mentor Pvt Ltd",
+          "x": 133.6015625,
+          "y": 321.1875,
+          "left": 52,
+          "top": 311.1875,
+          "width": 163.203125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.05,
+          "pixels": 1,
+          "background": [
+            151,
+            149,
+            145
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Built 30+ modular backend components with Node.js and Express.",
+          "x": 281.5625,
+          "y": 367.1875,
+          "left": 72,
+          "top": 357.1875,
+          "width": 419.125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.07,
+          "pixels": 4,
+          "background": [
+            12,
+            7,
+            5
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Built 30+ modular backend components with Node.js and Express.",
+          "x": 103.296875,
+          "y": 395.1875,
+          "left": 72,
+          "top": 385.1875,
+          "width": 62.59375,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.89,
+          "pixels": 4,
+          "background": [
+            9,
+            7,
+            9
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Built and integrated REST APIs with database-backed services; ref",
+          "x": 303.3125,
+          "y": 431.1875,
+          "left": 72,
+          "top": 421.1875,
+          "width": 462.625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.82,
+          "pixels": 4,
+          "background": [
+            219,
+            215,
+            208
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Built and integrated REST APIs with database-backed services; ref",
+          "x": 291.46875,
+          "y": 459.1875,
+          "left": 72,
+          "top": 449.1875,
+          "width": 438.9375,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.57,
+          "pixels": 1,
+          "background": [
+            239,
+            235,
+            227
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Education",
+          "x": 637.609375,
+          "y": 236.25,
+          "left": 580.953125,
+          "top": 220.75,
+          "width": 113.3125,
+          "height": 31,
+          "color": "rgb(255, 249, 238)",
+          "size": 24,
+          "weight": 600,
+          "ratio": 18.42,
+          "pixels": 16,
+          "background": [
+            90,
+            80,
+            68
+          ],
+          "target": 3
+        },
+        {
+          "text": "B.Tech Computer Science",
+          "x": 657.21875,
+          "y": 311.25,
+          "left": 580.953125,
+          "top": 302.75,
+          "width": 152.53125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 13.43,
+          "pixels": 3,
+          "background": [
+            238,
+            197,
+            138
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Jaypee Institute of Information Technology",
+          "x": 738.78125,
+          "y": 343.546875,
+          "left": 580.953125,
+          "top": 333.546875,
+          "width": 315.65625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 16.31,
+          "pixels": 1,
+          "background": [
+            40,
+            33,
+            20
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 898.9140625,
+          "y": 343.546875,
+          "left": 896.609375,
+          "top": 333.546875,
+          "width": 4.609375,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 16.38,
+          "pixels": 2,
+          "background": [
+            81,
+            35,
+            15
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Noida",
+          "x": 602.4140625,
+          "y": 371.546875,
+          "left": 580.953125,
+          "top": 361.546875,
+          "width": 42.921875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 16.45,
+          "pixels": 3,
+          "background": [
+            181,
+            179,
+            173
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2022",
+          "x": 596.5546875,
+          "y": 403.046875,
+          "left": 580.953125,
+          "top": 394.546875,
+          "width": 31.203125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 16.79,
+          "pixels": 1,
+          "background": [
+            103,
+            103,
+            97
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "\u2013",
+          "x": 619.046875,
+          "y": 403.046875,
+          "left": 612.15625,
+          "top": 394.546875,
+          "width": 13.78125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            198,
+            195,
+            189
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 641.5390625,
+          "y": 403.046875,
+          "left": 625.9375,
+          "top": 394.546875,
+          "width": 31.203125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 17.01,
+          "pixels": 1,
+          "background": [
+            100,
+            97,
+            90
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Certifications",
+          "x": 657.40625,
+          "y": 472.484375,
+          "left": 580.953125,
+          "top": 456.984375,
+          "width": 152.90625,
+          "height": 31,
+          "color": "rgb(255, 249, 238)",
+          "size": 24,
+          "weight": 600,
+          "ratio": 16.52,
+          "pixels": 12,
+          "background": [
+            29,
+            26,
+            20
+          ],
+          "target": 3
+        },
+        {
+          "text": "GitHub Foundations",
+          "x": 641.0390625,
+          "y": 547.484375,
+          "left": 580.953125,
+          "top": 538.984375,
+          "width": 120.171875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            224,
+            199,
+            134
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "GitHub",
+          "x": 606.5859375,
+          "y": 579.78125,
+          "left": 580.953125,
+          "top": 569.78125,
+          "width": 51.265625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            221,
+            216,
+            197
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 636.4140625,
+          "y": 579.78125,
+          "left": 632.21875,
+          "top": 569.78125,
+          "width": 8.390625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            226,
+            221,
+            197
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 659.8125,
+          "y": 579.78125,
+          "left": 640.609375,
+          "top": 569.78125,
+          "width": 38.40625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            226,
+            217,
+            181
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Data Analytics with Python",
+          "x": 662.265625,
+          "y": 673.28125,
+          "left": 580.953125,
+          "top": 664.78125,
+          "width": 162.625,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            157,
+            89,
+            36
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "NPTEL, IIT Roorkee",
+          "x": 652.734375,
+          "y": 705.578125,
+          "left": 580.953125,
+          "top": 695.578125,
+          "width": 143.5625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            145,
+            76,
+            31
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 728.7109375,
+          "y": 705.578125,
+          "left": 724.515625,
+          "top": 695.578125,
+          "width": 8.390625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            105,
+            47,
+            19
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 752.109375,
+          "y": 705.578125,
+          "left": 732.90625,
+          "top": 695.578125,
+          "width": 38.40625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            91,
+            37,
+            11
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "name": "contact",
+      "time": 19.991666,
+      "samples": [
+        {
+          "text": "Noida, India",
+          "x": 389.6484375,
+          "y": 261.4375,
+          "left": 349.4375,
+          "top": 252.9375,
+          "width": 80.421875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.6,
+          "pixels": 3,
+          "background": [
+            36,
+            16,
+            6
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Contact",
+          "x": 412.2578125,
+          "y": 299.875,
+          "left": 349.4375,
+          "top": 276.375,
+          "width": 125.640625,
+          "height": 47,
+          "color": "rgb(255, 249, 238)",
+          "size": 36,
+          "weight": 600,
+          "ratio": 18.31,
+          "pixels": 17,
+          "background": [
+            14,
+            8,
+            7
+          ],
+          "target": 3
+        },
+        {
+          "text": "Email",
+          "x": 371.6796875,
+          "y": 423.6875,
+          "left": 349.4375,
+          "top": 412.6875,
+          "width": 44.484375,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 14.6,
+          "pixels": 5,
+          "background": [
+            191,
+            159,
+            112
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "GitHub",
+          "x": 500.15625,
+          "y": 423.6875,
+          "left": 472.375,
+          "top": 412.6875,
+          "width": 55.5625,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 12.36,
+          "pixels": 6,
+          "background": [
+            255,
+            212,
+            148
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LinkedIn",
+          "x": 641.1640625,
+          "y": 423.6875,
+          "left": 606.390625,
+          "top": 412.6875,
+          "width": 69.546875,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 14.43,
+          "pixels": 2,
+          "background": [
+            249,
+            207,
+            144
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "X",
+          "x": 727.9609375,
+          "y": 423.6875,
+          "left": 722.390625,
+          "top": 412.6875,
+          "width": 11.140625,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 14.22,
+          "pixels": 1,
+          "background": [
+            255,
+            212,
+            148
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LeetCode",
+          "x": 817.0859375,
+          "y": 423.6875,
+          "left": 779.984375,
+          "top": 412.6875,
+          "width": 74.203125,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 13.89,
+          "pixels": 11,
+          "background": [
+            142,
+            119,
+            85
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Download resume",
+          "x": 420.6875,
+          "y": 487.875,
+          "left": 349.4375,
+          "top": 476.875,
+          "width": 142.5,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 13.86,
+          "pixels": 3,
+          "background": [
+            255,
+            212,
+            148
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "hero",
+      "time": 0,
+      "samples": [
+        {
+          "text": "Full-Stack & AI Developer",
+          "x": 138.578125,
+          "y": 120.5,
+          "left": 51.1875,
+          "top": 112,
+          "width": 174.78125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.82,
+          "pixels": 2,
+          "background": [
+            9,
+            7,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Saurabh Pramanik",
+          "x": 145.15625,
+          "y": 164.4375,
+          "left": 51.1875,
+          "top": 130.4375,
+          "width": 187.9375,
+          "height": 68,
+          "color": "rgb(255, 249, 238)",
+          "size": 52.48,
+          "weight": 600,
+          "ratio": 19.43,
+          "pixels": 16,
+          "background": [
+            255,
+            249,
+            238
+          ],
+          "target": 3
+        },
+        {
+          "text": "Saurabh Pramanik",
+          "x": 156.96875,
+          "y": 220.0625,
+          "left": 51.1875,
+          "top": 186.0625,
+          "width": 211.5625,
+          "height": 68,
+          "color": "rgb(255, 249, 238)",
+          "size": 52.48,
+          "weight": 600,
+          "ratio": 19.5,
+          "pixels": 36,
+          "background": [
+            9,
+            6,
+            8
+          ],
+          "target": 3
+        },
+        {
+          "text": ".",
+          "x": 267.53125,
+          "y": 220.0625,
+          "left": 262.75,
+          "top": 186.0625,
+          "width": 9.5625,
+          "height": 68,
+          "color": "rgb(255, 249, 238)",
+          "size": 52.48,
+          "weight": 600,
+          "ratio": 19.29,
+          "pixels": 1,
+          "background": [
+            32,
+            16,
+            17
+          ],
+          "target": 3
+        },
+        {
+          "text": "Engineering intelligent experiences.",
+          "x": 198.4453125,
+          "y": 268.1875,
+          "left": 51.1875,
+          "top": 256.6875,
+          "width": 294.515625,
+          "height": 23,
+          "color": "rgb(243, 227, 200)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 16.33,
+          "pixels": 4,
+          "background": [
+            150,
+            140,
+            125
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "I build full-stack applications, intelligent software and reliabl",
+          "x": 233.390625,
+          "y": 301.484375,
+          "left": 51.1875,
+          "top": 291.484375,
+          "width": 364.40625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.15,
+          "pixels": 2,
+          "background": [
+            7,
+            5,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "I build full-stack applications, intelligent software and reliabl",
+          "x": 161.9453125,
+          "y": 327.078125,
+          "left": 51.1875,
+          "top": 317.078125,
+          "width": 221.515625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.19,
+          "pixels": 2,
+          "background": [
+            239,
+            235,
+            227
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Begin Expedition",
+          "x": 121.0859375,
+          "y": 376.46875,
+          "left": 66.1875,
+          "top": 367.46875,
+          "width": 109.796875,
+          "height": 18,
+          "color": "rgb(255, 212, 148)",
+          "size": 14,
+          "weight": 600,
+          "ratio": 14.81,
+          "pixels": 9,
+          "background": [
+            4,
+            4,
+            6
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "toolkit",
+      "time": 3.398272,
+      "samples": [
+        {
+          "text": "Tools I build with",
+          "x": 168.6561279296875,
+          "y": 138.5,
+          "left": 112.1170654296875,
+          "top": 130,
+          "width": 113.078125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.73,
+          "pixels": 1,
+          "background": [
+            123,
+            103,
+            74
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Frontend engineering",
+          "x": 228.2889404296875,
+          "y": 303.171875,
+          "left": 112.1170654296875,
+          "top": 288.171875,
+          "width": 232.34375,
+          "height": 30,
+          "color": "rgb(255, 249, 238)",
+          "size": 23.04,
+          "weight": 600,
+          "ratio": 19.35,
+          "pixels": 16,
+          "background": [
+            33,
+            30,
+            32
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Product interfaces and collaborative editing",
+          "x": 271.8123779296875,
+          "y": 339.96875,
+          "left": 112.1170654296875,
+          "top": 329.96875,
+          "width": 319.390625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.28,
+          "pixels": 2,
+          "background": [
+            210,
+            207,
+            201
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Backend and databases",
+          "x": 803.7342529296875,
+          "y": 303.171875,
+          "left": 674.1170654296875,
+          "top": 288.171875,
+          "width": 259.234375,
+          "height": 30,
+          "color": "rgb(255, 249, 238)",
+          "size": 23.04,
+          "weight": 600,
+          "ratio": 17.9,
+          "pixels": 6,
+          "background": [
+            231,
+            225,
+            215
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "APIs, persistent data and cache-first services",
+          "x": 840.3905029296875,
+          "y": 339.96875,
+          "left": 674.1170654296875,
+          "top": 329.96875,
+          "width": 332.546875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.76,
+          "pixels": 1,
+          "background": [
+            31,
+            23,
+            22
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "AI and machine learning",
+          "x": 241.6092529296875,
+          "y": 604.96875,
+          "left": 112.1170654296875,
+          "top": 589.96875,
+          "width": 258.984375,
+          "height": 30,
+          "color": "rgb(255, 249, 238)",
+          "size": 23.04,
+          "weight": 600,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            22,
+            14,
+            16
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Model workflows and retrieval",
+          "x": 222.6951904296875,
+          "y": 641.765625,
+          "left": 112.1170654296875,
+          "top": 631.765625,
+          "width": 221.15625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            23,
+            15,
+            17
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Systems and developer tools",
+          "x": 830.8514404296875,
+          "y": 604.96875,
+          "left": 674.1170654296875,
+          "top": 589.96875,
+          "width": 313.46875,
+          "height": 30,
+          "color": "rgb(255, 249, 238)",
+          "size": 23.04,
+          "weight": 600,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            28,
+            15,
+            25
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Queues, streaming, collaboration and delivery",
+          "x": 842.1639404296875,
+          "y": 641.765625,
+          "left": 674.1170654296875,
+          "top": 631.765625,
+          "width": 336.09375,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            29,
+            16,
+            23
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "projects",
+      "time": 7.597034,
+      "samples": [
+        {
+          "text": "Selected work",
+          "x": 475.19140625,
+          "y": 138.5,
+          "left": 428.73828125,
+          "top": 130,
+          "width": 92.90625,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.64,
+          "pixels": 2,
+          "background": [
+            247,
+            205,
+            143
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Projects",
+          "x": 507.88671875,
+          "y": 181.4375,
+          "left": 428.73828125,
+          "top": 153.4375,
+          "width": 158.296875,
+          "height": 56,
+          "color": "rgb(255, 249, 238)",
+          "size": 43.52,
+          "weight": 600,
+          "ratio": 18.49,
+          "pixels": 30,
+          "background": [
+            255,
+            249,
+            238
+          ],
+          "target": 3
+        },
+        {
+          "text": "Selected backend and AI systems work.",
+          "x": 1025.29296875,
+          "y": 188.171875,
+          "left": 879.45703125,
+          "top": 178.171875,
+          "width": 291.671875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.93,
+          "pixels": 4,
+          "background": [
+            181,
+            178,
+            174
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Support resolution agent",
+          "x": 579.48828125,
+          "y": 283.265625,
+          "left": 428.73828125,
+          "top": 266.765625,
+          "width": 301.5,
+          "height": 33,
+          "color": "rgb(255, 249, 238)",
+          "size": 25.6,
+          "weight": 600,
+          "ratio": 19.04,
+          "pixels": 8,
+          "background": [
+            19,
+            12,
+            11
+          ],
+          "target": 3
+        },
+        {
+          "text": "A support resolution workflow with deterministic policies and hum",
+          "x": 735.05859375,
+          "y": 325.75,
+          "left": 428.73828125,
+          "top": 314.75,
+          "width": 612.640625,
+          "height": 22,
+          "color": "rgb(243, 227, 200)",
+          "size": 17,
+          "weight": 500,
+          "ratio": 15.99,
+          "pixels": 2,
+          "background": [
+            59,
+            55,
+            51
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Problem",
+          "x": 454.23828125,
+          "y": 369,
+          "left": 428.73828125,
+          "top": 360.5,
+          "width": 51,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.63,
+          "pixels": 2,
+          "background": [
+            137,
+            114,
+            81
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Customer support resolution needs policy enforcement and human re",
+          "x": 761.72265625,
+          "y": 400.296875,
+          "left": 428.73828125,
+          "top": 390.296875,
+          "width": 665.96875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 15.12,
+          "pixels": 1,
+          "background": [
+            19,
+            16,
+            19
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Architecture",
+          "x": 466.34765625,
+          "y": 441.796875,
+          "left": 428.73828125,
+          "top": 433.296875,
+          "width": 75.21875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 13.8,
+          "pixels": 1,
+          "background": [
+            242,
+            201,
+            140
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LangGraph workflow where Gemini decides, Groq classifies and draf",
+          "x": 770.64453125,
+          "y": 473.09375,
+          "left": 428.73828125,
+          "top": 463.09375,
+          "width": 683.8125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.24,
+          "pixels": 1,
+          "background": [
+            8,
+            8,
+            11
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LangGraph workflow where Gemini decides, Groq classifies and draf",
+          "x": 668.20703125,
+          "y": 501.09375,
+          "left": 428.73828125,
+          "top": 491.09375,
+          "width": 478.9375,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 15.6,
+          "pixels": 2,
+          "background": [
+            22,
+            16,
+            16
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Deterministic policy engine",
+          "x": 548.14453125,
+          "y": 547.09375,
+          "left": 448.73828125,
+          "top": 537.09375,
+          "width": 198.8125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 15.44,
+          "pixels": 2,
+          "background": [
+            66,
+            40,
+            24
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Human approval step",
+          "x": 526.93359375,
+          "y": 581.09375,
+          "left": 448.73828125,
+          "top": 571.09375,
+          "width": 156.390625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 16.74,
+          "pixels": 1,
+          "background": [
+            219,
+            215,
+            208
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Offline tests",
+          "x": 493.34765625,
+          "y": 615.09375,
+          "left": 448.73828125,
+          "top": 605.09375,
+          "width": 89.21875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.42,
+          "pixels": 2,
+          "background": [
+            7,
+            8,
+            8
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "19-ticket eval suite",
+          "x": 519.11328125,
+          "y": 649.09375,
+          "left": 448.73828125,
+          "top": 639.09375,
+          "width": 140.75,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.08,
+          "pixels": 1,
+          "background": [
+            28,
+            23,
+            22
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "research",
+      "time": 11.994798,
+      "samples": [
+        {
+          "text": "Publication",
+          "x": 133.15234375,
+          "y": 138.5,
+          "left": 96.05859375,
+          "top": 130,
+          "width": 74.1875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.6,
+          "pixels": 2,
+          "background": [
+            13,
+            11,
+            11
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Research",
+          "x": 186.27734375,
+          "y": 181.4375,
+          "left": 96.05859375,
+          "top": 153.4375,
+          "width": 180.4375,
+          "height": 56,
+          "color": "rgb(255, 249, 238)",
+          "size": 43.52,
+          "weight": 600,
+          "ratio": 19.18,
+          "pixels": 30,
+          "background": [
+            176,
+            172,
+            166
+          ],
+          "target": 3
+        },
+        {
+          "text": "Cross-stack reproduction of a Quantum Elman Neural Network",
+          "x": 416.55078125,
+          "y": 245.671875,
+          "left": 96.05859375,
+          "top": 229.171875,
+          "width": 640.984375,
+          "height": 33,
+          "color": "rgb(255, 249, 238)",
+          "size": 25.6,
+          "weight": 600,
+          "ratio": 19.16,
+          "pixels": 14,
+          "background": [
+            18,
+            14,
+            14
+          ],
+          "target": 3
+        },
+        {
+          "text": "Cross-stack reproduction of a Quantum Elman Neural Network",
+          "x": 146.26171875,
+          "y": 277.65625,
+          "left": 96.05859375,
+          "top": 261.15625,
+          "width": 100.40625,
+          "height": 33,
+          "color": "rgb(255, 249, 238)",
+          "size": 25.6,
+          "weight": 600,
+          "ratio": 18.94,
+          "pixels": 18,
+          "background": [
+            250,
+            244,
+            233
+          ],
+          "target": 3
+        },
+        {
+          "text": "A cross-stack reproduction for stock closing-price prediction.",
+          "x": 319.34765625,
+          "y": 343.734375,
+          "left": 96.05859375,
+          "top": 333.734375,
+          "width": 446.578125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.02,
+          "pixels": 1,
+          "background": [
+            31,
+            16,
+            8
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Accepted at",
+          "x": 139.76953125,
+          "y": 387.734375,
+          "left": 96.05859375,
+          "top": 377.734375,
+          "width": 87.421875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.99,
+          "pixels": 1,
+          "background": [
+            216,
+            212,
+            206
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Elsevier ICMLDE 5.0",
+          "x": 261.21484375,
+          "y": 387.734375,
+          "left": 187.26171875,
+          "top": 377.734375,
+          "width": 147.90625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.07,
+          "pixels": 3,
+          "background": [
+            16,
+            8,
+            6
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 339.36328125,
+          "y": 387.734375,
+          "left": 335.16796875,
+          "top": 377.734375,
+          "width": 8.390625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            70,
+            36,
+            14
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 362.76171875,
+          "y": 387.734375,
+          "left": 343.55859375,
+          "top": 377.734375,
+          "width": 38.40625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.85,
+          "pixels": 1,
+          "background": [
+            135,
+            132,
+            128
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 272.92578125,
+          "y": 501.53125,
+          "left": 96.05859375,
+          "top": 491.53125,
+          "width": 353.734375,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.89,
+          "pixels": 1,
+          "background": [
+            228,
+            224,
+            217
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 315.86328125,
+          "y": 529.53125,
+          "left": 96.05859375,
+          "top": 519.53125,
+          "width": 439.609375,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.15,
+          "pixels": 1,
+          "background": [
+            26,
+            15,
+            9
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 306.83203125,
+          "y": 557.53125,
+          "left": 96.05859375,
+          "top": 547.53125,
+          "width": 421.546875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.15,
+          "pixels": 1,
+          "background": [
+            100,
+            99,
+            98
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 187.94921875,
+          "y": 585.53125,
+          "left": 96.05859375,
+          "top": 575.53125,
+          "width": 183.78125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.04,
+          "pixels": 1,
+          "background": [
+            27,
+            19,
+            17
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Technology",
+          "x": 603.22265625,
+          "y": 470.234375,
+          "left": 569.05859375,
+          "top": 461.734375,
+          "width": 68.328125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 13.89,
+          "pixels": 1,
+          "background": [
+            242,
+            200,
+            140
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Co-authors",
+          "x": 129.73828125,
+          "y": 651.03125,
+          "left": 96.05859375,
+          "top": 642.53125,
+          "width": 67.359375,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.62,
+          "pixels": 2,
+          "background": [
+            194,
+            161,
+            113
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Yashraj Jadam, Pavitra Sharma",
+          "x": 209.93359375,
+          "y": 682.328125,
+          "left": 96.05859375,
+          "top": 672.328125,
+          "width": 227.75,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.09,
+          "pixels": 1,
+          "background": [
+            20,
+            10,
+            5
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Advisor",
+          "x": 591.98046875,
+          "y": 651.03125,
+          "left": 569.05859375,
+          "top": 642.53125,
+          "width": 45.84375,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.41,
+          "pixels": 1,
+          "background": [
+            162,
+            134,
+            96
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Dr. Himanshu Agrawal",
+          "x": 650.16796875,
+          "y": 682.328125,
+          "left": 569.05859375,
+          "top": 672.328125,
+          "width": 162.21875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.17,
+          "pixels": 2,
+          "background": [
+            192,
+            188,
+            183
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 735.47265625,
+          "y": 682.328125,
+          "left": 731.27734375,
+          "top": 672.328125,
+          "width": 8.390625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            38,
+            22,
+            10
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "JIIT Noida",
+          "x": 778.45703125,
+          "y": 682.328125,
+          "left": 739.66796875,
+          "top": 672.328125,
+          "width": 77.578125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.67,
+          "pixels": 2,
+          "background": [
+            87,
+            86,
+            84
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "experience",
+      "time": 16.193597,
+      "samples": [
+        {
+          "text": "Work and study",
+          "x": 162.59375,
+          "y": 138.5,
+          "left": 111.8828125,
+          "top": 130,
+          "width": 101.421875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.62,
+          "pixels": 1,
+          "background": [
+            200,
+            166,
+            117
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "July 2025",
+          "x": 141.3828125,
+          "y": 259.671875,
+          "left": 111.8828125,
+          "top": 251.171875,
+          "width": 59,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 17.93,
+          "pixels": 2,
+          "background": [
+            21,
+            11,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "\u2013",
+          "x": 177.7734375,
+          "y": 259.671875,
+          "left": 170.8828125,
+          "top": 251.171875,
+          "width": 13.78125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            196,
+            193,
+            188
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "December 2025",
+          "x": 232.3984375,
+          "y": 259.671875,
+          "left": 184.6640625,
+          "top": 251.171875,
+          "width": 95.46875,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 18.15,
+          "pixels": 2,
+          "background": [
+            221,
+            217,
+            210
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Backend Developer Intern",
+          "x": 266.8046875,
+          "y": 294.109375,
+          "left": 111.8828125,
+          "top": 277.609375,
+          "width": 309.84375,
+          "height": 33,
+          "color": "rgb(255, 249, 238)",
+          "size": 25.6,
+          "weight": 600,
+          "ratio": 19.44,
+          "pixels": 18,
+          "background": [
+            7,
+            6,
+            6
+          ],
+          "target": 3
+        },
+        {
+          "text": "Unified Mentor Pvt Ltd",
+          "x": 193.484375,
+          "y": 331.59375,
+          "left": 111.8828125,
+          "top": 321.59375,
+          "width": 163.203125,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.13,
+          "pixels": 1,
+          "background": [
+            152,
+            151,
+            146
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Built 30+ modular backend components with Node.js and Express.",
+          "x": 374.625,
+          "y": 377.59375,
+          "left": 131.8828125,
+          "top": 367.59375,
+          "width": 485.484375,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.06,
+          "pixels": 3,
+          "background": [
+            23,
+            21,
+            20
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Built and integrated REST APIs with database-backed services; ref",
+          "x": 431.3828125,
+          "y": 413.59375,
+          "left": 131.8828125,
+          "top": 403.59375,
+          "width": 599,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.12,
+          "pixels": 3,
+          "background": [
+            99,
+            98,
+            96
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Built and integrated REST APIs with database-backed services; ref",
+          "x": 285.03125,
+          "y": 441.59375,
+          "left": 131.8828125,
+          "top": 431.59375,
+          "width": 306.296875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 18.18,
+          "pixels": 2,
+          "background": [
+            244,
+            240,
+            232
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Education",
+          "x": 839.5,
+          "y": 245.671875,
+          "left": 779.0703125,
+          "top": 229.171875,
+          "width": 120.859375,
+          "height": 33,
+          "color": "rgb(255, 249, 238)",
+          "size": 25.6,
+          "weight": 600,
+          "ratio": 16.83,
+          "pixels": 18,
+          "background": [
+            76,
+            57,
+            46
+          ],
+          "target": 3
+        },
+        {
+          "text": "B.Tech Computer Science",
+          "x": 855.3359375,
+          "y": 321.65625,
+          "left": 779.0703125,
+          "top": 313.15625,
+          "width": 152.53125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 12.74,
+          "pixels": 3,
+          "background": [
+            248,
+            206,
+            144
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Jaypee Institute of Information Technology",
+          "x": 936.8984375,
+          "y": 353.953125,
+          "left": 779.0703125,
+          "top": 343.953125,
+          "width": 315.65625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 12.63,
+          "pixels": 2,
+          "background": [
+            64,
+            57,
+            53
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 1098.921875,
+          "y": 353.953125,
+          "left": 1094.7265625,
+          "top": 343.953125,
+          "width": 8.390625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            49,
+            22,
+            10
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Noida",
+          "x": 1124.578125,
+          "y": 353.953125,
+          "left": 1103.1171875,
+          "top": 343.953125,
+          "width": 42.921875,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": 17.01,
+          "pixels": 3,
+          "background": [
+            100,
+            98,
+            96
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2022",
+          "x": 794.671875,
+          "y": 385.453125,
+          "left": 779.0703125,
+          "top": 376.953125,
+          "width": 31.203125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 17.38,
+          "pixels": 1,
+          "background": [
+            129,
+            121,
+            115
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "\u2013",
+          "x": 817.1640625,
+          "y": 385.453125,
+          "left": 810.2734375,
+          "top": 376.953125,
+          "width": 13.78125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            198,
+            194,
+            188
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 839.65625,
+          "y": 385.453125,
+          "left": 824.0546875,
+          "top": 376.953125,
+          "width": 31.203125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 16.79,
+          "pixels": 1,
+          "background": [
+            130,
+            127,
+            121
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Certifications",
+          "x": 860.625,
+          "y": 455.890625,
+          "left": 779.0703125,
+          "top": 439.390625,
+          "width": 163.109375,
+          "height": 33,
+          "color": "rgb(255, 249, 238)",
+          "size": 25.6,
+          "weight": 600,
+          "ratio": 8.14,
+          "pixels": 14,
+          "background": [
+            40,
+            33,
+            22
+          ],
+          "target": 3
+        },
+        {
+          "text": "GitHub Foundations",
+          "x": 839.15625,
+          "y": 531.875,
+          "left": 779.0703125,
+          "top": 523.375,
+          "width": 120.171875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 10.94,
+          "pixels": 1,
+          "background": [
+            155,
+            99,
+            28
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "GitHub",
+          "x": 804.703125,
+          "y": 564.171875,
+          "left": 779.0703125,
+          "top": 554.171875,
+          "width": 51.265625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            226,
+            219,
+            200
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 834.53125,
+          "y": 564.171875,
+          "left": 830.3359375,
+          "top": 554.171875,
+          "width": 8.390625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            213,
+            154,
+            55
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 857.9296875,
+          "y": 564.171875,
+          "left": 838.7265625,
+          "top": 554.171875,
+          "width": 38.40625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            189,
+            112,
+            30
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Data Analytics with Python",
+          "x": 860.3828125,
+          "y": 657.671875,
+          "left": 779.0703125,
+          "top": 649.171875,
+          "width": 162.625,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            149,
+            75,
+            23
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "NPTEL, IIT Roorkee",
+          "x": 850.8515625,
+          "y": 689.96875,
+          "left": 779.0703125,
+          "top": 679.96875,
+          "width": 143.5625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            115,
+            52,
+            20
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 926.828125,
+          "y": 689.96875,
+          "left": 922.6328125,
+          "top": 679.96875,
+          "width": 8.390625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            85,
+            36,
+            14
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 950.2265625,
+          "y": 689.96875,
+          "left": 931.0234375,
+          "top": 679.96875,
+          "width": 38.40625,
+          "height": 20,
+          "color": "rgb(245, 241, 233)",
+          "size": 16,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            74,
+            32,
+            13
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "contact",
+      "time": 19.991666,
+      "samples": [
+        {
+          "text": "Noida, India",
+          "x": 469.0078125,
+          "y": 289.3125,
+          "left": 428.796875,
+          "top": 280.8125,
+          "width": 80.421875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.59,
+          "pixels": 1,
+          "background": [
+            46,
+            20,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Contact",
+          "x": 504.7421875,
+          "y": 332.25,
+          "left": 428.796875,
+          "top": 304.25,
+          "width": 151.890625,
+          "height": 56,
+          "color": "rgb(255, 249, 238)",
+          "size": 43.52,
+          "weight": 600,
+          "ratio": 18.45,
+          "pixels": 21,
+          "background": [
+            19,
+            10,
+            6
+          ],
+          "target": 3
+        },
+        {
+          "text": "Email",
+          "x": 451.0390625,
+          "y": 459.984375,
+          "left": 428.796875,
+          "top": 448.984375,
+          "width": 44.484375,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 14.67,
+          "pixels": 11,
+          "background": [
+            255,
+            212,
+            148
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "GitHub",
+          "x": 579.515625,
+          "y": 459.984375,
+          "left": 551.734375,
+          "top": 448.984375,
+          "width": 55.5625,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 13.13,
+          "pixels": 2,
+          "background": [
+            255,
+            212,
+            148
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LinkedIn",
+          "x": 720.5234375,
+          "y": 459.984375,
+          "left": 685.75,
+          "top": 448.984375,
+          "width": 69.546875,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 12.62,
+          "pixels": 11,
+          "background": [
+            255,
+            212,
+            148
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "X",
+          "x": 807.3203125,
+          "y": 459.984375,
+          "left": 801.75,
+          "top": 448.984375,
+          "width": 11.140625,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 13.3,
+          "pixels": 1,
+          "background": [
+            255,
+            212,
+            148
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LeetCode",
+          "x": 896.4453125,
+          "y": 459.984375,
+          "left": 859.34375,
+          "top": 448.984375,
+          "width": 74.203125,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 11.63,
+          "pixels": 11,
+          "background": [
+            207,
+            173,
+            121
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Download resume",
+          "x": 1051.25,
+          "y": 459.984375,
+          "left": 980,
+          "top": 448.984375,
+          "width": 142.5,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 14.4,
+          "pixels": 11,
+          "background": [
+            255,
+            212,
+            148
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "hero",
+      "time": 0,
+      "samples": [
+        {
+          "text": "Full-Stack & AI Developer",
+          "x": 144.984375,
+          "y": 120.5,
+          "left": 57.59375,
+          "top": 112,
+          "width": 174.78125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.81,
+          "pixels": 9,
+          "background": [
+            8,
+            6,
+            6
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Saurabh Pramanik",
+          "x": 163.3125,
+          "y": 167.9375,
+          "left": 57.59375,
+          "top": 129.4375,
+          "width": 211.4375,
+          "height": 77,
+          "color": "rgb(255, 249, 238)",
+          "size": 59.04,
+          "weight": 600,
+          "ratio": 19.55,
+          "pixels": 5,
+          "background": [
+            255,
+            249,
+            238
+          ],
+          "target": 3
+        },
+        {
+          "text": "Saurabh Pramanik",
+          "x": 176.59375,
+          "y": 230.515625,
+          "left": 57.59375,
+          "top": 192.015625,
+          "width": 238,
+          "height": 77,
+          "color": "rgb(255, 249, 238)",
+          "size": 59.04,
+          "weight": 600,
+          "ratio": 19.56,
+          "pixels": 41,
+          "background": [
+            4,
+            4,
+            7
+          ],
+          "target": 3
+        },
+        {
+          "text": ".",
+          "x": 300.96875,
+          "y": 230.515625,
+          "left": 295.59375,
+          "top": 192.015625,
+          "width": 10.75,
+          "height": 77,
+          "color": "rgb(255, 249, 238)",
+          "size": 59.04,
+          "weight": 600,
+          "ratio": 19.01,
+          "pixels": 1,
+          "background": [
+            40,
+            20,
+            21
+          ],
+          "target": 3
+        },
+        {
+          "text": "Engineering intelligent experiences.",
+          "x": 222.515625,
+          "y": 284.09375,
+          "left": 57.59375,
+          "top": 270.59375,
+          "width": 329.84375,
+          "height": 27,
+          "color": "rgb(243, 227, 200)",
+          "size": 20.16,
+          "weight": 500,
+          "ratio": 16.29,
+          "pixels": 14,
+          "background": [
+            180,
+            168,
+            149
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "I build full-stack applications, intelligent software and reliabl",
+          "x": 246.1796875,
+          "y": 319.84375,
+          "left": 57.59375,
+          "top": 308.84375,
+          "width": 377.171875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.33,
+          "pixels": 1,
+          "background": [
+            6,
+            6,
+            9
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "I build full-stack applications, intelligent software and reliabl",
+          "x": 172.234375,
+          "y": 346.34375,
+          "left": 57.59375,
+          "top": 335.34375,
+          "width": 229.28125,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.3,
+          "pixels": 2,
+          "background": [
+            232,
+            228,
+            221
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Begin Expedition",
+          "x": 127.4921875,
+          "y": 395.640625,
+          "left": 72.59375,
+          "top": 386.640625,
+          "width": 109.796875,
+          "height": 18,
+          "color": "rgb(255, 212, 148)",
+          "size": 14,
+          "weight": 600,
+          "ratio": 14.78,
+          "pixels": 1,
+          "background": [
+            18,
+            12,
+            13
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "toolkit",
+      "time": 3.398928,
+      "samples": [
+        {
+          "text": "Tools I build with",
+          "x": 248.4205322265625,
+          "y": 138.5,
+          "left": 191.8814697265625,
+          "top": 130,
+          "width": 113.078125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.71,
+          "pixels": 1,
+          "background": [
+            148,
+            123,
+            88
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Frontend engineering",
+          "x": 322.5767822265625,
+          "y": 312.234375,
+          "left": 191.8814697265625,
+          "top": 295.234375,
+          "width": 261.390625,
+          "height": 34,
+          "color": "rgb(255, 249, 238)",
+          "size": 25.92,
+          "weight": 600,
+          "ratio": 19.34,
+          "pixels": 18,
+          "background": [
+            91,
+            88,
+            86
+          ],
+          "target": 3
+        },
+        {
+          "text": "Product interfaces and collaborative editing",
+          "x": 357.1705322265625,
+          "y": 350.625,
+          "left": 191.8814697265625,
+          "top": 339.625,
+          "width": 330.578125,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.28,
+          "pixels": 2,
+          "background": [
+            153,
+            152,
+            146
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Backend and databases",
+          "x": 963.7017822265625,
+          "y": 312.234375,
+          "left": 817.8814697265625,
+          "top": 295.234375,
+          "width": 291.640625,
+          "height": 34,
+          "color": "rgb(255, 249, 238)",
+          "size": 25.92,
+          "weight": 600,
+          "ratio": 18.28,
+          "pixels": 18,
+          "background": [
+            248,
+            243,
+            232
+          ],
+          "target": 3
+        },
+        {
+          "text": "APIs, persistent data and cache-first services",
+          "x": 989.9674072265625,
+          "y": 350.625,
+          "left": 817.8814697265625,
+          "top": 339.625,
+          "width": 344.171875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 17.73,
+          "pixels": 1,
+          "background": [
+            142,
+            138,
+            136
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "AI and machine learning",
+          "x": 337.5533447265625,
+          "y": 531.609375,
+          "left": 191.8814697265625,
+          "top": 514.609375,
+          "width": 291.34375,
+          "height": 34,
+          "color": "rgb(255, 249, 238)",
+          "size": 25.92,
+          "weight": 600,
+          "ratio": 18.76,
+          "pixels": 2,
+          "background": [
+            23,
+            14,
+            16
+          ],
+          "target": 3
+        },
+        {
+          "text": "Model workflows and retrieval",
+          "x": 306.3345947265625,
+          "y": 570,
+          "left": 191.8814697265625,
+          "top": 559,
+          "width": 228.90625,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            21,
+            14,
+            15
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Systems and developer tools",
+          "x": 994.2095947265625,
+          "y": 531.609375,
+          "left": 817.8814697265625,
+          "top": 514.609375,
+          "width": 352.65625,
+          "height": 34,
+          "color": "rgb(255, 249, 238)",
+          "size": 25.92,
+          "weight": 600,
+          "ratio": 19.04,
+          "pixels": 3,
+          "background": [
+            60,
+            34,
+            48
+          ],
+          "target": 3
+        },
+        {
+          "text": "Queues, streaming, collaboration and delivery",
+          "x": 991.8111572265625,
+          "y": 570,
+          "left": 817.8814697265625,
+          "top": 559,
+          "width": 347.859375,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            43,
+            24,
+            44
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "projects",
+      "time": 7.59666,
+      "samples": [
+        {
+          "text": "Selected work",
+          "x": 524.918701171875,
+          "y": 138.5,
+          "left": 478.465576171875,
+          "top": 130,
+          "width": 92.90625,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.68,
+          "pixels": 1,
+          "background": [
+            168,
+            140,
+            99
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Projects",
+          "x": 567.504638671875,
+          "y": 184.4375,
+          "left": 478.465576171875,
+          "top": 152.4375,
+          "width": 178.078125,
+          "height": 64,
+          "color": "rgb(255, 249, 238)",
+          "size": 48.96,
+          "weight": 600,
+          "ratio": 17.8,
+          "pixels": 34,
+          "background": [
+            255,
+            249,
+            238
+          ],
+          "target": 3
+        },
+        {
+          "text": "Selected backend and AI systems work.",
+          "x": 1170.715576171875,
+          "y": 193.265625,
+          "left": 1019.778076171875,
+          "top": 182.265625,
+          "width": 301.875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.16,
+          "pixels": 1,
+          "background": [
+            231,
+            227,
+            220
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Support resolution agent",
+          "x": 648.059326171875,
+          "y": 291.84375,
+          "left": 478.465576171875,
+          "top": 272.84375,
+          "width": 339.1875,
+          "height": 38,
+          "color": "rgb(255, 249, 238)",
+          "size": 28.8,
+          "weight": 600,
+          "ratio": 17.87,
+          "pixels": 7,
+          "background": [
+            10,
+            8,
+            9
+          ],
+          "target": 3
+        },
+        {
+          "text": "A support resolution workflow with deterministic policies and hum",
+          "x": 784.785888671875,
+          "y": 335.828125,
+          "left": 478.465576171875,
+          "top": 324.828125,
+          "width": 612.640625,
+          "height": 22,
+          "color": "rgb(243, 227, 200)",
+          "size": 17,
+          "weight": 500,
+          "ratio": 16.16,
+          "pixels": 1,
+          "background": [
+            151,
+            141,
+            125
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Problem",
+          "x": 503.965576171875,
+          "y": 379.078125,
+          "left": 478.465576171875,
+          "top": 370.578125,
+          "width": 51,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.34,
+          "pixels": 2,
+          "background": [
+            16,
+            15,
+            10
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Customer support resolution needs policy enforcement and human re",
+          "x": 823.106201171875,
+          "y": 410.375,
+          "left": 478.465576171875,
+          "top": 399.375,
+          "width": 689.28125,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 15.52,
+          "pixels": 2,
+          "background": [
+            145,
+            142,
+            137
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Architecture",
+          "x": 516.074951171875,
+          "y": 452.859375,
+          "left": 478.465576171875,
+          "top": 444.359375,
+          "width": 75.21875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 13.95,
+          "pixels": 1,
+          "background": [
+            246,
+            204,
+            142
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LangGraph workflow where Gemini decides, Groq classifies and draf",
+          "x": 832.340576171875,
+          "y": 484.15625,
+          "left": 478.465576171875,
+          "top": 473.15625,
+          "width": 707.75,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 17.46,
+          "pixels": 1,
+          "background": [
+            28,
+            18,
+            20
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LangGraph workflow where Gemini decides, Groq classifies and draf",
+          "x": 726.309326171875,
+          "y": 513.140625,
+          "left": 478.465576171875,
+          "top": 502.140625,
+          "width": 495.6875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 16.52,
+          "pixels": 2,
+          "background": [
+            38,
+            34,
+            30
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Deterministic policy engine",
+          "x": 601.356201171875,
+          "y": 560.125,
+          "left": 498.465576171875,
+          "top": 549.125,
+          "width": 205.78125,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 17.82,
+          "pixels": 1,
+          "background": [
+            49,
+            25,
+            16
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Human approval step",
+          "x": 579.395263671875,
+          "y": 595.109375,
+          "left": 498.465576171875,
+          "top": 584.109375,
+          "width": 161.859375,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 17.64,
+          "pixels": 1,
+          "background": [
+            134,
+            131,
+            128
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Offline tests",
+          "x": 544.629638671875,
+          "y": 630.09375,
+          "left": 498.465576171875,
+          "top": 619.09375,
+          "width": 92.328125,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 17.93,
+          "pixels": 2,
+          "background": [
+            93,
+            92,
+            89
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "19-ticket eval suite",
+          "x": 571.309326171875,
+          "y": 665.078125,
+          "left": 498.465576171875,
+          "top": 654.078125,
+          "width": 145.6875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.13,
+          "pixels": 1,
+          "background": [
+            26,
+            16,
+            13
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "research",
+      "time": 11.995172,
+      "samples": [
+        {
+          "text": "Publication",
+          "x": 141.03466796875,
+          "y": 138.5,
+          "left": 103.94091796875,
+          "top": 130,
+          "width": 74.1875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.76,
+          "pixels": 2,
+          "background": [
+            6,
+            6,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Research",
+          "x": 205.44091796875,
+          "y": 184.4375,
+          "left": 103.94091796875,
+          "top": 152.4375,
+          "width": 203,
+          "height": 64,
+          "color": "rgb(255, 249, 238)",
+          "size": 48.96,
+          "weight": 600,
+          "ratio": 19.37,
+          "pixels": 34,
+          "background": [
+            157,
+            153,
+            148
+          ],
+          "target": 3
+        },
+        {
+          "text": "Cross-stack reproduction of a Quantum Elman Neural Network",
+          "x": 464.49560546875,
+          "y": 254.25,
+          "left": 103.94091796875,
+          "top": 235.25,
+          "width": 721.109375,
+          "height": 38,
+          "color": "rgb(255, 249, 238)",
+          "size": 28.8,
+          "weight": 600,
+          "ratio": 19.2,
+          "pixels": 14,
+          "background": [
+            13,
+            8,
+            7
+          ],
+          "target": 3
+        },
+        {
+          "text": "Cross-stack reproduction of a Quantum Elman Neural Network",
+          "x": 160.42529296875,
+          "y": 290.234375,
+          "left": 103.94091796875,
+          "top": 271.234375,
+          "width": 112.96875,
+          "height": 38,
+          "color": "rgb(255, 249, 238)",
+          "size": 28.8,
+          "weight": 600,
+          "ratio": 18.79,
+          "pixels": 20,
+          "background": [
+            255,
+            249,
+            238
+          ],
+          "target": 3
+        },
+        {
+          "text": "A cross-stack reproduction for stock closing-price prediction.",
+          "x": 335.04248046875,
+          "y": 357.8125,
+          "left": 103.94091796875,
+          "top": 346.8125,
+          "width": 462.203125,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.07,
+          "pixels": 1,
+          "background": [
+            27,
+            14,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Accepted at",
+          "x": 149.18310546875,
+          "y": 402.796875,
+          "left": 103.94091796875,
+          "top": 391.796875,
+          "width": 90.484375,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.07,
+          "pixels": 1,
+          "background": [
+            219,
+            215,
+            208
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Elsevier ICMLDE 5.0",
+          "x": 274.89404296875,
+          "y": 402.796875,
+          "left": 198.34716796875,
+          "top": 391.796875,
+          "width": 153.09375,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.21,
+          "pixels": 1,
+          "background": [
+            15,
+            8,
+            5
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 355.78466796875,
+          "y": 402.796875,
+          "left": 351.44091796875,
+          "top": 391.796875,
+          "width": 8.6875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            42,
+            23,
+            12
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 380.00341796875,
+          "y": 402.796875,
+          "left": 360.12841796875,
+          "top": 391.796875,
+          "width": 39.75,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 17.87,
+          "pixels": 3,
+          "background": [
+            18,
+            10,
+            6
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 353.44873046875,
+          "y": 517.578125,
+          "left": 103.94091796875,
+          "top": 506.578125,
+          "width": 499.015625,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.05,
+          "pixels": 1,
+          "background": [
+            10,
+            7,
+            6
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 352.01123046875,
+          "y": 546.5625,
+          "left": 103.94091796875,
+          "top": 535.5625,
+          "width": 496.140625,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.39,
+          "pixels": 1,
+          "background": [
+            6,
+            6,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 332.11279296875,
+          "y": 575.546875,
+          "left": 103.94091796875,
+          "top": 564.546875,
+          "width": 456.34375,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.39,
+          "pixels": 1,
+          "background": [
+            6,
+            6,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Technology",
+          "x": 674.24560546875,
+          "y": 486.28125,
+          "left": 640.08154296875,
+          "top": 477.78125,
+          "width": 68.328125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 13.92,
+          "pixels": 1,
+          "background": [
+            245,
+            203,
+            142
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Co-authors",
+          "x": 137.62060546875,
+          "y": 642.078125,
+          "left": 103.94091796875,
+          "top": 633.578125,
+          "width": 67.359375,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.71,
+          "pixels": 3,
+          "background": [
+            207,
+            172,
+            121
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Yashraj Jadam, Pavitra Sharma",
+          "x": 221.80029296875,
+          "y": 673.375,
+          "left": 103.94091796875,
+          "top": 662.375,
+          "width": 235.71875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.14,
+          "pixels": 1,
+          "background": [
+            19,
+            10,
+            6
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Advisor",
+          "x": 663.00341796875,
+          "y": 642.078125,
+          "left": 640.08154296875,
+          "top": 633.578125,
+          "width": 45.84375,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.38,
+          "pixels": 1,
+          "background": [
+            12,
+            6,
+            5
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Dr. Himanshu Agrawal",
+          "x": 724.02685546875,
+          "y": 673.375,
+          "left": 640.08154296875,
+          "top": 662.375,
+          "width": 167.890625,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 17.85,
+          "pixels": 11,
+          "background": [
+            219,
+            215,
+            208
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 812.31591796875,
+          "y": 673.375,
+          "left": 807.97216796875,
+          "top": 662.375,
+          "width": 8.6875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.21,
+          "pixels": 2,
+          "background": [
+            35,
+            19,
+            9
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "JIIT Noida",
+          "x": 856.80810546875,
+          "y": 673.375,
+          "left": 816.65966796875,
+          "top": 662.375,
+          "width": 80.296875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.14,
+          "pixels": 1,
+          "background": [
+            126,
+            125,
+            122
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "experience",
+      "time": 16.192903,
+      "samples": [
+        {
+          "text": "Work and study",
+          "x": 242.82958984375,
+          "y": 138.5,
+          "left": 192.11865234375,
+          "top": 130,
+          "width": 101.421875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.68,
+          "pixels": 1,
+          "background": [
+            172,
+            144,
+            102
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "July 2025",
+          "x": 221.61865234375,
+          "y": 265.75,
+          "left": 192.11865234375,
+          "top": 257.25,
+          "width": 59,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 18.02,
+          "pixels": 2,
+          "background": [
+            27,
+            12,
+            8
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "\u2013",
+          "x": 258.00927734375,
+          "y": 265.75,
+          "left": 251.11865234375,
+          "top": 257.25,
+          "width": 13.78125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            196,
+            193,
+            188
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "December 2025",
+          "x": 312.63427734375,
+          "y": 265.75,
+          "left": 264.89990234375,
+          "top": 257.25,
+          "width": 95.46875,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 17.98,
+          "pixels": 2,
+          "background": [
+            224,
+            220,
+            213
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Backend Developer Intern",
+          "x": 366.40771484375,
+          "y": 302.6875,
+          "left": 192.11865234375,
+          "top": 283.6875,
+          "width": 348.578125,
+          "height": 38,
+          "color": "rgb(255, 249, 238)",
+          "size": 28.8,
+          "weight": 600,
+          "ratio": 18.61,
+          "pixels": 20,
+          "background": [
+            25,
+            24,
+            23
+          ],
+          "target": 3
+        },
+        {
+          "text": "Unified Mentor Pvt Ltd",
+          "x": 276.57177734375,
+          "y": 341.671875,
+          "left": 192.11865234375,
+          "top": 330.671875,
+          "width": 168.90625,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.22,
+          "pixels": 1,
+          "background": [
+            158,
+            156,
+            152
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Built 30+ modular backend components with Node.js and Express.",
+          "x": 463.36083984375,
+          "y": 388.65625,
+          "left": 212.11865234375,
+          "top": 377.65625,
+          "width": 502.484375,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.08,
+          "pixels": 1,
+          "background": [
+            26,
+            25,
+            25
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Built and integrated REST APIs with database-backed services; ref",
+          "x": 537.89990234375,
+          "y": 425.640625,
+          "left": 212.11865234375,
+          "top": 414.640625,
+          "width": 651.5625,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.08,
+          "pixels": 1,
+          "background": [
+            217,
+            214,
+            207
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Built and integrated REST APIs with database-backed services; ref",
+          "x": 352.89208984375,
+          "y": 454.625,
+          "left": 212.11865234375,
+          "top": 443.625,
+          "width": 281.546875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.01,
+          "pixels": 1,
+          "background": [
+            141,
+            137,
+            135
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Education",
+          "x": 1004.10302734375,
+          "y": 254.25,
+          "left": 936.11865234375,
+          "top": 235.25,
+          "width": 135.96875,
+          "height": 38,
+          "color": "rgb(255, 249, 238)",
+          "size": 28.8,
+          "weight": 600,
+          "ratio": 16.45,
+          "pixels": 20,
+          "background": [
+            87,
+            73,
+            65
+          ],
+          "target": 3
+        },
+        {
+          "text": "B.Tech Computer Science",
+          "x": 1012.38427734375,
+          "y": 331.734375,
+          "left": 936.11865234375,
+          "top": 323.234375,
+          "width": 152.53125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 11.48,
+          "pixels": 3,
+          "background": [
+            235,
+            195,
+            136
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Jaypee Institute of Information Technology",
+          "x": 1099.47021484375,
+          "y": 364.03125,
+          "left": 936.11865234375,
+          "top": 353.03125,
+          "width": 326.703125,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 16.82,
+          "pixels": 1,
+          "background": [
+            34,
+            23,
+            18
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 1267.16552734375,
+          "y": 364.03125,
+          "left": 1262.82177734375,
+          "top": 353.03125,
+          "width": 8.6875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            25,
+            13,
+            8
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Noida",
+          "x": 1293.72021484375,
+          "y": 364.03125,
+          "left": 1271.50927734375,
+          "top": 353.03125,
+          "width": 44.421875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": 18.02,
+          "pixels": 2,
+          "background": [
+            115,
+            113,
+            110
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2022",
+          "x": 951.72021484375,
+          "y": 396.515625,
+          "left": 936.11865234375,
+          "top": 388.015625,
+          "width": 31.203125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 16.48,
+          "pixels": 1,
+          "background": [
+            119,
+            118,
+            109
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "\u2013",
+          "x": 974.21240234375,
+          "y": 396.515625,
+          "left": 967.32177734375,
+          "top": 388.015625,
+          "width": 13.78125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            198,
+            195,
+            190
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 996.70458984375,
+          "y": 396.515625,
+          "left": 981.10302734375,
+          "top": 388.015625,
+          "width": 31.203125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 16.81,
+          "pixels": 1,
+          "background": [
+            117,
+            114,
+            105
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Certifications",
+          "x": 1027.86865234375,
+          "y": 469.453125,
+          "left": 936.11865234375,
+          "top": 450.453125,
+          "width": 183.5,
+          "height": 38,
+          "color": "rgb(255, 249, 238)",
+          "size": 28.8,
+          "weight": 600,
+          "ratio": 9.53,
+          "pixels": 14,
+          "background": [
+            45,
+            23,
+            9
+          ],
+          "target": 3
+        },
+        {
+          "text": "GitHub Foundations",
+          "x": 996.20458984375,
+          "y": 546.9375,
+          "left": 936.11865234375,
+          "top": 538.4375,
+          "width": 120.171875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            118,
+            48,
+            13
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "GitHub",
+          "x": 962.64208984375,
+          "y": 579.234375,
+          "left": 936.11865234375,
+          "top": 568.234375,
+          "width": 53.046875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            164,
+            85,
+            22
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 993.50927734375,
+          "y": 579.234375,
+          "left": 989.16552734375,
+          "top": 568.234375,
+          "width": 8.6875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            117,
+            51,
+            14
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 1017.72802734375,
+          "y": 579.234375,
+          "left": 997.85302734375,
+          "top": 568.234375,
+          "width": 39.75,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            102,
+            44,
+            14
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Data Analytics with Python",
+          "x": 1017.43115234375,
+          "y": 673.71875,
+          "left": 936.11865234375,
+          "top": 665.21875,
+          "width": 162.625,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            80,
+            35,
+            14
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "NPTEL, IIT Roorkee",
+          "x": 1010.40771484375,
+          "y": 706.015625,
+          "left": 936.11865234375,
+          "top": 695.015625,
+          "width": 148.578125,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            73,
+            31,
+            13
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 1089.04052734375,
+          "y": 706.015625,
+          "left": 1084.69677734375,
+          "top": 695.015625,
+          "width": 8.6875,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            46,
+            23,
+            11
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 1113.25927734375,
+          "y": 706.015625,
+          "left": 1093.38427734375,
+          "top": 695.015625,
+          "width": 39.75,
+          "height": 22,
+          "color": "rgb(245, 241, 233)",
+          "size": 16.56,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            44,
+            22,
+            10
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "contact",
+      "time": 19.991666,
+      "samples": [
+        {
+          "text": "Noida, India",
+          "x": 518.6171875,
+          "y": 285.78125,
+          "left": 478.40625,
+          "top": 277.28125,
+          "width": 80.421875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.59,
+          "pixels": 3,
+          "background": [
+            45,
+            20,
+            8
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Contact",
+          "x": 563.84375,
+          "y": 331.71875,
+          "left": 478.40625,
+          "top": 299.71875,
+          "width": 170.875,
+          "height": 64,
+          "color": "rgb(255, 249, 238)",
+          "size": 48.96,
+          "weight": 600,
+          "ratio": 18.83,
+          "pixels": 24,
+          "background": [
+            16,
+            9,
+            7
+          ],
+          "target": 3
+        },
+        {
+          "text": "Email",
+          "x": 500.6484375,
+          "y": 463.515625,
+          "left": 478.40625,
+          "top": 452.515625,
+          "width": 44.484375,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 14.68,
+          "pixels": 5,
+          "background": [
+            231,
+            192,
+            134
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "GitHub",
+          "x": 629.125,
+          "y": 463.515625,
+          "left": 601.34375,
+          "top": 452.515625,
+          "width": 55.5625,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 13.26,
+          "pixels": 6,
+          "background": [
+            255,
+            212,
+            148
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LinkedIn",
+          "x": 770.1328125,
+          "y": 463.515625,
+          "left": 735.359375,
+          "top": 452.515625,
+          "width": 69.546875,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 11.29,
+          "pixels": 11,
+          "background": [
+            249,
+            207,
+            144
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "X",
+          "x": 856.9296875,
+          "y": 463.515625,
+          "left": 851.359375,
+          "top": 452.515625,
+          "width": 11.140625,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 13.85,
+          "pixels": 2,
+          "background": [
+            255,
+            212,
+            148
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LeetCode",
+          "x": 946.0546875,
+          "y": 463.515625,
+          "left": 908.953125,
+          "top": 452.515625,
+          "width": 74.203125,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 12.26,
+          "pixels": 11,
+          "background": [
+            143,
+            119,
+            85
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Download resume",
+          "x": 1100.859375,
+          "y": 463.515625,
+          "left": 1029.609375,
+          "top": 452.515625,
+          "width": 142.5,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 14.37,
+          "pixels": 3,
+          "background": [
+            247,
+            205,
+            143
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "name": "hero",
+      "time": 0,
+      "samples": [
+        {
+          "text": "Full-Stack & AI Developer",
+          "x": 164.1875,
+          "y": 120.5,
+          "left": 76.796875,
+          "top": 112,
+          "width": 174.78125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.83,
+          "pixels": 2,
+          "background": [
+            21,
+            18,
+            16
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Saurabh Pramanik",
+          "x": 216.4609375,
+          "y": 177.9375,
+          "left": 76.796875,
+          "top": 127.4375,
+          "width": 279.328125,
+          "height": 101,
+          "color": "rgb(255, 249, 238)",
+          "size": 78,
+          "weight": 600,
+          "ratio": 19.51,
+          "pixels": 22,
+          "background": [
+            255,
+            249,
+            238
+          ],
+          "target": 3
+        },
+        {
+          "text": "Saurabh Pramanik",
+          "x": 234.0078125,
+          "y": 260.609375,
+          "left": 76.796875,
+          "top": 210.109375,
+          "width": 314.421875,
+          "height": 101,
+          "color": "rgb(255, 249, 238)",
+          "size": 78,
+          "weight": 600,
+          "ratio": 19.52,
+          "pixels": 54,
+          "background": [
+            7,
+            6,
+            10
+          ],
+          "target": 3
+        },
+        {
+          "text": ".",
+          "x": 398.3203125,
+          "y": 260.609375,
+          "left": 391.21875,
+          "top": 210.109375,
+          "width": 14.203125,
+          "height": 101,
+          "color": "rgb(255, 249, 238)",
+          "size": 78,
+          "weight": 600,
+          "ratio": 19.39,
+          "pixels": 6,
+          "background": [
+            24,
+            13,
+            16
+          ],
+          "target": 3
+        },
+        {
+          "text": "Engineering intelligent experiences.",
+          "x": 273.1328125,
+          "y": 327.78125,
+          "left": 76.796875,
+          "top": 311.78125,
+          "width": 392.671875,
+          "height": 32,
+          "color": "rgb(243, 227, 200)",
+          "size": 24,
+          "weight": 500,
+          "ratio": 16.31,
+          "pixels": 16,
+          "background": [
+            90,
+            86,
+            77
+          ],
+          "target": 3
+        },
+        {
+          "text": "I build full-stack applications, intelligent software and reliabl",
+          "x": 281.7734375,
+          "y": 366.671875,
+          "left": 76.796875,
+          "top": 355.171875,
+          "width": 409.953125,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 18.2,
+          "pixels": 2,
+          "background": [
+            5,
+            5,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "I build full-stack applications, intelligent software and reliabl",
+          "x": 201.40625,
+          "y": 395.46875,
+          "left": 76.796875,
+          "top": 383.96875,
+          "width": 249.21875,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 18.28,
+          "pixels": 3,
+          "background": [
+            18,
+            12,
+            14
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Begin Expedition",
+          "x": 146.6953125,
+          "y": 446.5625,
+          "left": 91.796875,
+          "top": 437.5625,
+          "width": 109.796875,
+          "height": 18,
+          "color": "rgb(255, 212, 148)",
+          "size": 14,
+          "weight": 600,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            17,
+            10,
+            14
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "name": "toolkit",
+      "time": 3.398716,
+      "samples": [
+        {
+          "text": "Tools I build with",
+          "x": 488.478271484375,
+          "y": 138.5,
+          "left": 431.939208984375,
+          "top": 130,
+          "width": 113.078125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.63,
+          "pixels": 1,
+          "background": [
+            142,
+            118,
+            84
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Frontend engineering",
+          "x": 573.118896484375,
+          "y": 324.15625,
+          "left": 431.939208984375,
+          "top": 305.65625,
+          "width": 282.359375,
+          "height": 37,
+          "color": "rgb(255, 249, 238)",
+          "size": 28,
+          "weight": 600,
+          "ratio": 19.18,
+          "pixels": 19,
+          "background": [
+            9,
+            5,
+            7
+          ],
+          "target": 3
+        },
+        {
+          "text": "Product interfaces and collaborative editing",
+          "x": 611.603271484375,
+          "y": 365.15625,
+          "left": 431.939208984375,
+          "top": 353.65625,
+          "width": 359.328125,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 17.84,
+          "pixels": 12,
+          "background": [
+            198,
+            195,
+            189
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Backend and databases",
+          "x": 1335.454833984375,
+          "y": 324.15625,
+          "left": 1177.939208984375,
+          "top": 305.65625,
+          "width": 315.03125,
+          "height": 37,
+          "color": "rgb(255, 249, 238)",
+          "size": 28,
+          "weight": 600,
+          "ratio": 18.79,
+          "pixels": 19,
+          "background": [
+            249,
+            243,
+            232
+          ],
+          "target": 3
+        },
+        {
+          "text": "APIs, persistent data and cache-first services",
+          "x": 1364.993896484375,
+          "y": 365.15625,
+          "left": 1177.939208984375,
+          "top": 353.65625,
+          "width": 374.109375,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 17.79,
+          "pixels": 1,
+          "background": [
+            126,
+            125,
+            122
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "AI and machine learning",
+          "x": 589.306396484375,
+          "y": 548.65625,
+          "left": 431.939208984375,
+          "top": 530.15625,
+          "width": 314.734375,
+          "height": 37,
+          "color": "rgb(255, 249, 238)",
+          "size": 28,
+          "weight": 600,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            80,
+            35,
+            39
+          ],
+          "target": 3
+        },
+        {
+          "text": "Model workflows and retrieval",
+          "x": 556.337646484375,
+          "y": 589.65625,
+          "left": 431.939208984375,
+          "top": 578.15625,
+          "width": 248.796875,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            51,
+            28,
+            29
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Systems and developer tools",
+          "x": 1368.415771484375,
+          "y": 548.65625,
+          "left": 1177.939208984375,
+          "top": 530.15625,
+          "width": 380.953125,
+          "height": 37,
+          "color": "rgb(255, 249, 238)",
+          "size": 28,
+          "weight": 600,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            55,
+            29,
+            36
+          ],
+          "target": 3
+        },
+        {
+          "text": "Queues, streaming, collaboration and delivery",
+          "x": 1366.993896484375,
+          "y": 589.65625,
+          "left": 1177.939208984375,
+          "top": 578.15625,
+          "width": 378.109375,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            38,
+            20,
+            28
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "name": "projects",
+      "time": 7.597111,
+      "samples": [
+        {
+          "text": "Selected work",
+          "x": 673.53466796875,
+          "y": 138.5,
+          "left": 627.08154296875,
+          "top": 130,
+          "width": 92.90625,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.58,
+          "pixels": 1,
+          "background": [
+            210,
+            174,
+            123
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Projects",
+          "x": 728.92529296875,
+          "y": 187.9375,
+          "left": 627.08154296875,
+          "top": 151.4375,
+          "width": 203.6875,
+          "height": 73,
+          "color": "rgb(255, 249, 238)",
+          "size": 56,
+          "weight": 600,
+          "ratio": 17.17,
+          "pixels": 39,
+          "background": [
+            255,
+            249,
+            238
+          ],
+          "target": 3
+        },
+        {
+          "text": "Selected backend and AI systems work.",
+          "x": 1608.61279296875,
+          "y": 200.15625,
+          "left": 1444.55029296875,
+          "top": 188.65625,
+          "width": 328.125,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 17.98,
+          "pixels": 2,
+          "background": [
+            232,
+            228,
+            220
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Support resolution agent",
+          "x": 815.51904296875,
+          "y": 301.75,
+          "left": 627.08154296875,
+          "top": 280.75,
+          "width": 376.875,
+          "height": 42,
+          "color": "rgb(255, 249, 238)",
+          "size": 32,
+          "weight": 600,
+          "ratio": 16.22,
+          "pixels": 10,
+          "background": [
+            8,
+            8,
+            8
+          ],
+          "target": 3
+        },
+        {
+          "text": "A support resolution workflow with deterministic policies and hum",
+          "x": 933.40185546875,
+          "y": 347.75,
+          "left": 627.08154296875,
+          "top": 336.75,
+          "width": 612.640625,
+          "height": 22,
+          "color": "rgb(243, 227, 200)",
+          "size": 17,
+          "weight": 500,
+          "ratio": 16.04,
+          "pixels": 1,
+          "background": [
+            137,
+            128,
+            113
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Problem",
+          "x": 652.58154296875,
+          "y": 391,
+          "left": 627.08154296875,
+          "top": 382.5,
+          "width": 51,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.28,
+          "pixels": 2,
+          "background": [
+            29,
+            29,
+            24
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Customer support resolution needs policy enforcement and human re",
+          "x": 1001.69091796875,
+          "y": 423.796875,
+          "left": 627.08154296875,
+          "top": 412.296875,
+          "width": 749.21875,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 15.09,
+          "pixels": 2,
+          "background": [
+            32,
+            24,
+            20
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Architecture",
+          "x": 664.69091796875,
+          "y": 467.296875,
+          "left": 627.08154296875,
+          "top": 458.796875,
+          "width": 75.21875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 13.18,
+          "pixels": 1,
+          "background": [
+            192,
+            158,
+            112
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LangGraph workflow where Gemini decides, Groq classifies and draf",
+          "x": 1011.72216796875,
+          "y": 500.09375,
+          "left": 627.08154296875,
+          "top": 488.59375,
+          "width": 769.28125,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 17.46,
+          "pixels": 1,
+          "background": [
+            7,
+            7,
+            9
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LangGraph workflow where Gemini decides, Groq classifies and draf",
+          "x": 896.47998046875,
+          "y": 531.59375,
+          "left": 627.08154296875,
+          "top": 520.09375,
+          "width": 538.796875,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 15.09,
+          "pixels": 12,
+          "background": [
+            123,
+            120,
+            116
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Deterministic policy engine",
+          "x": 758.91748046875,
+          "y": 581.09375,
+          "left": 647.08154296875,
+          "top": 569.59375,
+          "width": 223.671875,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 12.39,
+          "pixels": 2,
+          "background": [
+            87,
+            48,
+            17
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Human approval step",
+          "x": 735.05029296875,
+          "y": 618.59375,
+          "left": 647.08154296875,
+          "top": 607.09375,
+          "width": 175.9375,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 17.22,
+          "pixels": 1,
+          "background": [
+            69,
+            66,
+            64
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Offline tests",
+          "x": 697.26123046875,
+          "y": 656.09375,
+          "left": 647.08154296875,
+          "top": 644.59375,
+          "width": 100.359375,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 17.3,
+          "pixels": 1,
+          "background": [
+            16,
+            10,
+            8
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "19-ticket eval suite",
+          "x": 726.25341796875,
+          "y": 693.59375,
+          "left": 647.08154296875,
+          "top": 682.09375,
+          "width": 158.34375,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 17.07,
+          "pixels": 1,
+          "background": [
+            42,
+            26,
+            19
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "name": "research",
+      "time": 11.994721,
+      "samples": [
+        {
+          "text": "Publication",
+          "x": 165.21533203125,
+          "y": 138.5,
+          "left": 128.12158203125,
+          "top": 130,
+          "width": 74.1875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.62,
+          "pixels": 2,
+          "background": [
+            23,
+            19,
+            17
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Research",
+          "x": 244.21533203125,
+          "y": 187.9375,
+          "left": 128.12158203125,
+          "top": 151.4375,
+          "width": 232.1875,
+          "height": 73,
+          "color": "rgb(255, 249, 238)",
+          "size": 56,
+          "weight": 600,
+          "ratio": 18.86,
+          "pixels": 39,
+          "background": [
+            137,
+            135,
+            130
+          ],
+          "target": 3
+        },
+        {
+          "text": "Cross-stack reproduction of a Quantum Elman Neural Network",
+          "x": 595.69189453125,
+          "y": 264.15625,
+          "left": 128.12158203125,
+          "top": 243.15625,
+          "width": 935.140625,
+          "height": 42,
+          "color": "rgb(255, 249, 238)",
+          "size": 32,
+          "weight": 600,
+          "ratio": 18.94,
+          "pixels": 16,
+          "background": [
+            18,
+            9,
+            7
+          ],
+          "target": 3
+        },
+        {
+          "text": "A cross-stack reproduction for stock closing-price prediction.",
+          "x": 379.31689453125,
+          "y": 335.25,
+          "left": 128.12158203125,
+          "top": 323.75,
+          "width": 502.390625,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 18.05,
+          "pixels": 1,
+          "background": [
+            34,
+            16,
+            11
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Accepted at",
+          "x": 177.29345703125,
+          "y": 382.75,
+          "left": 128.12158203125,
+          "top": 371.25,
+          "width": 98.34375,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 18.05,
+          "pixels": 1,
+          "background": [
+            203,
+            199,
+            193
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Elsevier ICMLDE 5.0",
+          "x": 313.91845703125,
+          "y": 382.75,
+          "left": 230.71533203125,
+          "top": 371.25,
+          "width": 166.40625,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 18.09,
+          "pixels": 3,
+          "background": [
+            17,
+            8,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 401.84033203125,
+          "y": 382.75,
+          "left": 397.12158203125,
+          "top": 371.25,
+          "width": 9.4375,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            52,
+            22,
+            17
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 428.16064453125,
+          "y": 382.75,
+          "left": 406.55908203125,
+          "top": 371.25,
+          "width": 43.203125,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 17.97,
+          "pixels": 2,
+          "background": [
+            31,
+            25,
+            23
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 452.61376953125,
+          "y": 500.046875,
+          "left": 128.12158203125,
+          "top": 488.546875,
+          "width": 648.984375,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 17.91,
+          "pixels": 1,
+          "background": [
+            111,
+            107,
+            104
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 443.53564453125,
+          "y": 531.546875,
+          "left": 128.12158203125,
+          "top": 520.046875,
+          "width": 630.828125,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 18.01,
+          "pixels": 1,
+          "background": [
+            236,
+            233,
+            225
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions on a",
+          "x": 277.08251953125,
+          "y": 563.046875,
+          "left": 128.12158203125,
+          "top": 551.546875,
+          "width": 297.921875,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 18.19,
+          "pixels": 2,
+          "background": [
+            231,
+            227,
+            219
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Technology",
+          "x": 887.80126953125,
+          "y": 467.25,
+          "left": 853.63720703125,
+          "top": 458.75,
+          "width": 68.328125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.22,
+          "pixels": 1,
+          "background": [
+            227,
+            188,
+            131
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Co-authors",
+          "x": 161.80126953125,
+          "y": 630.546875,
+          "left": 128.12158203125,
+          "top": 622.046875,
+          "width": 67.359375,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.57,
+          "pixels": 2,
+          "background": [
+            155,
+            129,
+            91
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Yashraj Jadam, Pavitra Sharma",
+          "x": 256.23095703125,
+          "y": 663.34375,
+          "left": 128.12158203125,
+          "top": 651.84375,
+          "width": 256.21875,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 18.25,
+          "pixels": 1,
+          "background": [
+            20,
+            10,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Advisor",
+          "x": 876.55908203125,
+          "y": 630.546875,
+          "left": 853.63720703125,
+          "top": 622.046875,
+          "width": 45.84375,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 13.55,
+          "pixels": 1,
+          "background": [
+            84,
+            70,
+            48
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Dr. Himanshu Agrawal",
+          "x": 944.88720703125,
+          "y": 663.34375,
+          "left": 853.63720703125,
+          "top": 651.84375,
+          "width": 182.5,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 16.37,
+          "pixels": 2,
+          "background": [
+            135,
+            131,
+            126
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 1040.85595703125,
+          "y": 663.34375,
+          "left": 1036.13720703125,
+          "top": 651.84375,
+          "width": 9.4375,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            50,
+            22,
+            9
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "JIIT Noida",
+          "x": 1089.21533203125,
+          "y": 663.34375,
+          "left": 1045.57470703125,
+          "top": 651.84375,
+          "width": 87.28125,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 17.87,
+          "pixels": 2,
+          "background": [
+            164,
+            162,
+            157
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "name": "experience",
+      "time": 16.193117,
+      "samples": [
+        {
+          "text": "Work and study",
+          "x": 482.771484375,
+          "y": 138.5,
+          "left": 432.060546875,
+          "top": 130,
+          "width": 101.421875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.62,
+          "pixels": 2,
+          "background": [
+            223,
+            185,
+            129
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "July 2025",
+          "x": 461.560546875,
+          "y": 273.65625,
+          "left": 432.060546875,
+          "top": 265.15625,
+          "width": 59,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 18.05,
+          "pixels": 1,
+          "background": [
+            28,
+            15,
+            8
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "\u2013",
+          "x": 497.951171875,
+          "y": 273.65625,
+          "left": 491.060546875,
+          "top": 265.15625,
+          "width": 13.78125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            196,
+            193,
+            189
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "December 2025",
+          "x": 552.576171875,
+          "y": 273.65625,
+          "left": 504.841796875,
+          "top": 265.15625,
+          "width": 95.46875,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 17.97,
+          "pixels": 2,
+          "background": [
+            226,
+            223,
+            216
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Backend Developer Intern",
+          "x": 625.708984375,
+          "y": 312.59375,
+          "left": 432.060546875,
+          "top": 291.59375,
+          "width": 387.296875,
+          "height": 42,
+          "color": "rgb(255, 249, 238)",
+          "size": 32,
+          "weight": 600,
+          "ratio": 18.22,
+          "pixels": 22,
+          "background": [
+            20,
+            16,
+            17
+          ],
+          "target": 3
+        },
+        {
+          "text": "Unified Mentor Pvt Ltd",
+          "x": 523.857421875,
+          "y": 355.09375,
+          "left": 432.060546875,
+          "top": 343.59375,
+          "width": 183.59375,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 17.82,
+          "pixels": 1,
+          "background": [
+            134,
+            133,
+            130
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Built 30+ modular backend components with Node.js and Express.",
+          "x": 725.146484375,
+          "y": 404.59375,
+          "left": 452.060546875,
+          "top": 393.09375,
+          "width": 546.171875,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 17.43,
+          "pixels": 3,
+          "background": [
+            94,
+            92,
+            89
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Built and integrated REST APIs with database-backed services; ref",
+          "x": 806.169921875,
+          "y": 444.09375,
+          "left": 452.060546875,
+          "top": 432.59375,
+          "width": 708.21875,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 17.26,
+          "pixels": 3,
+          "background": [
+            237,
+            233,
+            225
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Built and integrated REST APIs with database-backed services; ref",
+          "x": 605.076171875,
+          "y": 475.59375,
+          "left": 452.060546875,
+          "top": 464.09375,
+          "width": 306.03125,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 18.0,
+          "pixels": 3,
+          "background": [
+            26,
+            16,
+            11
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Education",
+          "x": 1395.599609375,
+          "y": 264.15625,
+          "left": 1320.060546875,
+          "top": 243.15625,
+          "width": 151.078125,
+          "height": 42,
+          "color": "rgb(255, 249, 238)",
+          "size": 32,
+          "weight": 600,
+          "ratio": 11.48,
+          "pixels": 22,
+          "background": [
+            60,
+            40,
+            29
+          ],
+          "target": 3
+        },
+        {
+          "text": "B.Tech Computer Science",
+          "x": 1396.326171875,
+          "y": 343.65625,
+          "left": 1320.060546875,
+          "top": 335.15625,
+          "width": 152.53125,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 13.48,
+          "pixels": 3,
+          "background": [
+            236,
+            196,
+            137
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Jaypee Institute of Information Technology",
+          "x": 1497.615234375,
+          "y": 377.453125,
+          "left": 1320.060546875,
+          "top": 365.953125,
+          "width": 355.109375,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 16.49,
+          "pixels": 1,
+          "background": [
+            25,
+            15,
+            8
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 1679.888671875,
+          "y": 377.453125,
+          "left": 1675.169921875,
+          "top": 365.953125,
+          "width": 9.4375,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            24,
+            13,
+            7
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Noida",
+          "x": 1708.748046875,
+          "y": 377.453125,
+          "left": 1684.607421875,
+          "top": 365.953125,
+          "width": 48.28125,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": 17.9,
+          "pixels": 2,
+          "background": [
+            118,
+            116,
+            113
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2022",
+          "x": 1335.662109375,
+          "y": 410.953125,
+          "left": 1320.060546875,
+          "top": 402.453125,
+          "width": 31.203125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 17.06,
+          "pixels": 1,
+          "background": [
+            109,
+            105,
+            97
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "\u2013",
+          "x": 1358.154296875,
+          "y": 410.953125,
+          "left": 1351.263671875,
+          "top": 402.453125,
+          "width": 13.78125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            199,
+            195,
+            189
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 1380.646484375,
+          "y": 410.953125,
+          "left": 1365.044921875,
+          "top": 402.453125,
+          "width": 31.203125,
+          "height": 17,
+          "color": "rgb(245, 241, 233)",
+          "size": 13,
+          "weight": 500,
+          "ratio": 17.25,
+          "pixels": 1,
+          "background": [
+            107,
+            103,
+            97
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Certifications",
+          "x": 1421.998046875,
+          "y": 485.890625,
+          "left": 1320.060546875,
+          "top": 464.890625,
+          "width": 203.875,
+          "height": 42,
+          "color": "rgb(255, 249, 238)",
+          "size": 32,
+          "weight": 600,
+          "ratio": 15.64,
+          "pixels": 16,
+          "background": [
+            19,
+            12,
+            8
+          ],
+          "target": 3
+        },
+        {
+          "text": "GitHub Foundations",
+          "x": 1380.146484375,
+          "y": 565.390625,
+          "left": 1320.060546875,
+          "top": 556.890625,
+          "width": 120.171875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            131,
+            55,
+            19
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "GitHub",
+          "x": 1348.896484375,
+          "y": 599.1875,
+          "left": 1320.060546875,
+          "top": 587.6875,
+          "width": 57.671875,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            107,
+            46,
+            13
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 1382.451171875,
+          "y": 599.1875,
+          "left": 1377.732421875,
+          "top": 587.6875,
+          "width": 9.4375,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            102,
+            44,
+            17
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 1408.771484375,
+          "y": 599.1875,
+          "left": 1387.169921875,
+          "top": 587.6875,
+          "width": 43.203125,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            98,
+            40,
+            14
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Data Analytics with Python",
+          "x": 1401.373046875,
+          "y": 694.6875,
+          "left": 1320.060546875,
+          "top": 686.1875,
+          "width": 162.625,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            63,
+            30,
+            13
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "NPTEL, IIT Roorkee",
+          "x": 1400.810546875,
+          "y": 728.484375,
+          "left": 1320.060546875,
+          "top": 716.984375,
+          "width": 161.5,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            58,
+            28,
+            8
+          ],
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "x": 1486.279296875,
+          "y": 728.484375,
+          "left": 1481.560546875,
+          "top": 716.984375,
+          "width": 9.4375,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            54,
+            27,
+            10
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "x": 1512.599609375,
+          "y": 728.484375,
+          "left": 1490.998046875,
+          "top": 716.984375,
+          "width": 43.203125,
+          "height": 23,
+          "color": "rgb(245, 241, 233)",
+          "size": 18,
+          "weight": 500,
+          "ratio": null,
+          "pixels": 0,
+          "background": [
+            51,
+            26,
+            10
+          ],
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "name": "contact",
+      "time": 19.991666,
+      "samples": [
+        {
+          "text": "Noida, India",
+          "x": 667.4140625,
+          "y": 280.578125,
+          "left": 627.203125,
+          "top": 272.078125,
+          "width": 80.421875,
+          "height": 17,
+          "color": "rgb(255, 212, 148)",
+          "size": 13,
+          "weight": 600,
+          "ratio": 14.52,
+          "pixels": 2,
+          "background": [
+            45,
+            20,
+            8
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Contact",
+          "x": 724.9296875,
+          "y": 330.015625,
+          "left": 627.203125,
+          "top": 293.515625,
+          "width": 195.453125,
+          "height": 73,
+          "color": "rgb(255, 249, 238)",
+          "size": 56,
+          "weight": 600,
+          "ratio": 18.45,
+          "pixels": 27,
+          "background": [
+            17,
+            9,
+            8
+          ],
+          "target": 3
+        },
+        {
+          "text": "Email",
+          "x": 649.4453125,
+          "y": 468.734375,
+          "left": 627.203125,
+          "top": 457.734375,
+          "width": 44.484375,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 14.7,
+          "pixels": 11,
+          "background": [
+            231,
+            192,
+            134
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "GitHub",
+          "x": 777.921875,
+          "y": 468.734375,
+          "left": 750.140625,
+          "top": 457.734375,
+          "width": 55.5625,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 13.93,
+          "pixels": 6,
+          "background": [
+            255,
+            212,
+            148
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LinkedIn",
+          "x": 918.9296875,
+          "y": 468.734375,
+          "left": 884.15625,
+          "top": 457.734375,
+          "width": 69.546875,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 11.14,
+          "pixels": 11,
+          "background": [
+            248,
+            206,
+            143
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "X",
+          "x": 1005.7265625,
+          "y": 468.734375,
+          "left": 1000.15625,
+          "top": 457.734375,
+          "width": 11.140625,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 13.5,
+          "pixels": 2,
+          "background": [
+            255,
+            212,
+            148
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "LeetCode",
+          "x": 1094.8515625,
+          "y": 468.734375,
+          "left": 1057.75,
+          "top": 457.734375,
+          "width": 74.203125,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 10.32,
+          "pixels": 11,
+          "background": [
+            248,
+            206,
+            143
+          ],
+          "target": 4.5
+        },
+        {
+          "text": "Download resume",
+          "x": 1249.65625,
+          "y": 468.734375,
+          "left": 1178.40625,
+          "top": 457.734375,
+          "width": 142.5,
+          "height": 22,
+          "color": "rgb(255, 212, 148)",
+          "size": 17,
+          "weight": 600,
+          "ratio": 12.63,
+          "pixels": 3,
+          "background": [
+            255,
+            212,
+            148
+          ],
+          "target": 4.5
+        }
+      ]
+    }
+  ]
+}
