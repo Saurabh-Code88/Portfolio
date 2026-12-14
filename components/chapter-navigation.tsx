@@ -176,9 +176,12 @@ export function ChapterNavigation() {
                   key={i}
                   x1={500 + x * r}
                   y1={500 + y * r}
-                  x2={500 + x * (r + 30 + (i % 5) * 15)}
-                  y2={500 + y * (r + 30 + (i % 5) * 15)}
-                  style={{ animationDelay: `${(i % 9) * -0.21}s` }}
+                  x2={500 + x * (r + 50 + (i % 5) * 32)}
+                  y2={500 + y * (r + 50 + (i % 5) * 32)}
+                  pathLength={100}
+                  strokeOpacity={0.5 + (i % 5) * 0.1}
+                  strokeWidth={0.7 + (i % 4) * 0.25}
+                  style={{ animationDelay: `${(i % 9) * -0.17}s`, animationDuration: `${0.55 + (i % 7) * 0.085}s` }}
                 />
               );
             })}

@@ -117,6 +117,19 @@ test("signature return starts at the displayed quaternion and ends at the fitted
   const before = out.position.clone();
   sampleStationApproach(path, 0.55 + 1e-7, out);
   assert.ok(out.position.distanceTo(before) < 1e-5);
+  const departureEnd = sampleCinematicSegment(returnDeparture(from), 1, createCinematicPose());
+  const joinedPath = stationApproach(home, departureEnd);
+  sampleStationApproach(joinedPath, 0, out);
+  assert.ok(out.position.distanceTo(departureEnd.position) < 1e-9);
+  assert.ok(out.quaternion.angleTo(departureEnd.quaternion) < 1e-6);
+  assert.equal(out.scale, departureEnd.scale);
+  sampleStationApproach(joinedPath, 1, out);
+  assert.ok(out.position.distanceTo(home.position) < 1e-9);
+  assert.ok(out.quaternion.angleTo(home.quaternion) < 1e-6);
+  assert.equal(out.scale, home.scale);
+  const finalDirection = home.position.clone().sub(joinedPath[1].curve.getPoint(.99999)).normalize();
+  const dockingNose = new Vector3(0, 0, 1).applyQuaternion(home.quaternion);
+  assert.ok(finalDirection.dot(dockingNose) > .999);
 });
 test("Home rotates around local +Z in 44 seconds without changing docking position or nose", () => {
   const state = createShipIdle(),

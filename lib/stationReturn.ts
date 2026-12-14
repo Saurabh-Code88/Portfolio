@@ -60,7 +60,7 @@ export function advanceStationReturn(
 }
 export function returnDeparture(from: CinematicPose) {
   const to = {
-    position: from.position.clone().add(new Vector3(0.8, 0.7, -13)),
+    position: from.position.clone().add(new Vector3(0.8, 0.7, -6)),
     quaternion: new Quaternion().setFromUnitVectors(
       new Vector3(0, 0, 1),
       new Vector3(0.1, 0.1, -1).normalize(),
@@ -76,9 +76,9 @@ export function returnDeparture(from: CinematicPose) {
   );
 }
 /** A distinct clockwise, two-leg XYZ approach. No ordinary destination path changes. */
-export function stationApproach(home: CinematicPose) {
-  const far = {
-    position: home.position.clone().add(new Vector3(-3, 2.5, -14)),
+export function stationApproach(home: CinematicPose, from?: CinematicPose) {
+  const far = from ?? {
+    position: home.position.clone().add(new Vector3(-3, 2.5, -7)),
     quaternion: new Quaternion().setFromUnitVectors(
       new Vector3(0, 0, 1),
       new Vector3(1, 0, 0.3).normalize(),
@@ -86,27 +86,28 @@ export function stationApproach(home: CinematicPose) {
     scale: home.scale,
   };
   const turn = {
-    position: home.position.clone().add(new Vector3(2, 0.7, -3)),
+    position: home.position.clone().add(new Vector3(2, 0.7, -2)),
     quaternion: new Quaternion().setFromUnitVectors(
       new Vector3(0, 0, 1),
       new Vector3(-0.6, -0.5, 0.7).normalize(),
     ),
     scale: home.scale,
   };
+  const dockingNose = new Vector3(0, 0, 1).applyQuaternion(home.quaternion);
   return [
     createCinematicSegment(
       far,
       turn,
-      home.position.clone().add(new Vector3(-1, 4, -11)),
-      home.position.clone().add(new Vector3(3, 3, -6)),
+      far.position.clone().add(new Vector3(0.6, 1.8, 0.9)),
+      home.position.clone().add(new Vector3(3, 2.4, -3.8)),
       0.48,
     ),
     createCinematicSegment(
       turn,
       home,
-      home.position.clone().add(new Vector3(2, -0.4, -1.5)),
-      home.position.clone().add(new Vector3(0.2, -0.5, -0.3)),
-      -0.3,
+      home.position.clone().add(new Vector3(2, -0.4, -1.2)),
+      home.position.clone().addScaledVector(dockingNose, -0.45),
+      -0.18,
     ),
   ];
 }
@@ -116,9 +117,11 @@ export function sampleStationApproach(
   out: CinematicPose,
 ) {
   const t = Math.max(0, Math.min(1, progress));
+  const local = t < 0.55 ? t / 0.55 : (t - 0.55) / 0.45;
   return sampleCinematicSegment(
     path[t < 0.55 ? 0 : 1],
-    t < 0.55 ? t / 0.55 : (t - 0.55) / 0.45,
+    // Accelerate into the arc; start the final docking brake earlier.
+    t < 0.55 ? local ** 1.1 : 1 - (1 - local) ** 1.35,
     out,
   );
 }

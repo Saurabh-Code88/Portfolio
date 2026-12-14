@@ -278,6 +278,8 @@ function FlightShip({
     document.body.removeAttribute("data-station-return");
     document.documentElement.style.removeProperty("--return-opacity");
     document.documentElement.style.removeProperty("--return-stars");
+    document.documentElement.style.removeProperty("--return-ship-x");
+    document.documentElement.style.removeProperty("--return-ship-y");
   },[]);
   const arrival = useRef(createShipArrival());
   const shipHull = useRef(SHIP_HULL.clone());
@@ -1035,7 +1037,8 @@ function FlightShip({
         }
         if(returningState.phase==="approach" && previous!=="approach") {
           if(!ready) document.body.dataset.returnPoster="true";
-          returnPaths.current.approach=stationApproach(path.anchors[0]);
+          sampleCinematicSegment(returnPaths.current.departure,1,cinematicPose);
+          returnPaths.current.approach=stationApproach(path.anchors[0],cinematicPose);
         }
         const phase=returningState.phase;
         const elapsed=now-returningState.started;
@@ -1044,13 +1047,18 @@ function FlightShip({
         document.documentElement.style.setProperty("--return-stars",String(phase==="hyperspace"||phase==="preparing"?.65:phase==="approach"?opacity*.65:0));
         if(document.body.dataset.stationReturn!==phase) document.body.dataset.stationReturn=phase;
         stationReturnStatus.publish(phase);
-        if(phase==="departing") sampleCinematicSegment(returnPaths.current.departure,elapsed/RETURN_TIMING.departure,cinematicPose);
+        if(phase==="departing") sampleCinematicSegment(returnPaths.current.departure,Math.min(1,elapsed/RETURN_TIMING.departure)**1.3,cinematicPose);
         else if(phase==="hyperspace"||phase==="preparing") sampleCinematicSegment(returnPaths.current.departure,1,cinematicPose);
         else if(phase==="approach" && returnPaths.current.approach) sampleStationApproach(returnPaths.current.approach,elapsed/RETURN_TIMING.approach,cinematicPose);
         else {
           cinematicPose.position.copy(path.anchors[0].position);cinematicPose.quaternion.copy(path.anchors[0].quaternion);cinematicPose.scale=path.anchors[0].scale;
           stagingIdle.current=createShipIdle();cancelReturn();
           document.querySelector<HTMLElement>(".chapter-introduction h1")?.focus({preventScroll:true});
+        }
+        if (returnPaths.current && state.camera instanceof PerspectiveCamera) {
+          worldToScreen(state.camera,cinematicPose.position,state.size.width,state.size.height,flightScreen);
+          document.documentElement.style.setProperty("--return-ship-x",`${flightScreen.x/state.size.width*100}%`);
+          document.documentElement.style.setProperty("--return-ship-y",`${flightScreen.y/state.size.height*100}%`);
         }
       }
       if(document.body.hasAttribute("data-return-poster")) {
@@ -1562,14 +1570,16 @@ function BackgroundScene({
     // Desktop Home needs a frontal key: the legacy key was behind the camera-facing hull.
     const lightBlend=journey && enabled ? 1 : 0;
     const departureLight=journey ? smoothstep(Math.min(1,coordinate/.3)) : 0;
+    // Reuse the return veil envelope and existing lights; normal chapter lighting is unchanged.
+    const returnLight=lightBlend*Number(document.documentElement.style.getPropertyValue("--return-opacity"));
     if (stagingKey.current) {
       stagingKey.current.position.set(-2+(5+3*departureLight)*lightBlend,3+(2+3*departureLight)*lightBlend,-4+16*lightBlend);
-      stagingKey.current.intensity=2.1+(1.1-.4*departureLight)*lightBlend;
+      stagingKey.current.intensity=2.1+(1.1-.4*departureLight)*lightBlend+.7*returnLight;
       stagingKey.current.color.lerpColors(originalKeyColor,stagedKeyColor,lightBlend);
     }
-    if (stagingFill.current) stagingFill.current.intensity=.24+(.26+.14*departureLight)*lightBlend;
-    if (stagingRim.current) { stagingRim.current.intensity=(1.4+departureLight)*lightBlend; stagingRim.current.visible=lightBlend>0; }
-    if (originalPoint.current) originalPoint.current.intensity=1.25*(1-lightBlend);
+    if (stagingFill.current) stagingFill.current.intensity=.24+(.26+.14*departureLight)*lightBlend+.22*returnLight;
+    if (stagingRim.current) { stagingRim.current.intensity=(1.4+departureLight)*lightBlend+.6*returnLight; stagingRim.current.visible=lightBlend>0; }
+    if (originalPoint.current) originalPoint.current.intensity=1.25*(1-lightBlend)+2.5*returnLight;
     if (farStars.current) {
       farStars.current.rotation.x = MathUtils.damp(farStars.current.rotation.x, pointer.current.y * 0.012, 1.5, delta);
       farStars.current.rotation.y = MathUtils.damp(farStars.current.rotation.y, pointer.current.x * 0.012, 1.5, delta);
