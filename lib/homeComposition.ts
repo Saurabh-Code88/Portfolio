@@ -11,8 +11,6 @@ export const HOME_COMPOSITION = {
   bottom: 68,
   framingClearance: 0.16,
   clearance: 0.032,
-  // Visual center of the annotated recess in centered, normalized station space.
-  dockingHub: [0, -0.10, 0.35] as const,
   depth: 8.35,
 };
 export const SHIP_HULL = new Box3(
@@ -160,20 +158,12 @@ export function createHomeComposition(
     else high = m;
   }
   const result = build(low);
-  // Retain the previous drag-fit reference independently of the recessed dock.
-  const framingShipY = result.ship.position.y - (c.framingClearance - c.clearance) * low;
-  const dockingHub = new Vector3(...c.dockingHub)
-    .multiplyScalar(result.station.scale)
-    .applyQuaternion(result.station.quaternion)
-    .add(result.station.position);
-  // Align the upright ship's stern with the visual hub, not the antenna envelope.
-  result.ship.position.copy(dockingHub);
-  result.ship.position.y += c.clearance * low - shipRotated.min.y * result.ship.scale;
+  // Keep the established scales and framing; lower only the ship toward the
+  // measured station envelope, retaining a positive geometry-safe clearance.
+  result.ship.position.y -= (c.framingClearance - c.clearance) * low;
   return {
     ...result,
     multiplier: low,
-    dockingHub,
-    framingShipY,
     shipBounds: projectedBounds(shipBox, result.ship, width, height),
     stationBounds: projectedBounds(
       stationPoints ?? stationBox,
@@ -209,7 +199,7 @@ export function fitStationDrag(
         sample.copy(point).applyQuaternion(rotation).y,
       );
   }
-  const shipBottom = shipBox.min.z * home.ship.scale + home.framingShipY;
+  const shipBottom = shipBox.min.z * home.ship.scale + home.ship.position.y;
   let low = 0,
     high = home.station.scale;
   for (let i = 0; i < 16; i++) {

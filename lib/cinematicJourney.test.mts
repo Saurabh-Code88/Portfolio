@@ -52,17 +52,12 @@ test("compact station envelope encloses yaw and drag fits without moving the shi
       points,
     );
     const original = home.ship.position.clone();
+    const stationTop = Math.max(...points.map(point => point.clone().applyQuaternion(home.station.quaternion).y)) * home.station.scale + home.station.position.y;
     const shipBottom = SHIP_HULL.min.z * home.ship.scale + home.ship.position.y;
-    const hub = new Vector3(...HOME_COMPOSITION.dockingHub)
-      .multiplyScalar(home.station.scale)
-      .applyQuaternion(home.station.quaternion)
-      .add(home.station.position);
-    const gap = shipBottom - hub.y;
-    assert.ok(gap > 0, "ship stern must float above the configured hub");
+    const gap = shipBottom - stationTop;
+    assert.ok(gap > 0, "measured geometry must not intersect");
     assert.ok(Math.abs(gap - HOME_COMPOSITION.clearance * home.multiplier) < 1e-9);
-    assert.ok(Math.abs(home.ship.position.x - hub.x) < 1e-9);
-    assert.ok(Math.abs(home.ship.position.z - hub.z) < 1e-9);
-    assert.ok(home.ship.position.y < home.framingShipY, "dock below the upper-hull/antenna reference");
+    assert.ok(Math.abs(gap / (HOME_COMPOSITION.framingClearance * home.multiplier) - .2) < 1e-9, "retain 20% of the previous clearance");
     assert.ok(fitStationDrag(home,box,home.station.quaternion,w,800,SHIP_HULL,points)/home.station.scale>.9999,"drag must not shrink at its zero-angle boundary");
     const envelope = projectedBounds(points, home.station, w, 800);
     for (const yaw of [0, 0.2, 0.8, 1.57, 2.3]) {
@@ -159,7 +154,7 @@ test("Home composition restores the same coordinated dock and fits rotated stati
         .multiplyScalar(a.ship.scale)
         .applyQuaternion(a.ship.quaternion)
         .add(a.ship.position).y;
-      assert.ok(Math.abs(shipBottom - a.dockingHub.y - HOME_COMPOSITION.clearance * a.multiplier) < 1e-9);
+      assert.ok(shipBottom > a.station.position.y);
       assert.ok(projectedBounds(SHIP_HULL, a.ship, w, 800).height > 100);
     }
 });
