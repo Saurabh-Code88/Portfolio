@@ -136,15 +136,25 @@ test("rush rotation stays longitudinal and brakes to whole turns with all effect
   assert.equal(stationReturnAppearance("preparing", 0).veil, 1);
   assert.equal(stationReturnAppearance("preparing", 0).stars, 0);
   let previousSpin = -Infinity, previousRise = Infinity;
+  let previousSpeed = RETURN_LOOK.spinSpeed;
   for (let i = 0; i <= 100; i++) {
     const look = stationReturnAppearance("approach", RETURN_TIMING.approach * i / 100);
     assert.ok(look.spin >= previousSpin - 1e-9);
     assert.ok(look.stationRise <= previousRise);
+    assert.ok(look.engine >= .55 && look.engine <= 1.3);
+    if (i > 0) {
+      const speed = (look.spin - previousSpin) / (RETURN_TIMING.approach / 100000);
+      assert.ok(speed >= -1e-9 && speed <= previousSpeed + 1e-9, "arrival must only decelerate");
+      assert.ok(speed <= 7 + 1e-9, "no corrective speed-up above the new peak");
+      previousSpeed = speed;
+    }
     const rotation = home.quaternion.clone().multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), look.spin));
     assert.ok(new Vector3(0, 0, 1).applyQuaternion(rotation).distanceTo(nose) < 1e-6);
     previousSpin = look.spin; previousRise = look.stationRise;
   }
   const settled = stationReturnAppearance("approach", RETURN_TIMING.approach);
+  assert.equal(stationReturnAppearance("hyperspace", 0).engine, 1.3);
+  assert.equal(stationReturnAppearance("approach", RETURN_TIMING.approach * RETURN_LOOK.settleAt).spin, settled.spin);
   assert.ok(Math.abs(settled.spin / (2 * Math.PI) - Math.round(settled.spin / (2 * Math.PI))) < 1e-9);
   assert.equal(settled.stationRise, 0);
   assert.equal(settled.engine, .55);

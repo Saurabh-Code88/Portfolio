@@ -10,9 +10,11 @@ import {
   DoubleSide,
   Material,
   Mesh,
+  MeshBasicMaterial,
   Object3D,
   PointLight,
   SRGBColorSpace,
+  SpriteMaterial,
   Texture,
 } from "three";
 import { useFrame } from "@react-three/fiber";
@@ -51,7 +53,7 @@ function disposeTexturedScene(scene: Object3D) {
   });
 }
 
-function useEngineGlow() {
+function useEngineGlow(returnPalette = false) {
   const texture = useMemo(() => {
     const canvas = document.createElement("canvas");
     canvas.width = 128;
@@ -59,39 +61,60 @@ function useEngineGlow() {
     const context = canvas.getContext("2d");
     if (context) {
       const gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
-      gradient.addColorStop(0, "rgba(255, 243, 207, 1)");
-      gradient.addColorStop(0.2, "rgba(255, 166, 63, .85)");
-      gradient.addColorStop(0.55, "rgba(255, 91, 25, .35)");
-      gradient.addColorStop(1, "rgba(255, 64, 12, 0)");
+      gradient.addColorStop(0, returnPalette ? "rgba(255, 249, 233, 1)" : "rgba(255, 243, 207, 1)");
+      gradient.addColorStop(0.2, returnPalette ? "rgba(255, 236, 200, .55)" : "rgba(255, 166, 63, .85)");
+      gradient.addColorStop(0.55, returnPalette ? "rgba(255, 221, 172, .12)" : "rgba(255, 91, 25, .35)");
+      gradient.addColorStop(1, returnPalette ? "rgba(255, 221, 172, 0)" : "rgba(255, 64, 12, 0)");
       context.fillStyle = gradient;
       context.fillRect(0, 0, 128, 128);
     }
     const result = new CanvasTexture(canvas);
     result.colorSpace = SRGBColorSpace;
     return result;
-  }, []);
+  }, [returnPalette]);
   useEffect(() => () => texture.dispose(), [texture]);
   return texture;
 }
 
 function EngineEffects({ position, power }: { position: readonly [number, number, number]; power: MutableRefObject<number> }) {
   const glow = useEngineGlow();
+  const returnGlow = useEngineGlow(true);
+  const warmWhite = useMemo(() => new Color("#ffe8bd"), []);
   const group = useRef<Object3D>(null);
   const light = useRef<PointLight>(null);
+  const flame = useRef<Mesh>(null);
+  const glowMaterial = useRef<SpriteMaterial>(null);
+  const flameMaterial = useRef<MeshBasicMaterial>(null);
   useFrame(() => {
     const intensity = Math.max(0.1, power.current);
-    group.current?.scale.setScalar(intensity);
-    if (light.current) light.current.intensity = 1.5 * intensity;
+    // Existing return envelope only; ordinary engine appearance is restored at zero.
+    const returning = Number(document.documentElement.style.getPropertyValue("--return-light"));
+    group.current?.scale.setScalar(intensity * (1 - .25 * returning));
+    flame.current?.scale.set(1 - .5 * returning, 1 - .75 * returning, 1 - .5 * returning);
+    if (light.current) {
+      light.current.intensity = 1.5 * intensity * (1 - .35 * returning);
+      light.current.color.set("#ff9d3b").lerp(warmWhite, returning);
+    }
+    if (glowMaterial.current) {
+      const map = returning > 0 ? returnGlow : glow;
+      if (glowMaterial.current.map !== map) { glowMaterial.current.map = map; glowMaterial.current.needsUpdate = true; }
+      glowMaterial.current.color.set("#ffb55d").lerp(warmWhite, returning);
+      glowMaterial.current.opacity = .86 * (1 - .25 * returning);
+    }
+    if (flameMaterial.current) {
+      flameMaterial.current.color.set("#ff9d3b").lerp(warmWhite, returning);
+      flameMaterial.current.opacity = .34 * (1 - .85 * returning);
+    }
   });
   return (
     <group position={position as [number, number, number]}>
       <group ref={group}>
         <sprite scale={[0.34, 0.34, 1]}>
-        <spriteMaterial map={glow} color={new Color("#ffb55d")} transparent opacity={0.86} blending={AdditiveBlending} depthWrite={false} />
+        <spriteMaterial ref={glowMaterial} map={glow} color={new Color("#ffb55d")} transparent opacity={0.86} blending={AdditiveBlending} depthWrite={false} />
         </sprite>
-        <mesh position={[0, 0, -0.16 * forwardSign]} rotation={[-Math.PI / 2, 0, 0]}>
+        <mesh ref={flame} position={[0, 0, -0.16 * forwardSign]} rotation={[-Math.PI / 2, 0, 0]}>
           <coneGeometry args={[0.075, 0.3, 12, 1, true]} />
-          <meshBasicMaterial color="#ff9d3b" transparent opacity={0.34} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
+          <meshBasicMaterial ref={flameMaterial} color="#ff9d3b" transparent opacity={0.34} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
         </mesh>
         <pointLight ref={light} position={[0, 0, -0.1 * forwardSign]} color="#ff9d3b" intensity={1.5} distance={1.4} decay={2} />
       </group>

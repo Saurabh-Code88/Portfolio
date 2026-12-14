@@ -14,7 +14,7 @@ export const RETURN_TIMING = {
   maximumPrepare: 2200,
   approach: 2300,
 };
-export const RETURN_LOOK = { enlargement: 1.2, spinSpeed: 12, stationRise: 2.4, settleAt: .8 };
+export const RETURN_LOOK = { enlargement: 1.2, spinSpeed: 7, enginePeak: 1.3, stationRise: 2.4, settleAt: .8 };
 /** Pure samples of the existing phase clock, not a second animation owner. */
 export function stationReturnAppearance(phase: ReturnPhase, elapsed: number) {
   const t = Math.max(0, Math.min(1, elapsed / (phase === "departing" ? RETURN_TIMING.departure : phase === "hyperspace" ? RETURN_TIMING.hyperspace : RETURN_TIMING.approach)));
@@ -22,14 +22,15 @@ export function stationReturnAppearance(phase: ReturnPhase, elapsed: number) {
   const rushSpin = recallSpin + RETURN_LOOK.spinSpeed * RETURN_TIMING.hyperspace / 1000;
   const arrival = Math.min(1, t / RETURN_LOOK.settleAt);
   const eased = easeCinematic(arrival);
-  const finalSpin = Math.ceil((rushSpin + RETURN_LOOK.spinSpeed * RETURN_TIMING.approach * RETURN_LOOK.settleAt / 2000) / (2 * Math.PI)) * 2 * Math.PI;
-  // Hermite braking starts at rush speed and ends at an exact whole revolution.
-  const spin = rushSpin + (finalSpin - rushSpin) * (3 * arrival ** 2 - 2 * arrival ** 3)
-    + RETURN_LOOK.spinSpeed * RETURN_TIMING.approach * RETURN_LOOK.settleAt / 1000 * arrival * (1 - arrival) ** 2;
-  if (phase === "departing") return { veil: .94 * easeCinematic(t), reveal: 0, stars: .7 * easeCinematic(t), light: easeCinematic(t), engine: .55 + 1.65 * easeCinematic(t), spin: recallSpin * t * t, stationRise: 0 };
-  if (phase === "hyperspace") return { veil: .94, reveal: 0, stars: 1, light: 1, engine: 2.2, spin: recallSpin + RETURN_LOOK.spinSpeed * Math.max(0, elapsed) / 1000, stationRise: 0 };
-  if (phase === "preparing") return { veil: 1, reveal: 0, stars: 0, light: 1, engine: 2.2, spin: rushSpin, stationRise: RETURN_LOOK.stationRise };
-  if (phase === "approach") return { veil: 1 - easeCinematic(Math.min(1, t / .35)), reveal: easeCinematic(Math.min(1, t / .35)), stars: 1 - easeCinematic(Math.min(1, t / .45)), light: 1 - eased, engine: .55 + 1.65 * (1 - eased), spin, stationRise: RETURN_LOOK.stationRise * (1 - eased) };
+  const finalSpin = Math.round((rushSpin + RETURN_LOOK.spinSpeed * RETURN_TIMING.approach * RETURN_LOOK.settleAt / 2000) / (2 * Math.PI)) * 2 * Math.PI;
+  // Power-law braking matches rush speed, only decelerates, and lands on a whole turn.
+  const brakingPower = RETURN_LOOK.spinSpeed * RETURN_TIMING.approach * RETURN_LOOK.settleAt / 1000 / (finalSpin - rushSpin);
+  const spin = rushSpin + (finalSpin - rushSpin) * (1 - (1 - arrival) ** brakingPower);
+  const engineBoost = RETURN_LOOK.enginePeak - .55;
+  if (phase === "departing") return { veil: .94 * easeCinematic(t), reveal: 0, stars: .7 * easeCinematic(t), light: easeCinematic(t), engine: .55 + engineBoost * easeCinematic(t), spin: recallSpin * t * t, stationRise: 0 };
+  if (phase === "hyperspace") return { veil: .94, reveal: 0, stars: 1, light: 1, engine: RETURN_LOOK.enginePeak, spin: recallSpin + RETURN_LOOK.spinSpeed * Math.max(0, elapsed) / 1000, stationRise: 0 };
+  if (phase === "preparing") return { veil: 1, reveal: 0, stars: 0, light: 1, engine: RETURN_LOOK.enginePeak, spin: rushSpin, stationRise: RETURN_LOOK.stationRise };
+  if (phase === "approach") return { veil: 1 - easeCinematic(Math.min(1, t / .35)), reveal: easeCinematic(Math.min(1, t / .35)), stars: 1 - easeCinematic(Math.min(1, t / .45)), light: 1 - eased, engine: .55 + engineBoost * (1 - eased), spin, stationRise: RETURN_LOOK.stationRise * (1 - eased) };
   return { veil: 0, reveal: 0, stars: 0, light: 0, engine: .55, spin: 0, stationRise: 0 };
 }
 export const createStationReturn = () => ({
