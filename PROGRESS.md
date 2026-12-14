@@ -1,16 +1,16 @@
-# Progress
-Branch: feature/cinematic-space-redesign; starting checkpoint b9ee85a.
-Done: Desktop cinematic readability using layered glyph shadows and text-sized feathered radial contrast.
-Typography: Existing fonts; headings600, body16–18px/500/1.75, metadata13px, technology labels14px; near-white copy.
-Contrast: Per-destination peak/center: Home.22/45%, Toolkit.32/46%, Projects.36/47%, Research.44/50%, Experience.46/52%, Contact.46/50%.
-Motion: Contrast inherits existing measured-journey reveal opacity/transform; no new subscription or animation loop.
-Protected: Initialization, readiness, canvas/model lifecycle, seeking, paths, hyperspace, authentic SVG colors/filters unchanged.
-Interaction: Isolated negative decoration has pointer-events:none; Home station hover/drag passes.
-Validation: lint0, typecheck0, test0(45/45), build0(18 routes); initial transient font-loader build1, unchanged retry0.
-Browser:24 production decoded frames at1024/1280/1440/1920; original fonts verified; zero page errors.
-Checks:12 production checks pass; manual/reverse, keyboard chapters, nested scrolling, station return,16 SVG routes.
-Fallbacks:375/768px, reduced motion and canvas-disabled pass; no page/console errors.
-Evidence: docs/validation/readability includes six paired1280 screenshots, frame/font metadata and interaction results.
-Contrast:24 frames/276 representative runs; zero sampled failures; normal minimum10.32:1, large minimum8.14:1.
-Limits: Existing capped content still uses nested scrolling; software rendering; contrast samples do not certify every travel frame.
-Next: Owner visual review; task complete. No push, merge or deployment.
+﻿# Progress
+Branch: feature/cinematic-space-redesign; Session 02.1 cinematic composition and readability.
+Done: Desktop-only CSS; Projects shifted right, Research and Experience narrowed left, Contact moved to darker right band.
+Done: Stacked research/experience detail, vertical Contact links, balanced headings, stronger date hierarchy and opaque supporting notes.
+Contrast: Broader text-sized feathered ellipses; Research .62, Experience .68, Contact .72. Home support unchanged.
+Constants: Projects width56%/left38%; Research44%/left5%; Experience46%/left5%; Contact29%/left66%.
+Protected: Home, ship positions, assets, logo colors, rendering/loading, journey, scrolling and fallback systems unchanged.
+Validation: lint0, typecheck0, test0 (45/45), final build0; initial sandbox font-fetch build1, network retry0.
+Correction: 1024px Experience intrinsic grid overflow fixed with min-width:0 and wrapping; corrected production build0.
+Browser: Final native Edge matrix0; all24 chapter/width combinations at1024/1280/1440/1920; zero captured page/console errors.
+Fallback samples:375/768px and reduced motion; no document-width overflow.
+Evidence: docs/validation/session-02-1; six representative1280px screenshots, full matrix and contrast JSON.
+Contrast:33 measured runs across Research/Experience/Contact; min12.76:1; no sampled failures; outlined-text support included.
+Limits: SwiftShader/software decode; samples do not certify every glyph or travel frame; dense chapters retain nested scrolling.
+Next: Owner personal visual review required before another session. Tune widths/gradient strengths only after that review.
+Delivery: Commit style: refine cinematic composition and readability; no push, merge or deployment.

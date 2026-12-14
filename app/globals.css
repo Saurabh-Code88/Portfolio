@@ -2460,10 +2460,35 @@ body.space-background--fallback .hero-page .hero-ship-trigger { display: none; }
     /* Chronological footage moves the sun under research, education and contact copy. */
     #toolkit { --reading-strength: .32; --reading-center: 46%; }
     #projects { --reading-strength: .36; --reading-center: 47%; }
-    #research { --reading-strength: .44; --reading-center: 50%; }
-    #experience { --reading-strength: .46; --reading-center: 52%; }
-    #contact { --reading-strength: .46; --reading-center: 50%; }
+    #research { --reading-strength: .62; --reading-center: 46%; }
+    #experience { --reading-strength: .68; --reading-center: 45%; }
+    #contact { --reading-strength: .72; --reading-center: 50%; }
     .chapter-introduction { --reading-strength: .22; --reading-center: 45%; }
+
+    /* Use the darker sides of each decoded chapter, retaining the existing
+       ship reservations and native overflow. Home is deliberately excluded. */
+    #projects { width: 56%; margin-left: 38%; }
+    #research { width: 44%; margin-right: 51%; }
+    #experience { width: 46%; margin-left: 5%; margin-right: 49%; }
+    #contact { width: 29%; margin-left: 66%; margin-right: 5%; padding-inline: 20px; }
+    :is(#research .research-panel__details, #experience .experience-layout) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    #experience :is(.experience-column, .education-column, .education-column > section) {
+      min-width: 0;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #experience :is(h3, h4, p, li) { overflow-wrap: anywhere; }
+    #contact .contact-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+    #contact .contact-links a { min-height: 44px; padding-block: 10px; }
+    .content-section .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .content-section :is(h2, h3) { text-wrap: balance; }
+    #experience h2 { font-size: clamp(30px, 2.7vw, 44px); }
+    .content-section :is(p, li) { max-width: 60ch; }
+    .content-section .content-note { opacity: 1; }
+    .content-section h4 { line-height: 1.6; }
+    .content-section .experience-date { color: #ffd494; font-weight: 600; }
 
     :is(.content-section, .chapter-introduction, .chapter-navigation, .site-header, .cockpit-frame) {
       text-shadow: var(--reading-shadow);
@@ -2508,6 +2533,15 @@ body.space-background--fallback .hero-page .hero-ship-trigger { display: none; }
       background: radial-gradient(ellipse 45% 50% at var(--reading-center) 50%,
         rgb(5 7 10 / var(--reading-strength)) 0%,
         rgb(5 7 10 / calc(var(--reading-strength) * .4)) 55%,
+        rgb(5 7 10 / 0%) 100%);
+    }
+    /* A wider, flatter core supports whole lines, rather than just their
+       centers. The outer feather reaches zero before the decoration ends. */
+    .content-section :is(h2, h3, h4, p, li, summary, .contact-links a)::before {
+      inset: -16px -28px;
+      background: radial-gradient(ellipse 50% 50% at var(--reading-center) 50%,
+        rgb(5 7 10 / var(--reading-strength)) 0% 40%,
+        rgb(5 7 10 / calc(var(--reading-strength) * .65)) 65%,
         rgb(5 7 10 / 0%) 100%);
     }
   }
