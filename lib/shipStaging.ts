@@ -29,7 +29,7 @@ export const DESTINATION_STAGES = [
     nose: [0, 1, 0],
     levitation: 0,
     period: 6,
-    axialPeriod: 44,
+    axialPeriod: 0, // Docked: no automatic axial rotation.
     bank: 0,
     profile: "docked",
     departure: [0.6, 0.3, 16],
@@ -170,7 +170,7 @@ export function applyShipIdle(
   state.elapsed += Math.min(delta, 0.25);
   state.weight = Math.min(1, state.elapsed / 1.2);
   const blend = state.weight * state.weight * (3 - 2 * state.weight);
-  state.angle = (state.elapsed * Math.PI * 2) / stage.axialPeriod;
+  state.angle = stage.axialPeriod > 0 ? (state.elapsed * Math.PI * 2) / stage.axialPeriod : 0;
   pose.position.y +=
     Math.sin((state.elapsed * Math.PI * 2) / stage.period) *
     stage.levitation *

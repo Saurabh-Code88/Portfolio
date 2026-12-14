@@ -131,7 +131,7 @@ test("signature return starts at the displayed quaternion and ends at the fitted
   const dockingNose = new Vector3(0, 0, 1).applyQuaternion(home.quaternion);
   assert.ok(finalDirection.dot(dockingNose) > .999);
 });
-test("Home rotates around local +Z in 44 seconds without changing docking position or nose", () => {
+test("Home holds its docking position and full orientation without idle levitation or rotation", () => {
   const state = createShipIdle(),
     home = createHomeComposition(1280, 800).ship,
     out = createCinematicPose(),
@@ -141,6 +141,7 @@ test("Home rotates around local +Z in 44 seconds without changing docking positi
     out.quaternion.copy(home.quaternion);
     applyShipIdle(state, 0, 1 / 60, out, q);
     assert.ok(out.position.equals(home.position));
+    assert.ok(out.quaternion.angleTo(home.quaternion) < 1e-6);
     assert.ok(
       new Vector3(0, 0, 1)
         .applyQuaternion(out.quaternion)
@@ -148,5 +149,5 @@ test("Home rotates around local +Z in 44 seconds without changing docking positi
         1e-6,
     );
   }
-  assert.ok(Math.abs(state.angle - 2 * Math.PI) < 1e-8);
+  assert.equal(state.angle, 0);
 });

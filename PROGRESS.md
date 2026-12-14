@@ -1,15 +1,16 @@
 ﻿# Progress
-Branch: feature/cinematic-space-redesign; revised Session02A.1 shared fallback modernization; baseline d3dc68e.
-Root cause: Initial server markup uses the shared genuine fallback hero/navigation, not a separate cached loading screen.
-Done: Fallback now leads with the current editorial name, role and description; backend positioning copy and stack subline retained below.
-Done: Hero HUD wrappers/artwork removed; plain text CTAs, warm-white headings and feathered localized text support replace boxed panels.
-Navigation: Existing links and responsive behavior preserved; non-cinematic Home uses sentence case, no numbered labels/outlined controls or cockpit decoration.
-Preserved: Static SVG ship, cosmic layers, source-backed proof points, project/resume links, semantic headings and visible keyboard focus.
-Scope: Only components/hero.tsx and presentation CSS changed, plus this handoff. No state, timers or readiness markers added.
-Protected: Initialization, mode/fallback selection, loading/readiness, canvas/Suspense/GLB lifecycle, WebGL and adaptive DPR untouched.
-Preserved: Working cinematic desktop content/header, chapter transitions, native scrolling, video and hyperspace logic unchanged.
-Constants: Editorial heading44-78px, body16px/1.7; existing genuine-fallback stacking also applies before client mode selection.
-Validation: lint0, typecheck0, test0(46/46), single production build0; diff check0.
-Browser: No captures or visual verification, as requested.
-Next: Owner checks initial handoff, real fallback/no-JavaScript content, mobile/tablet navigation and typography.
-Delivery: style: modernize legacy fallback presentation; no push, merge or deployment.
+Branch: feature/cinematic-space-redesign; Session02A.2 Home docking composition; baseline69a44b2.
+Done: Post-fit Home ship Y lowered by0.128*multiplier; existing centered X/Z and docking quaternion retained.
+Old/new: Geometric clearance0.16*multiplier ->0.032*multiplier (80% reduction); framing calibration remains0.16.
+Preserved: Original fit search and both scales, station pose, depth8.35/FOV48, lighting and Home introduction.
+Idle: Home levitation0 unchanged; axial period44s ->0 (disabled); all other destination parameters unchanged.
+Drag: Associated clearance check0.08 world units ->0.032*home.multiplier to preserve the tighter safe dock.
+References: Existing shared Home composition feeds departure and Return to Station; no scene/controller edits needed.
+Regression: Geometry-envelope separation and80% clearance reduction, zero-angle drag fit, static Home orientation, shared arrival endpoints.
+Validation: lint0, typecheck0; initial full tests1 (45/46), one obsolete Home-spin expectation updated, focused idle recheck0.
+Validation: One production build0; diff check0. Full suite not repeated after the focused correction.
+Protected: No GLB, loading/readiness, initialization, canvas/Suspense, WebGL/DPR/fallback, scroll/video or transition changes.
+Browser: No captures, as requested. Geometric clearance is measured against the existing runtime bounds/envelope, not captured pixels.
+Limits: Perspective and conservative hull margins affect perceived surface gap; owner verifies actual docking appearance and non-intersection.
+Next: Owner checks dock alignment, Home idle, departure and hyperspace return. Tune only docking clearance after review.
+Delivery: style: refine home orbital docking composition; no push, merge or deployment.

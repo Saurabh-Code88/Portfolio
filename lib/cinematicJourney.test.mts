@@ -27,6 +27,7 @@ import {
 
 import { createShipArrival, updateShipArrival } from "./shipArrival.ts";
 import {
+  HOME_COMPOSITION,
   fitStationDrag,
   createHomeComposition,
   projectedBounds,
@@ -51,6 +52,12 @@ test("compact station envelope encloses yaw and drag fits without moving the shi
       points,
     );
     const original = home.ship.position.clone();
+    const stationTop = Math.max(...points.map(point => point.clone().applyQuaternion(home.station.quaternion).y)) * home.station.scale + home.station.position.y;
+    const shipBottom = SHIP_HULL.min.z * home.ship.scale + home.ship.position.y;
+    const gap = shipBottom - stationTop;
+    assert.ok(gap > 0, "measured geometry must not intersect");
+    assert.ok(Math.abs(gap - HOME_COMPOSITION.clearance * home.multiplier) < 1e-9);
+    assert.ok(Math.abs(gap / (HOME_COMPOSITION.framingClearance * home.multiplier) - .2) < 1e-9, "retain 20% of the previous clearance");
     assert.ok(fitStationDrag(home,box,home.station.quaternion,w,800,SHIP_HULL,points)/home.station.scale>.9999,"drag must not shrink at its zero-angle boundary");
     const envelope = projectedBounds(points, home.station, w, 800);
     for (const yaw of [0, 0.2, 0.8, 1.57, 2.3]) {
@@ -253,7 +260,7 @@ test("idle composes local axial rotation, fades in and holds no travel clock", (
   applyShipIdle(state, -1, 1 / 60, pose, rotation);
   assert.equal(state.weight, 0);
   applyShipIdle(state, 0, 1 / 60, pose, rotation);
-  assert.ok(state.angle > 0);
+  assert.equal(state.angle, 0);
 });
 const panels = CINEMATIC_ANCHORS.map((a, i) => ({
   id: a.id,

@@ -9,7 +9,8 @@ export const HOME_COMPOSITION = {
   shipAxialAngle: Math.PI / 4,
   top: 96,
   bottom: 68,
-  clearance: 0.16,
+  framingClearance: 0.16,
+  clearance: 0.032,
   depth: 8.35,
 };
 export const SHIP_HULL = new Box3(
@@ -116,7 +117,7 @@ export function createHomeComposition(
       position: new Vector3(
         0,
         rotatedStation.max.y * stationScale +
-          c.clearance * multiplier -
+          c.framingClearance * multiplier -
           shipRotated.min.y * shipScale,
         8 - c.depth,
       ),
@@ -157,6 +158,9 @@ export function createHomeComposition(
     else high = m;
   }
   const result = build(low);
+  // Keep the established scales and framing; lower only the ship toward the
+  // measured station envelope, retaining a positive geometry-safe clearance.
+  result.ship.position.y -= (c.framingClearance - c.clearance) * low;
   return {
     ...result,
     multiplier: low,
@@ -211,7 +215,7 @@ export function fitStationDrag(
       b.right <= width * 0.96 &&
       b.top >= HOME_COMPOSITION.top &&
       b.bottom <= height - HOME_COMPOSITION.bottom &&
-      stationTop * scale + home.station.position.y < shipBottom - 0.08;
+      stationTop * scale + home.station.position.y < shipBottom - HOME_COMPOSITION.clearance * home.multiplier;
     if (fits) low = scale;
     else high = scale;
   }
