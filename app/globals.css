@@ -2402,7 +2402,9 @@ body.space-background--fallback .hero-page .hero-ship-trigger { display: none; }
   .content-section h3 { font-size: clamp(24px,2vw,32px); line-height: 1.25; font-weight: 500; color: var(--ink); }
   .content-section h4 { font-size: 13px; color: var(--amber); font-weight: 500; margin: 18px 0 6px; }
   .content-section :is(.section-kicker,.experience-date,.content-note,.editorial-index) { font-size: 12px; line-height: 1.6; }
-  .chapter-introduction { pointer-events: auto; top: 104px; width: min(36vw,560px); max-height: calc(50svh - 112px); overflow-y: auto; scrollbar-width: thin; }
+  .chapter-introduction { pointer-events: auto; top: 104px; width: min(36vw,560px); max-height: none; overflow: visible; }
+  .chapter-navigation__identity { min-width: 0; overflow-wrap: anywhere; }
+  .chapter-navigation__actions { flex-shrink: 0; }
   .chapter-introduction h1 { font-size: clamp(44px,4.1vw,78px); line-height: .98; letter-spacing: -.045em; font-weight: 500; margin: 6px 0; max-width: 10ch; }
   .chapter-introduction p { font-size: clamp(15px,1.1vw,17px); line-height: 1.55; max-width: 38ch; margin: 6px 0; }
   .chapter-introduction .chapter-introduction__eyebrow { font-size: 12px; letter-spacing: .06em; }
