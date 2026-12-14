@@ -2,7 +2,7 @@
 
 import { profile, profileContactLinks } from "@/content/profile";
 import { heroCopy, heroProofPoints } from "@/content/hero";
-import { HudFrame } from "@/components/hud-frame";
+import { expeditionCopy } from "@/content/expedition";
 
 export function Hero() {
   const resumeLink = profileContactLinks.find(({ download }) => download);
@@ -17,13 +17,16 @@ export function Hero() {
             <div className="hero-starfield__layer hero-starfield__layer--near" />
           </div>
           <div className="hero-panel__content">
-            <HudFrame variant="left" className="hero-frame hero-frame--intro">
+            <div className="hero-frame hero-frame--intro">
               <p className="hero-kicker">
-                {profile.name} · {profile.role}
+                {expeditionCopy.eyebrow}
               </p>
-              <h1 id="hero-heading">{profile.headline}</h1>
+              <h1 id="hero-heading">{profile.name}.</h1>
+              <p className="hero-editorial-role">{expeditionCopy.role}</p>
+              <p className="hero-editorial-description">{expeditionCopy.description}</p>
+              <p className="hero-positioning">{profile.role} · {profile.headline}</p>
               <p className="hero-subline">{profile.subline}</p>
-            </HudFrame>
+            </div>
             <div className="hero-static-ship" aria-hidden="true">
               <svg viewBox="0 0 240 300" role="presentation" focusable="false">
                 <path className="hero-static-ship__outline" d="M120 10 151 88 151 166 194 220 145 207 120 283 95 207 46 220 89 166 89 88Z" />
@@ -32,7 +35,7 @@ export function Hero() {
                 <circle cx="120" cy="130" r="5" />
               </svg>
             </div>
-            <HudFrame variant="right" className="hero-frame hero-frame--proof">
+            <div className="hero-frame hero-frame--proof">
               <p className="hero-frame__eyebrow">{heroCopy.proofPointsLabel}</p>
               <ul className="hero-proof-points" aria-label={heroCopy.proofPointsLabel}>
                 {heroProofPoints.map((point) => (
@@ -50,7 +53,7 @@ export function Hero() {
                   </a>
                 )}
               </div>
-            </HudFrame>
+            </div>
           </div>
           <button
             className="hero-ship-trigger"

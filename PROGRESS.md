@@ -1,16 +1,15 @@
 ﻿# Progress
-Branch: feature/cinematic-space-redesign; Session02A isolated hyperspace refinement; baseline94302dd.
-Done: Existing return veil has a feathered opening following the projected ship; departure depth reduced from13 to6 units.
-Done: Existing key/fill/rim/point lights receive return-envelope-only boosts; normal chapter lighting unchanged.
-Done: Existing44 SVG streaks have varied lengths, widths, brightness and0.55-1.06s outward animation cycles.
-Motion: Departure uses1.3 acceleration shaping; approach legs use1.1/1.35 shaping for acceleration and earlier docking braking.
-Continuity: Approach starts at the held departure pose; final curve tangent aligns with the fitted Home nose; exact Home pose retained.
-Constants: Phase durations and preparation/readiness gates unchanged; no additional controller, light, renderer, blur or dependency.
-Preserved: Cancellation/Skip and cleanup, native scroll, video scrubbing, chapter fades and compact reading layouts.
-Protected: Initialization, loading, readiness, canvas lifecycle, WebGL/DPR/fallback selection and both GLBs untouched.
-Validation: lint0; test0(46/46); standalone typecheck2 found projection scope error, fixed before the single production build0.
-Types: Corrected TypeScript validated by production build; standalone check not repeated to respect the once-only budget.
-Regression: Departure/approach position, quaternion and scale continuity; fitted Home endpoint and docking tangent; existing cancellation tests.
-Browser: No captures or animation verification, as requested.
-Next: Owner verifies rear hull/aperture visibility, streak intensity, clockwise arc and final docking on the actual browser.
-Delivery: feat: refine hyperspace return choreography; no push, merge or deployment.
+Branch: feature/cinematic-space-redesign; revised Session02A.1 shared fallback modernization; baseline d3dc68e.
+Root cause: Initial server markup uses the shared genuine fallback hero/navigation, not a separate cached loading screen.
+Done: Fallback now leads with the current editorial name, role and description; backend positioning copy and stack subline retained below.
+Done: Hero HUD wrappers/artwork removed; plain text CTAs, warm-white headings and feathered localized text support replace boxed panels.
+Navigation: Existing links and responsive behavior preserved; non-cinematic Home uses sentence case, no numbered labels/outlined controls or cockpit decoration.
+Preserved: Static SVG ship, cosmic layers, source-backed proof points, project/resume links, semantic headings and visible keyboard focus.
+Scope: Only components/hero.tsx and presentation CSS changed, plus this handoff. No state, timers or readiness markers added.
+Protected: Initialization, mode/fallback selection, loading/readiness, canvas/Suspense/GLB lifecycle, WebGL and adaptive DPR untouched.
+Preserved: Working cinematic desktop content/header, chapter transitions, native scrolling, video and hyperspace logic unchanged.
+Constants: Editorial heading44-78px, body16px/1.7; existing genuine-fallback stacking also applies before client mode selection.
+Validation: lint0, typecheck0, test0(46/46), single production build0; diff check0.
+Browser: No captures or visual verification, as requested.
+Next: Owner checks initial handoff, real fallback/no-JavaScript content, mobile/tablet navigation and typography.
+Delivery: style: modernize legacy fallback presentation; no push, merge or deployment.
