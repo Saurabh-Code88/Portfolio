@@ -1,7 +1,37 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { arrivalExpansion, fluidRevealStyle, JOURNEY_SCROLL_FACTOR, smoothJourneyPosition } from "./journeyMotion.ts";
+import { arrivalExpansion, chapterContentStyle, fluidRevealStyle, JOURNEY_SCROLL_FACTOR, smoothJourneyPosition } from "./journeyMotion.ts";
 import { createScrollOrbitSample, sampleScrollOrbit } from "./scrollOrbit.ts";
+
+test("chapter fades leave a clear flight interval and stationary content", () => {
+  const offsets = [0, 1000, 2300, 3500];
+  for (let i = 0; i < offsets.length - 1; i++) {
+    const start = offsets[i], gap = offsets[i + 1] - start;
+    assert.equal(chapterContentStyle(start, offsets, i).opacity, 1);
+    assert.equal(chapterContentStyle(start + gap, offsets, i + 1).opacity, 1);
+    for (const t of [.22, .5, .76]) {
+      const x = start + gap * t;
+      assert.ok(chapterContentStyle(x, offsets, i).opacity < 1e-12);
+      assert.ok(chapterContentStyle(x, offsets, i + 1).opacity < 1e-12);
+    }
+    const forward = [];
+    for (let step = 0; step <= 100; step++) {
+      const x = start + gap * step / 100;
+      const values = offsets.map((offset, index) => {
+        const style = chapterContentStyle(x, offsets, index);
+        assert.equal(offset - x + style.x, 0);
+        assert.ok(Math.abs(style.y) <= 12);
+        return style.opacity;
+      });
+      assert.ok(values.filter(opacity => opacity > 1e-12).length <= 1);
+      forward.push(values);
+    }
+    for (let step = 100; step >= 0; step--) {
+      const x = start + gap * step / 100;
+      assert.deepEqual(offsets.map((_, index) => chapterContentStyle(x, offsets, index).opacity), forward[step]);
+    }
+  }
+});
 
 test("desktop pacing reduces distance per wheel input; easing is bounded and reversible", () => {
   assert.ok(JOURNEY_SCROLL_FACTOR >= 2.5);

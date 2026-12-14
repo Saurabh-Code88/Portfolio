@@ -1,5 +1,19 @@
 export const JOURNEY_SCROLL_FACTOR = 3;
 export const JOURNEY_RESPONSE = 10;
+export const CHAPTER_DEPARTURE_END = .22;
+export const CHAPTER_ARRIVAL_START = .76;
+
+/** Position-only choreography: reversing scroll retraces exactly the same fade. */
+export function chapterContentStyle(x: number, offsets: readonly number[], index: number) {
+  const offset = offsets[index];
+  const before = x < offset;
+  const neighbor = offsets[index + (before ? -1 : 1)];
+  const distance = Math.abs(x - offset) / Math.max(1, Math.abs((neighbor ?? offset) - offset));
+  const span = before ? 1 - CHAPTER_ARRIVAL_START : CHAPTER_DEPARTURE_END;
+  const t = Math.max(0, Math.min(1, distance / span));
+  const opacity = 1 - t * t * (3 - 2 * t);
+  return { opacity, x: x - offset, y: (before ? 1 : -1) * 12 * (1 - opacity) };
+}
 export function smoothJourneyPosition(current: number, target: number, seconds: number) {
   const next = current + (target - current) * (1 - Math.exp(-JOURNEY_RESPONSE * Math.max(0, Math.min(.1, seconds))));
   return Math.abs(target - next) < .1 ? target : next;

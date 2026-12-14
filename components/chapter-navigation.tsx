@@ -6,6 +6,7 @@ import { chapters, expeditionCopy as copy } from "@/content/expedition";
 import { profile } from "@/content/profile";
 import { chapterNeighbors, cinematicChapters } from "@/lib/chapterNavigation";
 import { journeyRevealPosition } from "@/lib/horizontalJourney";
+import { chapterContentStyle } from "@/lib/journeyMotion";
 import { stationReturnStatus } from "@/lib/stationReturnStatus";
 
 export function ChapterNavigation() {
@@ -62,14 +63,12 @@ export function ChapterNavigation() {
           progress.current.value =
             state.x / Math.max(1, state.panels.at(-1)?.offset ?? 1);
         if (introduction.current && state) {
-          const opacity = Math.max(
-            0,
-            1 - state.x / Math.max(1, state.width * 0.25),
-          );
+          const { opacity, y } = chapterContentStyle(state.x, state.panels.map(({ offset }) => offset), 0);
           introduction.current.style.opacity = String(opacity);
+          introduction.current.style.transform = `translateY(${y}px)`;
           introduction.current.style.visibility =
             opacity > 0 ? "visible" : "hidden";
-          introduction.current.inert = opacity === 0;
+          introduction.current.inert = opacity < 1;
         }
       }),
     [],

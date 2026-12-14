@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { easeInOutCubic, flightProgressStore, FLIGHT_SECTION_IDS } from "@/lib/flightPath";
 import { getHorizontalJourneyScrollTarget, journeyRevealPosition } from "@/lib/horizontalJourney";
 import { sectionArrivalProgress, sectionRevealStyle } from "@/lib/sectionReveal";
-import { fluidRevealStyle } from "@/lib/journeyMotion";
+import { chapterContentStyle, fluidRevealStyle } from "@/lib/journeyMotion";
 
 const REVEAL_SELECTOR = ".section-heading, .toolkit-group, .project-card, .editorial-project, .chapter-project-links, .research-panel, .experience-entry, .education-column, .contact-links";
 
@@ -76,6 +76,17 @@ export function SectionRevealController() {
     let desktop = false;
     const restoreDesktop = () => {
       sections.forEach(({ targets, element: section }) => {
+        const panel = section?.closest<HTMLElement>("[data-journey-panel]");
+        if (panel) {
+          panel.style.transform = "";
+          panel.style.visibility = "";
+          panel.style.pointerEvents = "";
+          panel.inert = false;
+        }
+        if (section) {
+          section.style.opacity = "";
+          section.style.transform = "";
+        }
         section?.classList.remove("section-reveal--unfolding");
         section?.style.removeProperty("--section-arrival");
         targets.forEach((element) => {
@@ -110,11 +121,29 @@ export function SectionRevealController() {
       }
       const flight = flightProgressStore.getSnapshot();
       const fluid = document.body.classList.contains("space-canvas-active");
+      if (fluid && !wasFluid) restoreDesktop();
       if (wasFluid && !fluid) {
         restoreDesktop();
         sections.forEach((section) => { section.complete = true; });
       }
       wasFluid = fluid;
+      if (fluid) {
+        const offsets = geometry.panels.map(({ offset }) => offset);
+        for (const section of sections) {
+          const index = geometry.panels.findIndex(({ id }) => id === section.id);
+          const panel = section.element?.closest<HTMLElement>("[data-journey-panel]");
+          if (index < 0 || !panel || !section.element) continue;
+          const value = chapterContentStyle(geometry.x, offsets, index);
+          // Cancel only the content panel's track travel; measured layout stays intact.
+          panel.style.transform = `translate3d(${value.x}px, 0, 0)`;
+          panel.style.visibility = value.opacity > 0 ? "visible" : "hidden";
+          panel.style.pointerEvents = value.opacity > 0 ? "" : "none";
+          panel.inert = value.opacity < 1;
+          section.element.style.opacity = String(value.opacity);
+          section.element.style.transform = `translateY(${value.y}px)`;
+        }
+        return;
+      }
       const tailX = flight.tailX ?? geometry.width * .9;
       const tailY = flight.tailY ?? window.innerHeight * .6;
       const anchorChanged = Math.abs(tailX - lastTailX) >= .5 || Math.abs(tailY - lastTailY) >= .5;
