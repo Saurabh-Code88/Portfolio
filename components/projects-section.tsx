@@ -28,42 +28,48 @@ export function ProjectsSection({
 
       <div className="editorial-projects chapter-only">
         {projects.map((project, index) => (
-          <article
+          <details
             className="editorial-project"
+            name="cinematic-projects"
+            open={index === 0}
             key={project.slug}
             aria-labelledby={`case-${project.slug}`}
           >
-            <span className="editorial-index">
-              {String(index + 1).padStart(2, "0")} / {expeditionCopy.caseStudy}
-            </span>
-            <h3 id={`case-${project.slug}`}>{project.title}</h3>
-            <p className="editorial-subtitle">{project.oneLiner}</p>
-            <h4>{siteCopy.problemHeading}</h4>
-            <p>{project.problem}</p>
-            <h4>{siteCopy.architectureHeading}</h4>
-            <p>{project.architecture.replace(/ Diagram:.*$/, "")}</p>
-            {project.highlights.length > 0 && (
-              <ul className="editorial-highlights">
-                {project.highlights.slice(0, 4).map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-            )}
-            {project.metric && (
-              <p className="project-metric">
-                {project.metric.value} / {project.metric.label}
-              </p>
-            )}
-            <TechnologyStack tools={project.stack} />
-            <ProjectActions project={project} />
-            <details className="editorial-architecture">
-              <summary>{siteCopy.architectureHeading}</summary>
-              <ArchitectureDiagram project={project} />
-              <Link href={`/projects/${project.slug}`}>
+            <summary>
+              <span className="editorial-index">
+                {String(index + 1).padStart(2, "0")} / {expeditionCopy.caseStudy}
+              </span>
+              <h3 id={`case-${project.slug}`}>{project.title}</h3>
+            </summary>
+            <div className="editorial-project__preview">
+              <p className="editorial-subtitle">{project.oneLiner}</p>
+              <h4>{siteCopy.problemHeading}</h4>
+              <p>{project.problem}</p>
+              <h4>{siteCopy.architectureHeading}</h4>
+              <p>{project.architecture.replace(/ Diagram:.*$/, "")}</p>
+              {project.highlights.length > 0 && (
+                <ul className="editorial-highlights">
+                  {project.highlights.slice(0, 4).map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+              )}
+              {project.metric && (
+                <p className="project-metric">
+                  {project.metric.value} / {project.metric.label}
+                </p>
+              )}
+              <TechnologyStack tools={project.stack} />
+              <ProjectActions project={project} />
+              <details className="editorial-architecture">
+                <summary>{siteCopy.architectureHeading}</summary>
+                <ArchitectureDiagram project={project} />
+              </details>
+              <Link className="project-detail-link" href={`/projects/${project.slug}`}>
                 {siteCopy.projectDetailLabel}
               </Link>
-            </details>
-          </article>
+            </div>
+          </details>
         ))}
       </div>
       <div className="project-list portfolio-original">
@@ -125,6 +131,9 @@ export function ProjectsSection({
           </div>
         ))}
       </div>
+      <Link className="chapter-only journey-reading-link" href="/reading#projects">
+        {expeditionCopy.readChapter}
+      </Link>
     </section>
   );
 }

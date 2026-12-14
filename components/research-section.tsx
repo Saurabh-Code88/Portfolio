@@ -2,6 +2,7 @@ import { TechnologyStack } from "@/components/technology-stack";
 import { research, researchCopy } from "@/content/research";
 import { siteCopy } from "@/content/site";
 import { expeditionCopy } from "@/content/expedition";
+import Link from "next/link";
 
 export function ResearchSection() {
   return (
@@ -64,6 +65,9 @@ export function ResearchSection() {
           </div>
         </article>
       ))}
+      <Link className="chapter-only journey-reading-link" href="/reading#research">
+        {expeditionCopy.readChapter}
+      </Link>
     </section>
   );
 }

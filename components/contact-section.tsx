@@ -3,6 +3,7 @@ import { socialIcons } from "@/content/technologies";
 import { profile, profileContactLinks } from "@/content/profile";
 import { siteCopy } from "@/content/site";
 import { expeditionCopy } from "@/content/expedition";
+import Link from "next/link";
 
 export function ContactSection() {
   return (
@@ -45,6 +46,9 @@ export function ContactSection() {
           </a>
         ))}
       </nav>
+      <Link className="chapter-only journey-reading-link" href="/reading#contact">
+        {expeditionCopy.readChapter}
+      </Link>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import { certifications, education, experience, experienceCopy } from "@/content/experience";
 import { siteCopy } from "@/content/site";
 import { expeditionCopy } from "@/content/expedition";
+import Link from "next/link";
 
 export function ExperienceSection() {
   return (
@@ -59,6 +60,9 @@ export function ExperienceSection() {
           </section>
         </div>
       </div>
+      <Link className="chapter-only journey-reading-link" href="/reading#experience">
+        {expeditionCopy.readChapter}
+      </Link>
     </section>
   );
 }

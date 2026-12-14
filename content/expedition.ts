@@ -61,6 +61,9 @@ export const expeditionCopy = {
   outcome: "Findings and limitations",
   experience: "Professional experience and education",
   contact: "Build something together",
+  readingTitle: "Full portfolio reading view",
+  readChapter: "Open full reading view",
+  returnToJourney: "Return to the journey",
 } as const;
 export const engineeringGroups = [
   {

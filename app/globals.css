@@ -2466,7 +2466,7 @@ body.space-background--fallback .hero-page .hero-ship-trigger { display: none; }
     .chapter-introduction { --reading-strength: .22; --reading-center: 45%; }
 
     /* Use the darker sides of each decoded chapter, retaining the existing
-       ship reservations and native overflow. Home is deliberately excluded. */
+       ship reservations. Home is deliberately excluded. */
     #projects { width: 56%; margin-left: 38%; }
     #research { width: 44%; margin-right: 51%; }
     #experience { width: 46%; margin-left: 5%; margin-right: 49%; }
@@ -2544,5 +2544,63 @@ body.space-background--fallback .hero-page .hero-ship-trigger { display: none; }
         rgb(5 7 10 / calc(var(--reading-strength) * .65)) 65%,
         rgb(5 7 10 / 0%) 100%);
     }
+  }
+}
+/* Desktop travel owns the wheel; exploration uses native disclosures and links.
+   Reading pages and mobile/tablet retain their existing document scrolling. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    .horizontal-journey__panel { overflow: clip; }
+    .content-section { overflow: visible; max-height: none; padding-block: 16px; }
+    .content-section .section-heading { margin-bottom: 14px; gap: 8px; }
+    #projects { align-self: flex-start; margin-top: 108px; }
+    .journey-reading-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; text-underline-offset: 4px; }
+    .journey-reading-link:focus-visible, .editorial-project > summary:focus-visible, .project-detail-link:focus-visible { outline: 2px solid var(--ion); outline-offset: 4px; }
+
+    .editorial-project { padding: 0; }
+    .editorial-project > summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
+    .editorial-project > summary h3 { display: inline; margin: 0; font-size: 18px; line-height: 1.4; }
+    .editorial-project .editorial-index { display: none; }
+    .editorial-project__preview { padding-bottom: 12px; }
+    .editorial-project__preview > :is(h4, p:not(.editorial-subtitle), ul, .editorial-architecture) { display: none; }
+    .editorial-project .editorial-subtitle { margin: 4px 0 8px; font-size: 16px; line-height: 1.5; }
+    .editorial-project .project-actions { display: inline-flex; margin: 0 12px 4px 0; gap: 8px; }
+    .editorial-project .project-actions :is(a, button) { padding: 6px 10px; font-size: 14px; }
+    .editorial-project .project-detail-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+
+    #experience h2 .portfolio-original { display: inline; }
+    #experience h2 .chapter-only, #experience .experience-entry :is(ul, .content-note) { display: none; }
+    #experience .experience-layout { gap: 16px; }
+    #experience .experience-entry { padding-top: 10px; }
+    #experience .education-column { gap: 16px; }
+    #experience .education-column h3 { font-size: 21px; }
+    #experience .education-column > section { gap: 6px; }
+    #experience .compact-entry { margin: 6px 0; }
+    #experience .compact-entry h4 { margin: 0; }
+    #experience .education-column > section:last-child .compact-entry p { display: none; }
+
+    .toolkit-groups.chapter-only { gap: 16px 28px; }
+    .toolkit-groups.chapter-only .toolkit-group { padding-top: 10px; }
+    .toolkit-groups.chapter-only .toolkit-group__heading { margin-bottom: 10px; }
+    .toolkit-group .technology-stack { gap: 10px 16px; margin: 10px 0; }
+    .toolkit-group .technology-stack li { flex-direction: row; min-width: 0; gap: 6px; }
+    .toolkit-group .tech-icon { width: 22px; height: 22px; }
+    #research .research-panel__details > :not(:first-child) { display: none; }
+    #research .research-panel__details { padding-top: 12px; }
+  }
+}
+@media (min-width: 1024px) and (max-height: 800px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    .content-section { padding-block: 8px; }
+    .content-section .section-heading > p { display: none; }
+    .editorial-project .editorial-subtitle { display: none; }
+    #experience .education-column > section:last-child { display: none; }
+    #research .research-panel__details { display: none; }
+    #toolkit .toolkit-group__heading p { display: none; }
+  }
+}
+@media (min-width: 1024px) and (max-height: 600px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    #toolkit .toolkit-groups, #projects .editorial-projects, #research .research-panel, #experience .experience-layout, #contact .contact-links { display: none; }
   }
 }
