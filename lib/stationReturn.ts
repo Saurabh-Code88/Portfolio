@@ -1,18 +1,37 @@
-import { Vector3, Quaternion } from "three";
+import { Vector3 } from "three";
 import {
   createCinematicSegment,
   sampleCinematicSegment,
   type CinematicPose,
 } from "./cinematicFlight.ts";
 import type { ReturnPhase } from "./stationReturnStatus.ts";
+import { easeCinematic } from "./cinematicTimeline.ts";
 export { stationReturnStatus } from "./stationReturnStatus.ts";
 export const RETURN_TIMING = {
-  departure: 700,
-  hyperspace: 650,
+  departure: 1200,
+  hyperspace: 1500,
   minimumPrepare: 250,
   maximumPrepare: 2200,
-  approach: 1800,
+  approach: 2300,
 };
+export const RETURN_LOOK = { enlargement: 1.2, spinSpeed: 12, stationRise: 2.4, settleAt: .8 };
+/** Pure samples of the existing phase clock, not a second animation owner. */
+export function stationReturnAppearance(phase: ReturnPhase, elapsed: number) {
+  const t = Math.max(0, Math.min(1, elapsed / (phase === "departing" ? RETURN_TIMING.departure : phase === "hyperspace" ? RETURN_TIMING.hyperspace : RETURN_TIMING.approach)));
+  const recallSpin = RETURN_LOOK.spinSpeed * RETURN_TIMING.departure / 2000;
+  const rushSpin = recallSpin + RETURN_LOOK.spinSpeed * RETURN_TIMING.hyperspace / 1000;
+  const arrival = Math.min(1, t / RETURN_LOOK.settleAt);
+  const eased = easeCinematic(arrival);
+  const finalSpin = Math.ceil((rushSpin + RETURN_LOOK.spinSpeed * RETURN_TIMING.approach * RETURN_LOOK.settleAt / 2000) / (2 * Math.PI)) * 2 * Math.PI;
+  // Hermite braking starts at rush speed and ends at an exact whole revolution.
+  const spin = rushSpin + (finalSpin - rushSpin) * (3 * arrival ** 2 - 2 * arrival ** 3)
+    + RETURN_LOOK.spinSpeed * RETURN_TIMING.approach * RETURN_LOOK.settleAt / 1000 * arrival * (1 - arrival) ** 2;
+  if (phase === "departing") return { veil: .94 * easeCinematic(t), reveal: 0, stars: .7 * easeCinematic(t), light: easeCinematic(t), engine: .55 + 1.65 * easeCinematic(t), spin: recallSpin * t * t, stationRise: 0 };
+  if (phase === "hyperspace") return { veil: .94, reveal: 0, stars: 1, light: 1, engine: 2.2, spin: recallSpin + RETURN_LOOK.spinSpeed * Math.max(0, elapsed) / 1000, stationRise: 0 };
+  if (phase === "preparing") return { veil: 1, reveal: 0, stars: 0, light: 1, engine: 2.2, spin: rushSpin, stationRise: RETURN_LOOK.stationRise };
+  if (phase === "approach") return { veil: 1 - easeCinematic(Math.min(1, t / .35)), reveal: easeCinematic(Math.min(1, t / .35)), stars: 1 - easeCinematic(Math.min(1, t / .45)), light: 1 - eased, engine: .55 + 1.65 * (1 - eased), spin, stationRise: RETURN_LOOK.stationRise * (1 - eased) };
+  return { veil: 0, reveal: 0, stars: 0, light: 0, engine: .55, spin: 0, stationRise: 0 };
+}
 export const createStationReturn = () => ({
   phase: "idle" as ReturnPhase,
   started: 0,
@@ -58,70 +77,33 @@ export function advanceStationReturn(
   }
   return state.phase;
 }
-export function returnDeparture(from: CinematicPose) {
+export function returnDeparture(from: CinematicPose, home: CinematicPose) {
   const to = {
-    position: from.position.clone().add(new Vector3(0.8, 0.7, -6)),
-    quaternion: new Quaternion().setFromUnitVectors(
-      new Vector3(0, 0, 1),
-      new Vector3(0.1, 0.1, -1).normalize(),
-    ),
-    scale: from.scale,
+    position: new Vector3(0, 0, home.position.z),
+    quaternion: home.quaternion.clone(),
+    scale: Math.max(from.scale, home.scale) * RETURN_LOOK.enlargement,
   };
-  return createCinematicSegment(
-    from,
-    to,
-    from.position.clone().add(new Vector3(0.3, 0.2, -2)),
-    to.position.clone().add(new Vector3(-0.2, 0, 3)),
-    -0.25,
-  );
+  return {
+    ...createCinematicSegment(from, to, from.position.clone().lerp(to.position, .25), from.position.clone().lerp(to.position, .75), 0),
+    fromRotation: from.quaternion.clone(), toRotation: to.quaternion.clone(),
+  };
 }
-/** A distinct clockwise, two-leg XYZ approach. No ordinary destination path changes. */
+export function sampleReturnDeparture(path: ReturnType<typeof returnDeparture>, progress: number, out: CinematicPose) {
+  sampleCinematicSegment(path, progress, out);
+  out.quaternion.slerpQuaternions(path.fromRotation, path.toRotation, easeCinematic(progress));
+  return out;
+}
+/** Straight vertical arrival; the stored Home pose is never adjusted. */
 export function stationApproach(home: CinematicPose, from?: CinematicPose) {
-  const far = from ?? {
-    position: home.position.clone().add(new Vector3(-3, 2.5, -7)),
-    quaternion: new Quaternion().setFromUnitVectors(
-      new Vector3(0, 0, 1),
-      new Vector3(1, 0, 0.3).normalize(),
-    ),
-    scale: home.scale,
-  };
-  const turn = {
-    position: home.position.clone().add(new Vector3(2, 0.7, -2)),
-    quaternion: new Quaternion().setFromUnitVectors(
-      new Vector3(0, 0, 1),
-      new Vector3(-0.6, -0.5, 0.7).normalize(),
-    ),
-    scale: home.scale,
-  };
-  const dockingNose = new Vector3(0, 0, 1).applyQuaternion(home.quaternion);
-  return [
-    createCinematicSegment(
-      far,
-      turn,
-      far.position.clone().add(new Vector3(0.6, 1.8, 0.9)),
-      home.position.clone().add(new Vector3(3, 2.4, -3.8)),
-      0.48,
-    ),
-    createCinematicSegment(
-      turn,
-      home,
-      home.position.clone().add(new Vector3(2, -0.4, -1.2)),
-      home.position.clone().addScaledVector(dockingNose, -0.45),
-      -0.18,
-    ),
-  ];
+  const start = { position: new Vector3(home.position.x, 0, home.position.z), quaternion: home.quaternion.clone(), scale: from?.scale ?? home.scale * RETURN_LOOK.enlargement };
+  return { ...createCinematicSegment(start, home, start.position.clone().lerp(home.position, 1 / 3), start.position.clone().lerp(home.position, 2 / 3), 0), rotation: home.quaternion.clone() };
 }
 export function sampleStationApproach(
   path: ReturnType<typeof stationApproach>,
   progress: number,
   out: CinematicPose,
 ) {
-  const t = Math.max(0, Math.min(1, progress));
-  const local = t < 0.55 ? t / 0.55 : (t - 0.55) / 0.45;
-  return sampleCinematicSegment(
-    path[t < 0.55 ? 0 : 1],
-    // Accelerate into the arc; start the final docking brake earlier.
-    t < 0.55 ? local ** 1.1 : 1 - (1 - local) ** 1.35,
-    out,
-  );
+  sampleCinematicSegment(path, Math.min(1, Math.max(0, progress) / RETURN_LOOK.settleAt), out);
+  out.quaternion.copy(path.rotation);
+  return out;
 }
