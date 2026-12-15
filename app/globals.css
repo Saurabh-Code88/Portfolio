@@ -2663,58 +2663,58 @@ body:has(.hero-page):not(.space-canvas-active) {
 .command-contact::before { clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 76%, 10px 68%); }
 .command-projects::before { clip-path: polygon(0 0, calc(100% - 18px) 0, calc(100% - 18px) 38%, 100% 52%, 100% 100%, 60% 100%, 50% calc(100% - 12px), 0 calc(100% - 12px)); }
 .command-research::before { clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 18px) 100%, 0 100%); }
-.command-wing .command-label, .command-map .command-label { color: #ffd494; font: 500 13px/1.5 var(--font-code), monospace; letter-spacing: .04em; margin: 0 0 12px; }
-.command-wing h1 { color: #fff9ee; font-size: clamp(56px, 4.4vw, 84px); line-height: 1.04; letter-spacing: -.045em; margin: 0 0 18px; max-width: 10ch; }
-.command-wing .command-role { color: #fff9ee; font-size: clamp(20px, 1.4vw, 24px); line-height: 1.4; font-weight: 600; margin: 0 0 16px; }
-.command-wing .command-intro { color: #f3e3c8; font-size: clamp(18px, 1.1vw, 20px); line-height: 1.6; margin: 0; }
-.command-wing :is(.command-education, .command-availability) { color: #e9dfcf; font-size: 15px; line-height: 1.5; margin: 0 0 10px; }
+.command-wing .command-label, .command-map .command-label { color: #ffd494; font: 500 15px/1.5 var(--font-code), monospace; letter-spacing: .04em; margin: 0 0 12px; }
+.command-wing h1 { color: #fff9ee; font-size: clamp(64px, 5vw, 96px); line-height: 1.04; letter-spacing: -.045em; margin: 0 0 18px; max-width: 10ch; }
+.command-wing .command-role { color: #fff9ee; font-size: clamp(22px, 1.6vw, 26px); line-height: 1.4; font-weight: 600; margin: 0 0 16px; }
+.command-wing .command-intro { color: #f3e3c8; font-size: clamp(20px, 1.25vw, 22px); line-height: 1.6; margin: 0; }
+.command-wing :is(.command-education, .command-availability) { color: #e9dfcf; font-size: 18px; line-height: 1.5; margin: 0 0 10px; }
 .command-availability { display: flex; align-items: center; gap: 8px; }
 .command-availability span { flex: 0 0 5px; height: 5px; border-radius: 50%; background: var(--amber); }
 .command-actions, .command-socials { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.command-actions a, .command-socials a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: #f3e3c8; font-size: 15px; text-underline-offset: 5px; }
+.command-actions a, .command-socials a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: #f3e3c8; font-size: 17px; text-underline-offset: 5px; }
 .command-actions a { padding: 8px 16px; border: 1px solid rgb(232 160 69 / 50%); border-radius: 12px; text-decoration: none; }
 .command-actions a:first-child { background: #e8a045; color: #101820; font-weight: 600; }
 .command-socials { margin-top: 6px; }
-.command-capabilities { padding: 0; margin: 0; list-style: none; color: #fff9ee; font-size: 18px; line-height: 1.65; }
+.command-capabilities { padding: 0; margin: 0; list-style: none; color: #fff9ee; font-size: 20px; line-height: 1.65; }
 .command-engineering .technology-stack { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 14px 0 0; padding: 0; }
-.command-engineering .technology-stack li { display: flex; align-items: center; gap: 6px; font-size: 13px; padding: 0; background: none; border: 0; }
-.command-engineering .tech-icon { width: 26px; height: 26px; }
+.command-engineering .technology-stack li { display: flex; align-items: center; gap: 8px; font-size: 15px; padding: 0; background: none; border: 0; }
+.command-engineering .tech-icon { width: 30px; height: 30px; }
 .command-highlight { display: block; text-decoration: none; }
 .command-highlight + .command-highlight { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgb(255 239 211 / 14%); }
-.command-highlight strong { display: block; color: #ffd494; font-size: 18px; font-weight: 600; line-height: 1.4; }
-.command-highlight span { display: block; color: #eee3d3; font-size: 15px; line-height: 1.55; margin-top: 6px; }
+.command-highlight strong { display: block; color: #ffd494; font-size: clamp(20px, 1.3vw, 24px); font-weight: 600; line-height: 1.4; }
+.command-highlight span { display: block; color: #eee3d3; font-size: 18px; line-height: 1.55; margin-top: 6px; }
 .command-highlight:hover strong { text-decoration: underline; }
 .command-wing a:focus-visible, .command-map a:focus-visible { outline: 2px solid var(--ion); outline-offset: 4px; }
 .command-instruments { display: none; pointer-events: none; }
 .command-map { min-width: 0; width: fit-content; max-width: 100%; justify-self: center; border: 1px solid rgb(255 239 211 / 22%); border-radius: 20px; padding: 8px 14px; background: rgb(5 7 10 / 32%); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.command-map .command-label { display: block; margin: 0; text-align: center; }
+.command-map .command-label { display: block; font-size: 13px; margin: 0; text-align: center; }
 .command-map ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 0; margin: 0; list-style: none; }
 .command-map a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 12px; border-radius: 10px; color: #f3e3c8; font-size: 14px; text-decoration: none; }
 .command-map a span { font-size: 10px; color: #d8b98f; }
 .command-map a[aria-current], .command-map a:hover { color: #ffd494; background: rgb(232 160 69 / 12%); }
 .hero-page .command-map { grid-column: 1 / -1; order: 4; margin: 16px auto 0; }
-.hero-page .command-wing h1 { font-size: clamp(56px, 4.4vw, 84px); }
+.hero-page .command-wing h1 { font-size: clamp(64px, 5vw, 96px); }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
     .chapter-introduction { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .82fr) minmax(0, 1.06fr); grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; gap: 20px; left: 3vw; top: 110px; bottom: 18px; width: 94vw; max-height: none; overflow: visible; pointer-events: none; }
     .chapter-introduction .command-wing, .chapter-introduction .command-map { pointer-events: auto; }
     .chapter-introduction .command-wing { height: 100%; justify-content: space-between; gap: clamp(16px, 2.5vh, 32px); }
     .chapter-introduction .command-glass { flex: 0 0 auto; box-sizing: border-box; }
-    .chapter-introduction .command-identity { width: min(100%, clamp(340px, 27vw, 480px)); padding-right: 30px; }
-    .chapter-introduction .command-contact { width: min(100%, 280px); margin-top: auto; padding-left: 22px; }
-    .chapter-introduction .command-projects { width: min(100%, clamp(320px, 26vw, 460px)); align-self: flex-end; padding-right: 30px; padding-bottom: 26px; }
-    .chapter-introduction .command-research { width: min(100%, 460px); align-self: flex-end; }
+    .chapter-introduction .command-identity { width: 100%; padding-right: 30px; }
+    .chapter-introduction .command-contact { width: 80%; margin-top: auto; padding-left: 22px; }
+    .chapter-introduction .command-projects { width: 100%; align-self: flex-end; padding-right: 30px; padding-bottom: 26px; }
+    .chapter-introduction .command-research { width: 86%; align-self: flex-end; }
     .chapter-introduction .command-research { margin-top: auto; }
-    .chapter-introduction .command-label { font-size: 13px; line-height: 1.5; margin: 0 0 12px; color: #ffd494; }
-    .chapter-introduction h1 { font-size: clamp(56px, 4.4vw, 84px); line-height: 1.04; margin: 0 0 18px; }
-    .chapter-introduction .command-role { font-size: clamp(20px, 1.4vw, 24px); line-height: 1.4; margin: 0 0 16px; }
-    .chapter-introduction .command-intro { font-size: clamp(18px, 1.1vw, 20px); line-height: 1.6; margin: 0; font-weight: 400; }
-    .chapter-introduction :is(.command-education, .command-availability) { font-size: 15px; line-height: 1.5; margin: 0 0 10px; }
+    .chapter-introduction .command-label { font-size: 15px; line-height: 1.5; margin: 0 0 12px; color: #ffd494; }
+    .chapter-introduction h1 { font-size: clamp(64px, 5vw, 96px); line-height: 1.04; margin: 0 0 18px; }
+    .chapter-introduction .command-role { font-size: clamp(22px, 1.6vw, 26px); line-height: 1.4; margin: 0 0 16px; }
+    .chapter-introduction .command-intro { font-size: clamp(20px, 1.25vw, 22px); line-height: 1.6; margin: 0; font-weight: 400; }
+    .chapter-introduction :is(.command-education, .command-availability) { font-size: 18px; line-height: 1.5; margin: 0 0 10px; }
     .chapter-introduction:not([style*="opacity: 1;"]) .command-glass::before, .chapter-introduction:not([style*="opacity: 1;"]) .command-map { backdrop-filter: none; -webkit-backdrop-filter: none; }
     .command-instruments { display: flex; flex-direction: column; align-items: center; align-self: center; opacity: .35; color: #ffd494; font: 11px var(--font-code), monospace; transform: scale(.85); }
     .command-instruments svg { width: 100%; height: auto; stroke: #e8a045; stroke-width: .65; }
     .command-map { grid-column: 1 / -1; align-self: end; display: flex; align-items: center; gap: 14px; padding: 6px 16px; border-radius: 8px; border-top-color: rgb(232 160 69 / 40%); }
-    .command-map .command-label { margin: 0; white-space: nowrap; }
+    .command-map .command-label { font-size: 13px; margin: 0; white-space: nowrap; }
     .command-map ol { flex-wrap: nowrap; }
     .chapter-navigation { min-width: 0; max-width: 68vw; box-sizing: border-box; }
     .chapter-navigation__identity { min-width: 0; }
@@ -2726,7 +2726,7 @@ body:has(.hero-page):not(.space-canvas-active) {
     .chapter-introduction { top: 100px; gap: 12px; }
     .chapter-introduction .command-wing { gap: 12px; }
     .command-glass { padding: 14px; }
-    .chapter-introduction h1 { margin-bottom: 10px; }
+    .chapter-introduction h1 { font-size: clamp(60px, 4.6vw, 84px); margin-bottom: 10px; }
     .chapter-introduction .command-role { margin-bottom: 10px; }
     .command-highlight + .command-highlight { margin-top: 10px; padding-top: 10px; }
     .command-map { padding-block: 4px; }
