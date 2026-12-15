@@ -1,11 +1,9 @@
 "use client";
 
-import { profile, profileContactLinks } from "@/content/profile";
-import { heroCopy, heroProofPoints } from "@/content/hero";
-import { expeditionCopy } from "@/content/expedition";
+import { profile } from "@/content/profile";
+import { PersonnelProfile, EngineeringProfile, ExpeditionMap } from "@/components/home-command";
 
 export function Hero() {
-  const resumeLink = profileContactLinks.find(({ download }) => download);
 
   return (
     <section id="hero" className="hero-page" aria-labelledby="hero-heading" data-flight-section="hero">
@@ -18,14 +16,7 @@ export function Hero() {
           </div>
           <div className="hero-panel__content">
             <div className="hero-frame hero-frame--intro">
-              <p className="hero-kicker">
-                {expeditionCopy.eyebrow}
-              </p>
-              <h1 id="hero-heading">{profile.name}.</h1>
-              <p className="hero-editorial-role">{expeditionCopy.role}</p>
-              <p className="hero-editorial-description">{expeditionCopy.description}</p>
-              <p className="hero-positioning">{profile.role} · {profile.headline}</p>
-              <p className="hero-subline">{profile.subline}</p>
+              <PersonnelProfile headingId="hero-heading" />
             </div>
             <div className="hero-static-ship" aria-hidden="true">
               <svg viewBox="0 0 240 300" role="presentation" focusable="false">
@@ -36,24 +27,9 @@ export function Hero() {
               </svg>
             </div>
             <div className="hero-frame hero-frame--proof">
-              <p className="hero-frame__eyebrow">{heroCopy.proofPointsLabel}</p>
-              <ul className="hero-proof-points" aria-label={heroCopy.proofPointsLabel}>
-                {heroProofPoints.map((point) => (
-                  <li key={point.label}>
-                    <span>{point.label}</span>
-                    <strong>{point.value}</strong>
-                  </li>
-                ))}
-              </ul>
-              <div className="hero-actions">
-                <a className="hero-action hero-action--primary" href="#projects">{heroCopy.viewProjectsLabel}</a>
-                {resumeLink && (
-                  <a className="hero-action hero-action--outlined" href={resumeLink.href} download>
-                    {heroCopy.downloadResumeLabel}
-                  </a>
-                )}
-              </div>
+              <EngineeringProfile />
             </div>
+            <ExpeditionMap />
           </div>
           <button
             className="hero-ship-trigger"
