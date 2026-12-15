@@ -2,7 +2,7 @@
 
 import { profile, profileContactLinks } from "@/content/profile";
 import { heroCopy, heroProofPoints } from "@/content/hero";
-import { expeditionCopy } from "@/content/expedition";
+import { HomeIdentity } from "@/components/home-identity";
 
 export function Hero() {
   const resumeLink = profileContactLinks.find(({ download }) => download);
@@ -18,14 +18,7 @@ export function Hero() {
           </div>
           <div className="hero-panel__content">
             <div className="hero-frame hero-frame--intro">
-              <p className="hero-kicker">
-                {expeditionCopy.eyebrow}
-              </p>
-              <h1 id="hero-heading">{profile.name}.</h1>
-              <p className="hero-editorial-role">{expeditionCopy.role}</p>
-              <p className="hero-editorial-description">{expeditionCopy.description}</p>
-              <p className="hero-positioning">{profile.role} · {profile.headline}</p>
-              <p className="hero-subline">{profile.subline}</p>
+              <HomeIdentity headingId="hero-heading" />
             </div>
             <div className="hero-static-ship" aria-hidden="true">
               <svg viewBox="0 0 240 300" role="presentation" focusable="false">
