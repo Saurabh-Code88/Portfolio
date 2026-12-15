@@ -1,15 +1,15 @@
 # Progress
-Branch: feature/cinematic-space-redesign; Session 04.1D Home Layout Efficiency; baseline ec6248a.
-Done: CSS-only redistribution of existing Home modules; all copy, verified links and larger typography retained.
-Wings: Fill available Home grid height; support module pushed lower left and research lower right with flexible spacing.
-Layout: Slightly wider side columns, restrained laptop spacing changes, no nested scrolling or font reductions.
-Map: Compact single-row desktop rail, bottom inset 18px instead of 72px; separate row below wings, above the HUD edge.
-Navigation: Existing chapter anchors and current Home indicator unchanged; mobile/fallback map still wraps naturally.
-HUD framing: Fine clipped-corner glass material with asymmetric chamfers and amber diagonal accents, replacing rounded card bodies.
-Accessibility: Clip applies only to pointer-transparent pseudo-elements; content and keyboard focus outlines remain unclipped.
-Glass: Existing translucent tint, 10px localized blur and fade-time blur suppression retained.
-Frozen: No model poses/scales, docking, camera, cinematic motion/hyperspace, video/scroll or protected architecture changes.
+Branch: feature/cinematic-space-redesign; Session 04.1E Home Card Shape Refinement; baseline 3bc4f04 (preserves 04.1D).
+Done: Annotation-led Home card geometry refinement; no content/title/link changes.
+Identity: Actual width capped responsively at 340-480px within its track; stepped right shoulder and asymmetric lower chamfers.
+Support: Actual compact 280px maximum width; lower-left alignment, shallow side notch and content-sized height.
+Systems: Actual width capped responsively at 320-460px, right-aligned; angled right transition and lower-edge step.
+Research: Right-aligned, 460px maximum actual width; restrained asymmetric corner cuts.
+Material: Card perimeter borders and amber corner strokes removed; translucent tint, 10px blur and faint diffuse inner highlights retained.
+Accessibility: Material-only clipping preserves text/focus outlines; no pointer-intercepting decoration or empty backing card.
+Layout: Latest vertical distribution and compact expedition rail preserved; responsive widths remain bounded by their tracks.
+Frozen: Home model scales/poses, docking, camera, cinematic motion/hyperspace, video/reveals and protected architecture untouched.
 Validation: lint 0; tests 0 (47/47); production build 0; standalone typecheck 0; sequential, dev server stopped; diff check 0.
-Limits: No browser captures; owner verifies laptop fit, station-to-map clearance and HUD alignment visually.
-Next: Personal visual verification before further changes.
-Delivery: style: optimize home layout and hud card framing; no push, merge or deployment.
+Limits: No browser captures; owner verifies approximation of blue annotations, wrapping and short-height fit visually.
+Next: Personal visual verification before further design work.
+Delivery: style: refine home card geometry and invisible borders; no push, merge or deployment.
