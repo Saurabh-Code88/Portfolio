@@ -2660,7 +2660,7 @@ body:has(.hero-page):not(.space-canvas-active) {
 /* Each silhouette follows its content footprint; no empty backing panel or edge strokes. */
 .command-glass::after { content: none; }
 .command-identity::before { clip-path: polygon(12px 0, calc(100% - 18px) 0, calc(100% - 18px) 65%, 100% 73%, 100% calc(100% - 22px), calc(100% - 28px) 100%, 20px 100%, 0 calc(100% - 18px), 0 12px); }
-.command-contact::before { clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 76%, 10px 68%); }
+.command-contact::before { clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 8px); }
 .command-projects::before { clip-path: polygon(0 0, calc(100% - 18px) 0, calc(100% - 18px) 38%, 100% 52%, 100% 100%, 60% 100%, 50% calc(100% - 12px), 0 calc(100% - 12px)); }
 .command-research::before { clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 18px) 100%, 0 100%); }
 .command-wing .command-label, .command-map .command-label { color: #ffd494; font: 500 15px/1.5 var(--font-code), monospace; letter-spacing: .04em; margin: 0 0 12px; }
@@ -2675,6 +2675,9 @@ body:has(.hero-page):not(.space-canvas-active) {
 .command-actions a { padding: 8px 16px; border: 1px solid rgb(232 160 69 / 50%); border-radius: 12px; text-decoration: none; }
 .command-actions a:first-child { background: #e8a045; color: #101820; font-weight: 600; }
 .command-socials { margin-top: 6px; }
+.command-socials a { gap: 8px; }
+.command-social-icon { flex: 0 0 22px; object-fit: contain; }
+.command-social-icon--github { filter: brightness(0) invert(1); }
 .command-capabilities { padding: 0; margin: 0; list-style: none; color: #fff9ee; font-size: 20px; line-height: 1.65; }
 .command-engineering .technology-stack { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 14px 0 0; padding: 0; }
 .command-engineering .technology-stack li { display: flex; align-items: center; gap: 8px; font-size: 15px; padding: 0; background: none; border: 0; }
@@ -2701,10 +2704,10 @@ body:has(.hero-page):not(.space-canvas-active) {
     .chapter-introduction .command-wing { height: 100%; justify-content: space-between; gap: clamp(16px, 2.5vh, 32px); }
     .chapter-introduction .command-glass { flex: 0 0 auto; box-sizing: border-box; }
     .chapter-introduction .command-identity { width: 100%; padding-right: 30px; }
-    .chapter-introduction .command-contact { width: 80%; margin-top: auto; padding-left: 22px; }
+    .chapter-introduction .command-contact { width: 64%; min-height: clamp(260px, 34vh, 360px); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; margin-top: auto; padding-left: 22px; }
     .chapter-introduction .command-projects { width: 100%; align-self: flex-end; padding-right: 30px; padding-bottom: 26px; }
     .chapter-introduction .command-research { width: 86%; align-self: flex-end; }
-    .chapter-introduction .command-research { margin-top: auto; }
+    .chapter-introduction .command-research { margin-top: auto; margin-bottom: clamp(32px, 14vh, 144px); }
     .chapter-introduction .command-label { font-size: 15px; line-height: 1.5; margin: 0 0 12px; color: #ffd494; }
     .chapter-introduction h1 { font-size: clamp(64px, 5vw, 96px); line-height: 1.04; margin: 0 0 18px; }
     .chapter-introduction .command-role { font-size: clamp(22px, 1.6vw, 26px); line-height: 1.4; margin: 0 0 16px; }
@@ -2733,6 +2736,8 @@ body:has(.hero-page):not(.space-canvas-active) {
     .chapter-introduction .command-label { margin-bottom: 8px; }
     .chapter-introduction :is(.command-education, .command-availability) { margin-bottom: 6px; }
     .command-contact { padding-block: 12px; }
+    .chapter-introduction .command-contact { min-height: 0; gap: 8px; }
+    .chapter-introduction .command-research { margin-bottom: clamp(16px, 4vh, 32px); }
     .command-socials { margin-top: 2px; }
   }
 }
