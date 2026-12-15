@@ -1,4 +1,4 @@
-﻿# Progress
+# Progress
 Branch: feature/cinematic-space-redesign; Session 04.1 Professional Home Identity; baseline 6bea665.
 Done: Shared semantic Home identity for cinematic introduction and genuine fallback hero.
 Content: Availability, name, Software Engineer · AI & Backend Systems, requested introduction and JIIT ’26 education.
@@ -13,4 +13,3 @@ Build: Single production build 0, including successful Next.js type validation; 
 Limits: No browser automation/captures; owner personally verifies appearance and viewport fit.
 Next: Visual verification before any further design session.
 Delivery: style: refine professional home identity; no push, merge or deploy.
-
