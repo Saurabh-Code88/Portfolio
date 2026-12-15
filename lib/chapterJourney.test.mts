@@ -106,6 +106,7 @@ test("recall centers and enlarges the ship, then arrives vertically at the uncha
   assert.ok(out.quaternion.angleTo(from.quaternion) < 1e-6);
   assert.ok(out.position.equals(from.position));
   const departureEnd = sampleReturnDeparture(recall, 1, createCinematicPose());
+  assert.equal(departureEnd.scale, Math.max(from.scale, home.scale / .8) * RETURN_LOOK.enlargement);
   assert.equal(departureEnd.position.x, 0);
   assert.equal(departureEnd.position.y, 0);
   assert.equal(departureEnd.position.z, home.position.z);

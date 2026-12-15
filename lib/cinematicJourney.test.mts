@@ -51,6 +51,7 @@ test("compact station envelope encloses yaw and drag fits without moving the shi
       undefined,
       points,
     );
+    assert.ok(Math.abs(home.ship.scale / (1.2 * home.multiplier * HOME_COMPOSITION.shipEmphasis) - .8) < 1e-9);
     const original = home.ship.position.clone();
     const stationTop = Math.max(...points.map(point => point.clone().applyQuaternion(home.station.quaternion).y)) * home.station.scale + home.station.position.y;
     const shipBottom = SHIP_HULL.min.z * home.ship.scale + home.ship.position.y;

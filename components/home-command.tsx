@@ -8,24 +8,24 @@ import { TechnologyStack } from "@/components/technology-stack";
 export function PersonnelProfile({ headingId }: { headingId: string }) {
   const resume = profileContactLinks.find(({ download }) => download);
   return <div className="command-wing command-personnel">
-    <p className="command-label">{copy.personnel}</p>
+    <div className="command-glass command-identity"><p className="command-label">{copy.personnel}</p>
     <h1 id={headingId} tabIndex={-1}>{copy.name}</h1>
     <p className="command-role">{copy.role}</p>
     <p className="command-intro">{copy.introduction}</p>
-    <p className="command-education">{copy.education}</p>
+    </div><div className="command-glass command-contact"><p className="command-education">{copy.education}</p>
     <p className="command-availability"><span aria-hidden="true" />{copy.availability}</p>
-    <div className="command-actions"><a href="#projects">{copy.explore} <span aria-hidden="true">?</span></a>{resume && <a href={resume.href} download>{copy.resume}</a>}</div>
-    <div className="command-socials"><a href={profile.links.github}>GitHub</a><a href={profile.links.linkedin}>LinkedIn</a><a href={profile.links.email}>Email</a></div>
+    <div className="command-actions"><a href="#projects">{copy.explore} <span aria-hidden="true">&#8599;</span></a>{resume && <a href={resume.href} download>{copy.resume}</a>}</div>
+    <div className="command-socials"><a href={profile.links.github}>GitHub</a><a href={profile.links.linkedin}>LinkedIn</a><a href={profile.links.email}>Email</a></div></div>
   </div>;
 }
 export function EngineeringProfile() {
   return <aside className="command-wing command-engineering" aria-label={copy.engineering}>
-    <h2 className="command-label">{copy.engineering}</h2>
+    <div className="command-glass command-skills"><h2 className="command-label">{copy.engineering}</h2>
     <ul className="command-capabilities">{copy.capabilities.map(item => <li key={item}>{item}</li>)}</ul>
     <TechnologyStack tools={copy.tools} />
-    <h3 className="command-label">{copy.projects}</h3>
-    {projects.slice(0, 2).map(project => <a className="command-highlight" key={project.slug} href={project.repoUrl}><strong>{project.title}</strong><span>{project.oneLiner}</span></a>)}
-    <a className="command-highlight" href="#research"><strong>{copy.research}</strong><span>{research[0].summary} ? {research[0].venue}, {research[0].year}</span></a>
+    </div><div className="command-glass command-projects"><h3 className="command-label">{copy.projects}</h3>
+    {projects.slice(0, 2).map(project => <a className="command-highlight" key={project.slug} href={project.repoUrl}><strong>{project.slug === "support-resolution-agent" ? copy.northstar : project.title}</strong><span>{project.oneLiner}</span></a>)}
+    </div><div className="command-glass command-research"><a className="command-highlight" href="#research"><strong>{copy.research}</strong><span>{research[0].summary} &middot; {research[0].venue}, {research[0].year}</span></a></div>
   </aside>;
 }
 export function ExpeditionMap() {

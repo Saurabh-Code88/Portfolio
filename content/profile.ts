@@ -15,7 +15,7 @@ export type Profile = {
 
 export const profile: Profile = {
   name: "Saurabh Pramanik",
-  role: "Backend developer",
+  role: "Software Engineer | AI & Backend Systems",
   location: "Noida, India",
   headline: "I build the backend systems AI agents run on.",
   subline: "Queues, retrieval, streaming and fault tolerance for LLM products. Node.js, Python, Redis, PostgreSQL.",

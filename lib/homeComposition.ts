@@ -4,6 +4,8 @@ import type { CinematicPose } from "./cinematicFlight.ts";
 export const HOME_COMPOSITION = {
   enlargement: 1.8,
   shipEmphasis: 1.2,
+  shipScale: .8,
+  stationScale: .75,
   stationPitch: -0.18,
   stationYaw: Math.PI / 2,
   shipAxialAngle: Math.PI / 4,
@@ -158,9 +160,12 @@ export function createHomeComposition(
     else high = m;
   }
   const result = build(low);
-  // Keep the established scales and framing; lower only the ship toward the
-  // measured station envelope, retaining a positive geometry-safe clearance.
-  result.ship.position.y -= (c.framingClearance - c.clearance) * low;
+  // Shrink only the fitted Home models, retaining the established dock envelope.
+  result.station.scale *= c.stationScale;
+  result.ship.scale *= c.shipScale;
+  // Retain the established envelope-relative dock and its small positive gap.
+  result.ship.position.y = result.station.position.y + rotatedStation.max.y * result.station.scale
+    + c.clearance * low - shipRotated.min.y * result.ship.scale;
   return {
     ...result,
     multiplier: low,
