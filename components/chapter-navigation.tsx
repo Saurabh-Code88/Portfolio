@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { useActiveSection } from "@/components/active-section-provider";
 import { chapters, expeditionCopy as copy } from "@/content/expedition";
-import { HomeIdentity } from "@/components/home-identity";
+import { profile } from "@/content/profile";
 import { chapterNeighbors, cinematicChapters } from "@/lib/chapterNavigation";
 import { journeyRevealPosition } from "@/lib/horizontalJourney";
 import { chapterContentStyle } from "@/lib/journeyMotion";
@@ -81,7 +81,15 @@ export function ChapterNavigation() {
           ref={introduction}
           aria-labelledby="chapter-introduction-heading"
         >
-          <HomeIdentity headingId="chapter-introduction-heading" />
+          <p className="chapter-introduction__eyebrow">{copy.eyebrow}</p>
+          <h1 id="chapter-introduction-heading" tabIndex={-1}>
+            {profile.name}.
+          </h1>
+          <p className="chapter-introduction__role">{copy.role}</p>
+          <p>{copy.description}</p>
+          <a className="chapter-button" href="#toolkit">
+            {copy.begin} <span aria-hidden="true">→</span>
+          </a>
         </section>
       )}
       <nav className="chapter-navigation" aria-label={copy.navigation}>

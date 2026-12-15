@@ -36,13 +36,3 @@ export const profileContactLinks = [
   { label: "LeetCode", href: profile.links.leetcode, download: false },
   { label: "Download resume", href: "/resume.pdf", download: true },
 ] as const;
-
-/** Shared cinematic and genuine-fallback Home identity. */
-export const homeIdentity = {
-  availability: "Open to engineering opportunities",
-  role: "Software Engineer ? AI & Backend Systems",
-  introduction: "I build intelligent applications, AI-powered workflows and reliable backend systems that solve real-world problems.",
-  education: "Computer Science ? JIIT ?26",
-  explore: "Explore my work",
-  resume: "View Resume",
-};
