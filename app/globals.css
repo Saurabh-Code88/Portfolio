@@ -2756,61 +2756,122 @@ body:has(.hero-page):not(.space-canvas-active) {
 .showcase-stack .tech-icon--light:not([src$="googlegemini.svg"]) { filter: brightness(0) invert(1); }
 .showcase-stack .tech-icon[src$="googlegemini.svg"] { filter: none; }
 
+/* Session 04.2B: a staggered, content-sized Projects composition. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
     #projects { width: 58%; margin-left: 38%; margin-right: 4%; margin-top: 100px; padding: 0; max-height: none; text-shadow: none; }
-    #projects .section-heading { margin: 0 0 8px; }
-    #projects .section-heading h2 { font-size: 20px; line-height: 1.4; margin: 0; text-shadow: none; }
-    #projects .section-heading .section-kicker, #projects .section-heading > p { display: none; }
-    #projects :is(h2, h3, h4, p, li, summary)::before { content: none; }
+    #projects .section-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     #projects :is(h2, h3, h4, p, li, a, button) { text-shadow: none; }
-    #projects .project-showcase { display: block; border: 0; padding: 0; }
-    #projects .project-showcase article { display: grid; gap: 10px; }
-    #projects .command-glass { padding: 14px 18px; min-width: 0; }
+    #projects :is(h2, h3, h4, p, li, summary)::before { content: none; }
+    #projects .project-showcase { display: flex; flex-direction: column; gap: 18px; min-height: calc(100svh - 180px); border: 0; padding: 0; }
+    #projects .project-showcase article { flex: 1; display: grid; grid-template-columns: 1.08fr 1fr; align-items: stretch; gap: clamp(16px, 2vh, 28px) 18px; }
+    #projects .command-glass { padding: clamp(16px, 1.5vh, 24px) 20px; min-width: 0; }
     #projects .command-glass::before { background: linear-gradient(135deg, rgb(255 242 218 / 7%), transparent 45%), rgb(5 7 10 / 62%); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    #projects .showcase-selector { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
-    #projects .showcase-selector button { min-height: 44px; padding: 6px 10px; background: rgb(5 7 10 / 65%); border: 0; border-radius: 0; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); color: var(--ink); font: 500 15px/1.3 var(--font-ibm-plex-sans), sans-serif; cursor: pointer; }
+
+    #projects .showcase-architecture { margin-top: 20px; }
+    #projects .showcase-column { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(16px, 2vh, 28px); min-width: 0; }
+
+
+
+    #projects .showcase-technologies { margin-top: 10px; }
+    #projects .showcase-selector { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    #projects .showcase-selector button { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 52px; padding: 8px; border: 0; border-radius: 0; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); background: rgb(5 7 10 / 65%); color: var(--ink); font: 500 16px/1.35 var(--font-ibm-plex-sans), sans-serif; cursor: pointer; }
+    #projects .showcase-selector .tech-icon { flex: 0 0 22px; width: 22px; height: 22px; object-fit: contain; }
     #projects .showcase-selector button[aria-pressed="true"] { background: var(--amber); color: var(--bg); }
     #projects .showcase-selector button:hover { background: var(--surface-2); color: var(--ink); }
     #projects .showcase-selector button:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--ion); }
-    #projects .showcase-intro h3 { margin: 0 0 6px; color: #fff9ee; font-size: clamp(36px, 3.2vw, 48px); line-height: 1.15; }
-    #projects .project-showcase p { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 400; max-width: 72ch; }
-    #projects .showcase-intro > p:first-of-type { font-size: clamp(16px, 1.25vw, 18px); }
-    #projects .project-showcase h4 { margin: 0 0 5px; color: #ffd494; font-size: 16px; line-height: 1.4; font-weight: 500; }
-    #projects .showcase-actions, #projects .showcase-actions .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 4px 0 0; }
+    #projects .showcase-intro h3 { margin: 0 0 12px; color: #fff9ee; font-size: clamp(48px, 3.1vw, 56px); line-height: 1.12; }
+    #projects .project-showcase p { margin: 0; font-size: clamp(18px, 1.05vw, 20px); line-height: 1.5; font-weight: 400; max-width: 52ch; }
+    #projects .project-showcase h4 { margin: 0 0 12px; color: #ffd494; font-size: 18px; line-height: 1.4; font-weight: 500; }
+    #projects .showcase-actions, #projects .showcase-actions .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; }
     #projects .showcase-actions .project-actions { margin: 0; }
-    #projects .showcase-actions a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: #ffd494; font-size: 16px; text-underline-offset: 5px; }
-    #projects .showcase-actions a:hover { text-decoration: underline; }
-    #projects .showcase-actions a:focus-visible { outline: 2px solid var(--ion); outline-offset: 3px; }
-    #projects .project-showcase .showcase-access { color: #e9dfcf; font-size: 14px; line-height: 1.4; }
-    #projects .showcase-engineering { display: grid; grid-template-columns: 1fr 1.1fr; align-items: start; gap: 10px; }
-    #projects .architecture-flow ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; margin: 4px 0 6px; gap: 16px; }
-    #projects .architecture-flow li { position: relative; min-width: 0; font-size: 14px; line-height: 1.4; }
-    #projects .architecture-flow li:not(:last-child)::after { content: "\2192"; position: absolute; right: -14px; top: 0; color: var(--ion); }
-    #projects .architecture-flow strong, #projects .architecture-flow span { display: block; }
-    #projects .architecture-flow strong { color: var(--ink); font-size: 16px; font-weight: 500; }
-    #projects .architecture-flow span { font-size: 14px; color: #e9dfcf; }
-    #projects .architecture-flow p { font-size: 14px; color: #e9dfcf; }
-    #projects .showcase-stack { margin: 0; gap: 8px 16px; }
-    #projects .showcase-stack li { color: var(--ink); font-size: 15px; line-height: 1.4; }
-    #projects .journey-reading-link { font-size: 15px; margin-top: 4px; }
+    #projects .showcase-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 12px; box-sizing: border-box; border: 0; border-radius: 0; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); background: rgb(232 160 69 / 12%); color: #ffd494; font-size: 17px; text-decoration: none; }
+    #projects .showcase-actions > a { background: var(--amber); color: var(--bg); }
+    #projects .showcase-actions .project-actions a:first-child::before { content: ""; width: 20px; height: 20px; flex: 0 0 20px; background: url('/icons/technology/github.svg') center / contain no-repeat; filter: brightness(0) invert(1); }
+    #projects .showcase-actions a:hover { background: var(--surface-2); color: var(--ink); text-decoration: underline; }
+    #projects .showcase-actions a:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--ion); }
+    #projects .project-showcase .showcase-access { margin-top: 12px; padding-left: 12px; color: #ffd494; font-size: 16px; line-height: 1.45; font-weight: 500; }
+    #projects .architecture-flow ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0 0 14px; gap: 28px; }
+    #projects .architecture-flow li { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 78px; padding: 12px; box-sizing: border-box; line-height: 1.35; }
+    #projects .architecture-flow li::before { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 8px); background: rgb(108 184 255 / 10%); }
+    #projects .architecture-flow li:nth-child(1) { grid-area: 1 / 1; }
+    #projects .architecture-flow li:nth-child(2) { grid-area: 1 / 2; }
+    #projects .architecture-flow li:nth-child(3) { grid-area: 2 / 2; }
+    #projects .architecture-flow li:nth-child(4) { grid-area: 2 / 1; }
+    #projects .architecture-flow li:not(:last-child)::after { content: "\2192"; position: absolute; left: calc(100% + 4px); top: 50%; transform: translateY(-50%); color: var(--ion); font: 24px/1 sans-serif; }
+    #projects .architecture-flow li:nth-child(2)::after { content: "\2193"; left: 50%; top: calc(100% + 2px); transform: translateX(-50%); }
+    #projects .architecture-flow li:nth-child(3)::after { content: "\2190"; left: auto; right: calc(100% + 4px); }
+    #projects .architecture-flow strong { display: block; color: var(--ink); font-size: 18px; font-weight: 500; }
+    #projects .architecture-flow span { display: block; margin-top: 5px; font-size: 16px; color: #e9dfcf; }
+    #projects .architecture-flow p { font-size: 16px; color: #e9dfcf; }
+    #projects .showcase-stack { margin: 0; gap: 12px 16px; }
+    #projects .showcase-stack li { color: var(--ink); font-size: 17px; line-height: 1.4; }
+    #projects .showcase-stack .tech-icon { width: 32px; height: 32px; flex: 0 0 32px; }
+    #projects .showcase-stack .tech-icon[src$="googlegemini.svg"] { filter: none; }
+    #projects .journey-reading-link { font-size: 16px; margin-top: 6px; }
   }
 }
-@media (min-width: 1024px) and (max-height: 800px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (max-height: 900px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
     #projects { margin-top: 94px; }
-    #projects .section-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    #projects .project-showcase article { gap: 6px; }
-    #projects .command-glass { padding: 10px 14px; }
-    #projects .showcase-selector { margin-bottom: 6px; }
-    #projects .showcase-architecture h4 { display: none; }
-    #projects .showcase-stack { gap: 6px 12px; }
+    #projects .project-showcase { gap: 12px; }
+    #projects .project-showcase article, #projects .showcase-column { gap: 12px; }
+    #projects .command-glass { padding: 12px 14px; }
+    #projects .showcase-intro h3 { font-size: 48px; margin-bottom: 8px; }
+    #projects .project-showcase p { font-size: 18px; line-height: 1.45; }
+    #projects .project-showcase h4 { font-size: 17px; margin-bottom: 8px; }
+    #projects .showcase-actions { margin-top: 10px; }
+    #projects .showcase-actions a { min-height: 44px; font-size: 16px; padding: 6px 10px; }
+    #projects .showcase-architecture, #projects .showcase-column--systems > .command-projects, #projects .showcase-technologies { margin-top: 0; }
+    #projects .architecture-flow li { min-height: 68px; padding: 10px; }
+    #projects .architecture-flow strong { font-size: 16px; }
+    #projects .architecture-flow span, #projects .architecture-flow p { font-size: 14px; }
+    #projects .showcase-stack { gap: 8px 12px; }
+    #projects .showcase-stack li { font-size: 16px; }
+    #projects .showcase-stack .tech-icon { width: 28px; height: 28px; flex-basis: 28px; }
   }
 }
-/* Short windows keep the selector, overview and actions reachable. Full engineering
-   detail remains on the existing reading route; no inner scrolling is introduced. */
+@media (min-width: 1024px) and (max-height: 850px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    #projects .project-showcase { gap: 10px; }
+    #projects .project-showcase article { gap: 12px; }
+    #projects .showcase-column { gap: 8px; }
+    #projects .command-glass { padding: 10px 12px; }
+    #projects .showcase-selector button { min-height: 46px; }
+    #projects .showcase-intro h3 { font-size: 44px; }
+    #projects .project-showcase p { font-size: 17px; line-height: 1.42; }
+    #projects .project-showcase h4 { font-size: 16px; margin-bottom: 6px; }
+    #projects .project-showcase .showcase-access { font-size: 14px; margin-top: 8px; }
+    #projects .architecture-flow ol { gap: 24px; margin-bottom: 10px; }
+    #projects .architecture-flow li { min-height: 62px; padding: 8px; }
+    #projects .architecture-flow span { margin-top: 3px; }
+    #projects .architecture-flow p { font-size: 14px; }
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    #projects .showcase-selector button { font-size: 15px; padding-inline: 6px; }
+    #projects .showcase-selector .tech-icon { display: none; }
+    #projects .showcase-actions a { gap: 5px; padding-inline: 8px; font-size: 15px; }
+  }
+}
+@media (min-width: 1024px) and (max-height: 740px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    #projects .project-showcase article { gap: 10px; }
+    #projects .showcase-column { gap: 6px; }
+    #projects .command-glass { padding: 8px 10px; }
+    #projects .showcase-intro h3 { font-size: 40px; }
+    #projects .project-showcase p { font-size: 16px; }
+    #projects .showcase-actions a { min-height: 40px; }
+    #projects .architecture-flow li { padding: 7px; min-height: 56px; }
+    #projects .architecture-flow span { font-size: 13px; }
+    #projects .showcase-stack { gap: 6px 10px; }
+  }
+}
+/* Keep the established very-short-window reading fallback, without inner scrolling. */
 @media (min-width: 1024px) and (max-height: 640px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
-    #projects .showcase-engineering, #projects .showcase-evidence, #projects .showcase-stack { display: none; }
+    #projects .showcase-column { justify-content: flex-start; }
+    #projects .showcase-column--overview > .command-contact, #projects .showcase-column--systems > .command-projects, #projects .showcase-technologies { display: none; }
   }
 }

@@ -1,14 +1,15 @@
 # Progress
-Branch: feature/cinematic-space-redesign; Session 04.2 engineering showcase; baseline e0b3eb4.
-Done: Compact five-project selector; one selected project; content-sized borderless angular Home glass modules on the right.
-Content: Northstar first, GhostApply second; all five projects and existing slugs preserved; contribution and evidence copy added.
-Verified: Public repositories reviewed; GhostApply updated to PostgreSQL-backed orchestration/hybrid retrieval; URL shortener uses in-memory cache, not Redis.
-Actions: Source Code and Case Study; only HTTP-verified GhostApply/CollabCode live links; missing demos omitted, not placeholders.
-Case studies: Architecture-first routes retained; contribution/evidence links and existing Northstar/GhostApply repository screenshots added.
-Home: Only Explore Work text shadow removed; approved Home copy and composition unchanged.
-Frozen: Ship/station poses, assets, camera, lighting, video, choreography, scrolling, reveal controllers and rendering lifecycle untouched.
-Validation: Sequential lint 0; test 0 (47/47); production build 0; standalone typecheck 0; diff check 0; dev server stopped before build.
-Browser: Five selections fit at 1280x800 with no inner scrolling; 375px and reduced-motion layouts retain all projects; case-study DOM verified.
-Limits: Owner visual review pending; existing station/Three warnings remain; Northstar live check timed out; repository screenshots require network.
-Next: Personal visual verification; tune only project glass padding/gaps/right-column width if needed; short windows use reading links for full detail.
-Delivery: feat: redesign engineering project showcase; local commit only; no push, merge or deployment.
+Branch: feature/cinematic-space-redesign; Session 04.2B Projects visual refinement; baseline 867a7f9.
+Done: Two independently spaced module columns use viewport height; no wide empty glass strips or inner scrolling.
+Typography: Wide desktop titles 48-56px, body 18-20px, headings 18px; short-laptop sizes reduce responsively.
+Architecture: Existing compact diagram reused; angular node surfaces and right/down/left arrows preserve approved node order and descriptions.
+Stack: Dedicated angular glass module; authentic existing icons at 28-32px with readable names.
+Controls: Spaced selector with available technology icons; primary Case Study action, stronger source/demo buttons and GitHub icon.
+Access: Approved private-beta note retained and emphasized; all project content, URLs, selection logic and case studies unchanged.
+Frozen: Home, other chapters, ship/station poses/scales, assets, video, transitions, scrolling, controllers and rendering architecture untouched.
+Validation: Sequential single runs: lint 0; tests 0 (47/47); build 0; typecheck 0; dev server stopped before build; diff check 0.
+Browser: Limited 1280x800 DOM fit check; GhostApply modules reach 737px and reading link remains in viewport; no inner scrolling.
+Limits: Direct-hash chapter visibility blocked normal click check; fit used DOM geometry only. Owner visual/interactive verification pending.
+Next: Owner review; tune only Projects column gap, module padding and responsive typography if needed.
+Constants: Right-side width 58%, left reservation 38%; showcase minimum height viewport minus 180px; 900/850/740/640px height breakpoints.
+Delivery: style: refine project showcase typography and composition; local commit only; no push, merge or deployment.
