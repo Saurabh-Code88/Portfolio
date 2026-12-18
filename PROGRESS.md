@@ -1,13 +1,14 @@
 # Progress
-Branch: feature/cinematic-space-redesign; lower Home card and social-logo refinement; baseline 6f6bf8a.
-Done: Only the annotated lower-left support shape and lower-right research placement changed, plus social logos.
-Support: 64% left-track width; taller 34vh content-distributing flex layout with shallow corner cuts and borderless glass.
-Research: Shifted upward with 14vh bottom clearance capped at 144px; existing width/material/content retained.
-Short desktops: Support keeps natural height and research uses a restrained 16-32px lift to avoid forced extra height.
-Socials: Bundled GitHub/LinkedIn SVGs reused; local authentic Gmail SVG added with source documented; existing destinations and labels retained.
-Accessibility: Icons are decorative alongside readable link labels; existing focus styles, wrapping and reveal/inert behavior retained.
-Frozen: Other Home modules/type/map, ship/station scale/pose, cinematic/hyperspace choreography and protected rendering architecture unchanged.
-Validation: lint 0; tests 0 (47/47); single production build 0; standalone typecheck 0; sequential, dev server stopped; diff check 0.
-Limits: No browser captures; owner verifies lower-card geometry, research clearance and social-row wrapping visually.
-Next: Personal visual verification before further changes.
-Delivery: style: refine lower home cards and social logos; no push, merge or deployment.
+Branch: feature/cinematic-space-redesign; Session 04.2 engineering showcase; baseline e0b3eb4.
+Done: Compact five-project selector; one selected project; content-sized borderless angular Home glass modules on the right.
+Content: Northstar first, GhostApply second; all five projects and existing slugs preserved; contribution and evidence copy added.
+Verified: Public repositories reviewed; GhostApply updated to PostgreSQL-backed orchestration/hybrid retrieval; URL shortener uses in-memory cache, not Redis.
+Actions: Source Code and Case Study; only HTTP-verified GhostApply/CollabCode live links; missing demos omitted, not placeholders.
+Case studies: Architecture-first routes retained; contribution/evidence links and existing Northstar/GhostApply repository screenshots added.
+Home: Only Explore Work text shadow removed; approved Home copy and composition unchanged.
+Frozen: Ship/station poses, assets, camera, lighting, video, choreography, scrolling, reveal controllers and rendering lifecycle untouched.
+Validation: Sequential lint 0; test 0 (47/47); production build 0; standalone typecheck 0; diff check 0; dev server stopped before build.
+Browser: Five selections fit at 1280x800 with no inner scrolling; 375px and reduced-motion layouts retain all projects; case-study DOM verified.
+Limits: Owner visual review pending; existing station/Three warnings remain; Northstar live check timed out; repository screenshots require network.
+Next: Personal visual verification; tune only project glass padding/gaps/right-column width if needed; short windows use reading links for full detail.
+Delivery: feat: redesign engineering project showcase; local commit only; no push, merge or deployment.

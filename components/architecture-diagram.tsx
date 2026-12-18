@@ -2,9 +2,13 @@ import { projectsCopy, type Project } from "@/content/projects";
 
 type ArchitectureDiagramProps = {
   project: Project;
+  compact?: boolean;
 };
 
-const diagramKeyBySlug: Record<Project["slug"], keyof typeof projectsCopy.nodes> = {
+const diagramKeyBySlug: Record<
+  Project["slug"],
+  keyof typeof projectsCopy.nodes
+> = {
   "support-resolution-agent": "support",
   ghostapply: "ghostapply",
   kritique: "kritique",
@@ -12,12 +16,30 @@ const diagramKeyBySlug: Record<Project["slug"], keyof typeof projectsCopy.nodes>
   "distributed-url-shortener": "urlShortener",
 };
 
-export function ArchitectureDiagram({ project }: ArchitectureDiagramProps) {
+export function ArchitectureDiagram({
+  project,
+  compact = false,
+}: ArchitectureDiagramProps) {
   const diagramKey = diagramKeyBySlug[project.slug];
   const nodes = projectsCopy.nodes[diagramKey];
   const descriptions = projectsCopy.nodeDescriptions[diagramKey];
   const diagramNote = projectsCopy.diagramNotes[diagramKey];
   const arrowId = `diagram-arrow-${project.slug}`;
+
+  if (compact)
+    return (
+      <div className="architecture-flow">
+        <ol aria-label={`${project.title} architecture`}>
+          {nodes.map((node, index) => (
+            <li key={node}>
+              <strong>{node}</strong>
+              <span>{descriptions[index]}</span>
+            </li>
+          ))}
+        </ol>
+        <p>{diagramNote}</p>
+      </div>
+    );
 
   return (
     <div
