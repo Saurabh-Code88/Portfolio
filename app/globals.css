@@ -2756,24 +2756,25 @@ body:has(.hero-page):not(.space-canvas-active) {
 .showcase-stack .tech-icon--light:not([src$="googlegemini.svg"]) { filter: brightness(0) invert(1); }
 .showcase-stack .tech-icon[src$="googlegemini.svg"] { filter: none; }
 
-/* Session 04.2B: a staggered, content-sized Projects composition. */
+/* Projects use natural-height, top-aligned rows without viewport-height distribution. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
-    #projects { width: 58%; margin-left: 38%; margin-right: 4%; margin-top: 100px; padding: 0; max-height: none; text-shadow: none; }
+    #projects { width: 62.5%; margin-left: 32.5%; margin-right: 5%; margin-top: 100px; padding: 0; max-height: none; text-shadow: none; }
     #projects .section-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     #projects :is(h2, h3, h4, p, li, a, button) { text-shadow: none; }
     #projects :is(h2, h3, h4, p, li, summary)::before { content: none; }
-    #projects .project-showcase { display: flex; flex-direction: column; gap: 18px; min-height: calc(100svh - 180px); border: 0; padding: 0; }
-    #projects .project-showcase article { flex: 1; display: grid; grid-template-columns: 1.08fr 1fr; align-items: stretch; gap: clamp(16px, 2vh, 28px) 18px; }
+    #projects .project-showcase { display: flex; flex-direction: column; gap: 18px; border: 0; padding: 0; }
+    #projects .project-showcase article { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-areas: "intro architecture" "problem contribution" "evidence stack"; grid-template-rows: repeat(3, auto); align-items: start; align-content: start; gap: 24px 18px; }
     #projects .command-glass { padding: clamp(16px, 1.5vh, 24px) 20px; min-width: 0; }
     #projects .command-glass::before { background: linear-gradient(135deg, rgb(255 242 218 / 7%), transparent 45%), rgb(5 7 10 / 62%); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 
-    #projects .showcase-architecture { margin-top: 20px; }
-    #projects .showcase-column { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(16px, 2vh, 28px); min-width: 0; }
-
-
-
-    #projects .showcase-technologies { margin-top: 10px; }
+    #projects .showcase-column { display: contents; }
+    #projects .showcase-intro { grid-area: intro; }
+    #projects .showcase-architecture { grid-area: architecture; margin-top: 0; }
+    #projects .showcase-column--overview > .command-contact:not(.showcase-evidence) { grid-area: problem; }
+    #projects .showcase-column--systems > .command-projects { grid-area: contribution; }
+    #projects .showcase-evidence { grid-area: evidence; }
+    #projects .showcase-technologies { grid-area: stack; margin-top: 0; }
     #projects .showcase-selector { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
     #projects .showcase-selector button { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 52px; padding: 8px; border: 0; border-radius: 0; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); background: rgb(5 7 10 / 65%); color: var(--ink); font: 500 16px/1.35 var(--font-ibm-plex-sans), sans-serif; cursor: pointer; }
     #projects .showcase-selector .tech-icon { flex: 0 0 22px; width: 22px; height: 22px; object-fit: contain; }
@@ -2815,7 +2816,7 @@ body:has(.hero-page):not(.space-canvas-active) {
   body.space-canvas-active:has(.horizontal-journey--active) {
     #projects { margin-top: 94px; }
     #projects .project-showcase { gap: 12px; }
-    #projects .project-showcase article, #projects .showcase-column { gap: 12px; }
+    #projects .project-showcase article { gap: 20px 18px; }
     #projects .command-glass { padding: 12px 14px; }
     #projects .showcase-intro h3 { font-size: 48px; margin-bottom: 8px; }
     #projects .project-showcase p { font-size: 18px; line-height: 1.45; }
@@ -2834,8 +2835,8 @@ body:has(.hero-page):not(.space-canvas-active) {
 @media (min-width: 1024px) and (max-height: 850px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
     #projects .project-showcase { gap: 10px; }
-    #projects .project-showcase article { gap: 12px; }
-    #projects .showcase-column { gap: 8px; }
+    #projects .project-showcase article { column-gap: 12px; }
+    #projects .journey-reading-link { margin-top: 0; }
     #projects .command-glass { padding: 10px 12px; }
     #projects .showcase-selector button { min-height: 46px; }
     #projects .showcase-intro h3 { font-size: 44px; }
@@ -2857,8 +2858,7 @@ body:has(.hero-page):not(.space-canvas-active) {
 }
 @media (min-width: 1024px) and (max-height: 740px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
-    #projects .project-showcase article { gap: 10px; }
-    #projects .showcase-column { gap: 6px; }
+    #projects .project-showcase article { column-gap: 10px; }
     #projects .command-glass { padding: 8px 10px; }
     #projects .showcase-intro h3 { font-size: 40px; }
     #projects .project-showcase p { font-size: 16px; }
@@ -2871,7 +2871,7 @@ body:has(.hero-page):not(.space-canvas-active) {
 /* Keep the established very-short-window reading fallback, without inner scrolling. */
 @media (min-width: 1024px) and (max-height: 640px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
-    #projects .showcase-column { justify-content: flex-start; }
+    #projects .project-showcase article { grid-template-areas: "intro architecture"; grid-template-rows: auto; }
     #projects .showcase-column--overview > .command-contact, #projects .showcase-column--systems > .command-projects, #projects .showcase-technologies { display: none; }
   }
 }
