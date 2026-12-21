@@ -2915,6 +2915,15 @@ body:has(.hero-page):not(.space-canvas-active) {
   }
 }
 
+/* Email options live in the browser top layer only after an explicit link activation. */
+.email-options { inset: 0; margin: auto; width: min(360px, calc(100vw - 32px)); max-height: calc(100svh - 32px); overflow: auto; padding: 20px; border: 1px solid var(--amber); border-radius: 0; background: var(--surface); color: var(--ink); text-shadow: none; }
+.email-options:popover-open { display: grid; gap: 10px; }
+.email-options > strong { color: var(--amber); font-size: 20px; }
+.email-options > input { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--rust); background: var(--bg); color: var(--ink); font: inherit; }
+.email-options > button { min-height: 44px; padding: 8px; border: 1px solid var(--rust); background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.email-options > :is(a,button,input):focus-visible { outline: 2px solid var(--ion); outline-offset: 3px; }
+.email-options > [role="status"] { margin: 0; font-size: 16px; line-height: 1.5; }
+
 .research-methodology h4:not(:first-child) { margin-top: 18px; }
 /* Academic Research: a natural-height reading column outside the central sun. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {

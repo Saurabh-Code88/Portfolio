@@ -1,7 +1,8 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Local decorative brand SVG. */
 import { socialIcons } from "@/content/technologies";
-import { profile, profileContactLinks } from "@/content/profile";
+import { profile, profileContactLinks, profileResume } from "@/content/profile";
+import { EmailAction } from "@/components/email-action";
 import { siteCopy } from "@/content/site";
 import { expeditionCopy } from "@/content/expedition";
 import Link from "next/link";
@@ -30,28 +31,37 @@ export function ContactSection() {
         {homeCommand.availability}
       </p>
       <nav aria-label={siteCopy.contactHeading} className="contact-links">
-        {profileContactLinks.map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            {...(link.download
-              ? { download: true }
-              : { target: "_blank", rel: "noreferrer" })}
-          >
-            {contactIcons[link.label as keyof typeof contactIcons] && (
-              <img
-                className="chapter-only social-icon"
-                src={`/icons/technology/${contactIcons[link.label as keyof typeof contactIcons]}.svg`}
-                width={22}
-                height={22}
-                alt=""
-                aria-hidden="true"
-              />
-            )}
-            {link.label}
-            {!link.download && <span aria-hidden="true"> ↗</span>}
-          </a>
-        ))}
+        {profileContactLinks.map((link) => {
+          const contents = (
+            <>
+              {contactIcons[link.label as keyof typeof contactIcons] && (
+                <img
+                  className="chapter-only social-icon"
+                  src={`/icons/technology/${contactIcons[link.label as keyof typeof contactIcons]}.svg`}
+                  width={22}
+                  height={22}
+                  alt=""
+                  aria-hidden="true"
+                />
+              )}
+              {link.label}
+              {!link.download && <span aria-hidden="true"> ↗</span>}
+            </>
+          );
+          return link.label === "Email" ? (
+            <EmailAction key={link.label}>{contents}</EmailAction>
+          ) : (
+            <a
+              key={link.label}
+              href={link.href}
+              {...(link.download
+                ? { download: profileResume.filename }
+                : { target: "_blank", rel: "noreferrer" })}
+            >
+              {contents}
+            </a>
+          );
+        })}
       </nav>
       <button
         type="button"

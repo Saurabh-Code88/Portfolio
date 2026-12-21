@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Local decorative social brand SVGs. */
 import { homeCommand as copy } from "@/content/home-command";
-import { profile, profileContactLinks } from "@/content/profile";
+import { profile, profileContactLinks, profileResume } from "@/content/profile";
+import { EmailAction } from "@/components/email-action";
 import { projects } from "@/content/projects";
 import { research } from "@/content/research";
 import { chapters } from "@/content/expedition";
@@ -15,12 +16,12 @@ export function PersonnelProfile({ headingId }: { headingId: string }) {
     <p className="command-intro">{copy.introduction}</p>
     </div><div className="command-glass command-contact"><p className="command-education">{copy.education}</p>
     <p className="command-availability"><span aria-hidden="true" />{copy.availability}</p>
-    <div className="command-actions"><a href="#projects">{copy.explore} <span aria-hidden="true">&#8599;</span></a>{resume && <a href={resume.href} download>{copy.resume}</a>}</div>
+    <div className="command-actions"><a href="#projects">{copy.explore} <span aria-hidden="true">&#8599;</span></a>{resume && <a href={resume.href} download={profileResume.filename}>{copy.resume}</a>}</div>
     <div className="command-socials">{[
       { label: "GitHub", href: profile.links.github, icon: "github" },
       { label: "LinkedIn", href: profile.links.linkedin, icon: "linkedin" },
       { label: "Email", href: profile.links.email, icon: "gmail" },
-    ].map(({ label, href, icon }) => <a key={icon} href={href}><img className={`command-social-icon command-social-icon--${icon}`} src={`/icons/technology/${icon}.svg`} width={22} height={22} alt="" aria-hidden="true" />{label}</a>)}</div></div>
+    ].map(({ label, href, icon }) => { const contents = <><img className={`command-social-icon command-social-icon--${icon}`} src={`/icons/technology/${icon}.svg`} width={22} height={22} alt="" aria-hidden="true" />{label}</>; return label === "Email" ? <EmailAction key={icon}>{contents}</EmailAction> : <a key={icon} href={href}>{contents}</a>; })}</div></div>
   </div>;
 }
 export function EngineeringProfile() {
