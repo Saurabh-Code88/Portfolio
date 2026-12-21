@@ -1,9 +1,13 @@
+"use client";
 /* eslint-disable @next/next/no-img-element -- Local decorative brand SVG. */
 import { socialIcons } from "@/content/technologies";
 import { profile, profileContactLinks } from "@/content/profile";
 import { siteCopy } from "@/content/site";
 import { expeditionCopy } from "@/content/expedition";
 import Link from "next/link";
+import { homeCommand } from "@/content/home-command";
+
+const contactIcons = { ...socialIcons, Email: "gmail" };
 
 export function ContactSection() {
   return (
@@ -22,6 +26,9 @@ export function ContactSection() {
           <span className="chapter-only">{expeditionCopy.contact}</span>
         </p>
       </div>
+      <p className="chapter-only contact-availability">
+        {homeCommand.availability}
+      </p>
       <nav aria-label={siteCopy.contactHeading} className="contact-links">
         {profileContactLinks.map((link) => (
           <a
@@ -31,10 +38,10 @@ export function ContactSection() {
               ? { download: true }
               : { target: "_blank", rel: "noreferrer" })}
           >
-            {socialIcons[link.label] && (
+            {contactIcons[link.label as keyof typeof contactIcons] && (
               <img
                 className="chapter-only social-icon"
-                src={`/icons/technology/${socialIcons[link.label]}.svg`}
+                src={`/icons/technology/${contactIcons[link.label as keyof typeof contactIcons]}.svg`}
                 width={22}
                 height={22}
                 alt=""
@@ -46,7 +53,19 @@ export function ContactSection() {
           </a>
         ))}
       </nav>
-      <Link className="chapter-only journey-reading-link" href="/reading#contact">
+      <button
+        type="button"
+        className="chapter-only chapter-button contact-return-action"
+        onClick={() =>
+          window.dispatchEvent(new Event("portfolio:return-station"))
+        }
+      >
+        {expeditionCopy.return} <span aria-hidden="true">↗</span>
+      </button>
+      <Link
+        className="chapter-only journey-reading-link"
+        href="/reading#contact"
+      >
         {expeditionCopy.readChapter}
       </Link>
     </section>

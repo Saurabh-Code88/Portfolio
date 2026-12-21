@@ -2954,6 +2954,59 @@ body:has(.hero-page):not(.space-canvas-active) {
   }
 }
 
+/* Experience and Contact alone: editorial zones retain the original cosmic scene. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    :is(#experience, #contact) { align-self: flex-start; margin-top: 104px; padding: 0; max-height: none; overflow: visible; text-shadow: none; }
+    #experience { width: 90%; margin-left: 5%; margin-right: 5%; }
+    #experience .section-heading { width: 35.555%; margin-bottom: 24px; }
+    #experience h2 { font-size: clamp(32px, 3vw, 44px); line-height: 1.2; }
+    #experience .experience-layout { display: grid; grid-template-columns: minmax(0,32fr) minmax(0,35fr) minmax(0,23fr); gap: 0; align-items: start; }
+    #experience .experience-column { display: flex; flex-direction: column; gap: 24px; border-left: 1px solid rgb(255 224 176 / 28%); padding-left: 18px; }
+    #experience .education-column { display: flex; flex-direction: column; gap: 24px; grid-column: 3; }
+    #experience .education-column > section { display: block; }
+    #experience .education-column > section:last-child { display: block; }
+    #experience :is(.experience-entry,.compact-entry) { position: relative; padding: 0; margin: 0; border: 0; background: none; box-shadow: none; transform: none; }
+    #experience .experience-entry::after { content: ""; position: absolute; width: 6px; height: 6px; top: 8px; left: -22px; background: #ffd494; transform: rotate(45deg); }
+    #experience :is(.experience-column,.education-column), #contact { position: relative; isolation: isolate; }
+    #experience :is(.experience-column,.education-column)::before, #contact::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 38% 46% at 58% 50%, rgb(5 7 10 / 14%), rgb(5 7 10 / 4%) 55%, transparent 100%); }
+    #experience .education-column::before { background: radial-gradient(ellipse 42% 46% at 44% 48%, rgb(5 7 10 / 10%), transparent 100%); }
+    #experience :is(h3,h4) { margin: 0 0 8px; color: #ffe0b0; font-weight: 500; line-height: 1.35; }
+    #experience h3 { font-size: clamp(22px, 1.9vw, 28px); }
+    #experience h4 { font-size: 20px; }
+    #experience .compact-entry { margin-top: 14px; }
+    #experience p, #experience li { color: #fff3e1; font-size: 18px; line-height: 1.55; font-weight: 400; }
+    #experience .experience-date { color: #ffe0b0; font-size: 16px; margin: 0 0 8px; }
+    #experience .experience-entry ul { display: block; padding-left: 18px; margin: 14px 0; }
+    #experience .experience-column .experience-entry ul { display: block; }
+    #experience .experience-entry li + li { margin-top: 10px; }
+    #experience .experience-entry .content-note { display: block; font-size: 16px; line-height: 1.5; }
+    #experience .education-column > section:last-child .compact-entry p { display: block; }
+    #contact { width: 31%; margin-left: 5%; margin-right: 64%; background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; }
+    #contact .section-heading { margin-bottom: 20px; gap: 14px; }
+    #contact h2 { margin: 0; font-size: clamp(40px, 3.4vw, 60px); line-height: 1.15; }
+    #contact .section-heading > p, #contact .contact-availability { display: block; margin: 0; color: #fff3e1; font-size: 18px; line-height: 1.55; font-weight: 400; }
+    #contact .contact-availability { margin-bottom: 22px; color: #ffe0b0; font-size: 16px; }
+    #contact .contact-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 18px; padding: 0; border: 0; background: none; }
+    #contact .contact-links a { display: inline-flex; gap: 9px; min-height: 44px; padding: 6px 0; border: 0; border-radius: 0; background: none; color: #fff3e1; font-size: 18px; font-weight: 400; }
+    #contact .social-icon { width: 28px; height: 28px; flex: 0 0 28px; }
+    #contact .contact-return-action { display: inline-flex; align-items: center; gap: 9px; margin-top: 26px; min-height: 44px; padding: 10px 14px; background: var(--amber); color: var(--bg); border: 0; font-size: 16px; text-shadow: none; clip-path: polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+    #contact .contact-return-action:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--ion); }
+    :is(#experience, #contact) :is(h2,h3,h4,p,li,a) { text-shadow: 0 1px 2px #05070a, 0 0 8px rgb(5 7 10 / 70%); }
+    :is(#experience, #contact) :is(h2,h3,h4,p,li,a)::before { content: none; }
+    :is(#experience, #contact) .journey-reading-link { margin-top: 20px; font-size: 16px; }
+  }
+}
+@media (min-width: 1024px) and (max-height: 850px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    :is(#experience, #contact) { margin-top: 94px; }
+    #experience p, #experience li, #contact .contact-links a { font-size: 16px; line-height: 1.5; }
+    #experience h3 { font-size: 22px; }
+    #experience h4 { font-size: 18px; }
+    #experience .education-column { gap: 18px; }
+  }
+}
+
 /* Floating editorial Home: opt in only to the existing cinematic desktop mode. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {

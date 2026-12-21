@@ -21,7 +21,7 @@ import {
 import {
   createCinematicPose,
 } from "./cinematicFlight.ts";
-import { createShipIdle, applyShipIdle } from "./shipStaging.ts";
+import { createShipIdle, applyShipIdle, restingPose } from "./shipStaging.ts";
 import { createHomeComposition } from "./homeComposition.ts";
 test("chapter neighbors preserve real section order and supported technologies", () => {
   assert.deepEqual(
@@ -126,6 +126,28 @@ test("recall centers and enlarges the ship, then arrives vertically at the uncha
       assert.ok(out.position.distanceTo(home.position) < 1e-9);
       assert.equal(out.scale, home.scale);
     }
+  }
+});
+
+test("Contact recall starts at the staged pose and joins the unchanged Home approach", () => {
+  for (const [width, height] of [[1024,800], [1280,800], [1440,900], [1920,1080]]) {
+    const from = restingPose(5, width / height, 48);
+    const home = createHomeComposition(width, height).ship;
+    const path = returnDeparture(from, home);
+    const start = sampleReturnDeparture(path, 0, createCinematicPose());
+    assert.ok(start.position.distanceTo(from.position) < 1e-9);
+    assert.ok(start.quaternion.angleTo(from.quaternion) < 1e-6);
+    assert.equal(start.scale, from.scale);
+    const end = sampleReturnDeparture(path, 1, createCinematicPose());
+    const approach = stationApproach(home, end);
+    const join = sampleStationApproach(approach, 0, createCinematicPose());
+    assert.ok(join.position.distanceTo(end.position) < 1e-9);
+    assert.ok(join.quaternion.angleTo(end.quaternion) < 1e-6);
+    assert.equal(join.scale, end.scale);
+    const dock = sampleStationApproach(approach, 1, createCinematicPose());
+    assert.ok(dock.position.distanceTo(home.position) < 1e-9);
+    assert.ok(dock.quaternion.angleTo(home.quaternion) < 1e-6);
+    assert.equal(dock.scale, home.scale);
   }
 });
 

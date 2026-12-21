@@ -1,17 +1,18 @@
 # Progress
-Branch: feature/cinematic-space-redesign; professional cinematic Research; baseline 86407c7.
-Done: Research-only card-free editorial presentation in a natural-height x5-34% reading column; central sun and right-side ship untouched.
-Hierarchy: Exact existing title, recorded acceptance, research objective, parallel methodology diagram, concise faithful finding and full-summary link.
-Status: Accepted at Elsevier ICMLDE 5.0, 2026 retained; no completed-publication claim or invented DOI/research URL.
-Sources: Existing research data, portfolio status and editorial audit; bundled resume was verified to be a placeholder, not research evidence.
-Source gap: No documented individual-task attribution or publication link; contribution remains null and no unsupported claim is rendered.
-Methodology: Classical ENN baseline compared in parallel with Qiskit/Q# QENN reproductions; no sequential-pipeline implication.
-Findings: Classical baseline outperformed both quantum reproductions on all six indices; differing optimization despite equivalent quantum amplitude encoding retained.
-Reading view: Full methodology/finding, all technology names, collaborators and advisor preserved; full methodology also remains screen-reader accessible in the cinematic figure.
-Design: Warm near-white copy, champagne headings, 30-42px title, 16-18px body, thin angular diagram outlines and bundled authentic Qiskit mark.
-Contrast: Bounded 16% feathering follows existing chapter opacity; no cards, large scrims, blur, adaptive pixel analysis or new controller.
-Checks: 1024x800, 1280x800, 1440x900, 1920x1080 fit without text overflow; 375/768px retain full record/collaborators without horizontal overflow.
-Frozen: Home/Toolkit/Projects/other chapters, video/framing/timestamps, Research ship pose, flight/hyperspace and all protected rendering systems unchanged.
-Validation: Sequential once each: lint 0; tests 0 (47/47); production build 0; typecheck 0; dev server stopped before build; diff check 0.
-Limits/next: Owner visual review and verified contribution/publication sources; hidden browser cannot certify moving-video contrast or hardware smoothness.
-Delivery: style: refine cinematic academic research presentation; local commit only; no push, merge or deployment.
+Branch: feature/cinematic-space-redesign; Experience and Contact refinement; baseline 67a16cc.
+Done: Card-free Experience timeline at x5-37%, with education/certifications in the darker upper-right x72-95% region.
+Experience: Existing internship highlights, date-confirmation note, education and certifications retained and made visible on cinematic desktop.
+Source gap: No documented leadership roles/responsibilities found; unsupported extracurricular or employment claims were not added.
+Contact: Left x5-36% editorial invitation, unchanged availability wording, all six existing links and bundled email/GitHub/LinkedIn marks.
+Return action: Contact button dispatches the same portfolio:return-station event as chapter navigation; no new state or animation controller.
+Staging: Contact anchor 0.82,0.58; related entry/departure/content bounds updated; scale, upward orientation, depth and idle unchanged.
+Flight: Four-width forward/reverse identity check passed; rotating Contact hull starts at approximately x75%, clear of the left reading region.
+Contrast: Bounded low-intensity feathering follows existing chapter opacity; no cards, glass, rectangular scrims or background modifications.
+Desktop: 1024x800, 1280x800, 1440x900 and 1920x1080 fit without text overflow; internship highlights and certifications visible.
+Responsive: 375/768px preserve original experience content and all six contact links without horizontal overflow; cinematic return button stays hidden.
+Browser behavior: Contact-to-Experience reverse and Contact arrival passed; new Return button reached Home; hidden-host phase-trace wait timed out.
+Tests: Added four-viewport recall/approach continuity coverage from the actual Contact pose; existing Skip/cancel/repeated-return tests pass.
+Frozen: Home/Projects/Toolkit/Research, video/framing/timestamps, hyperspace timing/ownership and protected loading/render/fallback architecture unchanged.
+Validation: Sequential once each: lint 0; tests 0 (48/48); production build 0; typecheck 0; dev server stopped before build; diff check 0.
+Limits/next: Owner visual/hardware hyperspace review; verified leadership source still needed; no full browser phase-trace certification.
+Delivery: style: refine cinematic experience and contact chapters; local commit only; no push, merge or deployment.

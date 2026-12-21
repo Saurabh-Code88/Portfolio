@@ -98,7 +98,7 @@ export const DESTINATION_STAGES = [
   },
   {
     id: "contact",
-    anchor: [0.17, 0.51],
+    anchor: [0.82, 0.58],
     depth: 9.4,
     scale: 1.37,
     nose: [0.18, 0.95, 0.26],
@@ -107,9 +107,9 @@ export const DESTINATION_STAGES = [
     axialPeriod: 40,
     bank: -0.12,
     profile: "rising diagonal glide",
-    departure: [0.17, 0.4, 17],
-    entry: [0.13, 0.72, 13],
-    content: [0.33, 0.18, 0.94, 0.85],
+    departure: [0.82, 0.4, 17],
+    entry: [0.79, 0.76, 13],
+    content: [0.05, 0.18, 0.36, 0.85],
   },
 ] as const satisfies readonly DestinationStage[];
 
