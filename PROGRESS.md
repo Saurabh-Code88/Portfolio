@@ -1,18 +1,18 @@
 # Progress
-Session: 05.4 cinematic Contact finale; branch feature/cinematic-space-redesign; baseline 82acf85.
-Done: Prominent Contact heading and larger Let's build something together invitation; verified location and existing engineering availability retained.
-Email: 52px amber primary EmailAction, visible saurabh.work@gmail.com address; existing Gmail/copy/selectable-address fallback reused unchanged.
-Links: Two-column professional link group; 46px secondary actions, 22px existing brand icons and 24px primary email icon.
-Destinations: Existing LinkedIn/GitHub/X/LeetCode/resume URLs and resume filename unchanged; no new ownership claims or links invented.
-Treatment: CSS-only hover lift/color/corner reflections, ion focus states; no ambient animation, cards, glass or global overlays.
-Return: Existing station-return button and event handler unchanged; restrained standalone visual treatment separates it from email.
-Responsive: Desktop-only normal-motion/canvas/journey gate; original mobile/tablet contact navigation and email action retained.
-Experience: Removed public draft-note rendering and cleared note data; role, organization, dates and highlights unchanged.
-Owner confirmation: Unified Mentor internship dates July-December 2025 remain unverified; existing LeetCode ownership was not reverified.
-Checks: 1024x768, 1280x800, 1440x900, 1920x1080 and 1280x650; content fits, primary52px/secondary46px; no horizontal overflow.
-Fallback checks: 375/768px retain existing Contact links, hide cinematic-only additions, no horizontal overflow.
-Limits: Viewport checks used DOM/bounds; settled visual capture timed out after resize/reveal; no protected controller changes attempted.
-Frozen: Video/framing, all ship poses/paths, chapter/reverse transitions, hyperspace, loading/readiness/canvas/WebGL/DPR and fallbacks unchanged.
-Validation: Sequential once: lint0; tests0 (50/50); production build0; typecheck0; diff check0; preview stopped before build.
-Next: Owner visual review and confirmation of employment dates; no cinematic constants changed.
-Delivery: style: refine cinematic contact finale; local commit only; no push, merge or deployment.
+Session: 05.5 final experience/portfolio content; branch feature/cinematic-space-redesign; baseline 8e8810b.
+Done: Added INJ Partners Research Associate above Unified Mentor: full-time, June-September2026, Noida/on-site; screenshot-confirmed SQL/Data Analysis.
+Pending: Proposed UX responsibilities, UX Research and Research Synthesis skills omitted pending owner confirmation; no responsibilities or metrics invented.
+Experience: Preserved Unified Mentor role, company, dates and highlights; added supplied 48px organization logos to the existing vertical timeline.
+Date conflict: Existing July-December2025 differs from LinkedIn June-September2025; supplied internship certificate prints a contradictory 2026 start/2025 end. Owner must resolve.
+Education: Supplied JIIT/NPTEL marks; authentic GitHub Foundations credential badge shown through a local SVG viewport of the supplied certificate.
+Certificates: Supplied GitHub Foundations and NPTEL Data Analytics with Python images linked locally by named View Certificate actions, separate tabs/noopener.
+Assets: Supplied local files and pinned Devicon JavaScript SVG documented in public/CREDITS.md; no guessed credential links or recreated marks.
+Toolkit: JavaScript added alongside Python in Programming languages and to the equivalent fallback skill set; authentic yellow logo.
+Projects: Removed Case Study action; GitHub Repository is primary, verified live links/demo restrictions unchanged; all case-study/detail routes remain.
+Navigation: Removed redundant per-chapter reading-summary links from Toolkit/Projects/Research/Experience/Contact; global non-animated option and reading routes remain.
+Layout: Reused existing left timeline/right education composition; minor Experience typography/spacing only; no cards or new controllers/dependencies.
+Frozen: Home/other approved chapter compositions, video/framing/scrubbing, ship/station poses/assets, flight/scroll/transitions/hyperspace and protected lifecycle unchanged.
+Validation: Sequential once: lint0; tests0 (50/50); production build0; typecheck0; diff check0; dev server stopped before build.
+Verification: No browser automation or screenshot generation; owner handles visual review.
+Next: Confirm proposed INJ contributions/skills and resolve Unified Mentor dates; no missing supplied certificate files.
+Delivery: feat: finalize experience and portfolio content; one local commit; no push, merge or deployment.

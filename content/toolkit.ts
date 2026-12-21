@@ -10,6 +10,7 @@ export const toolkitCopy = {
       tools: [
         "Node.js",
         "Python",
+        "JavaScript",
         "Express",
         "FastAPI",
         "LangGraph",
@@ -41,7 +42,7 @@ export const cinematicToolkitColumns = [
     {
       name: "Programming languages",
       note: "Application and agent workflows",
-      tools: ["Python"],
+      tools: ["Python", "JavaScript"],
     },
     {
       name: "Backend engineering",

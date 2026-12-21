@@ -1,7 +1,6 @@
 import { TechnologyGroup } from "@/components/technology-stack";
 import { cinematicToolkitColumns, toolkitCopy } from "@/content/toolkit";
 import { engineeringGroups, expeditionCopy } from "@/content/expedition";
-import Link from "next/link";
 
 function ToolIcon({ name, index }: { name: string; index: number }) {
   const glyph = name
@@ -92,12 +91,6 @@ export function ToolkitSection() {
           </div>
         ))}
       </div>
-      <Link
-        className="chapter-only journey-reading-link"
-        href="/reading#toolkit"
-      >
-        {expeditionCopy.readChapter}
-      </Link>
     </section>
   );
 }

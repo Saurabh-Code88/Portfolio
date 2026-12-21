@@ -11,7 +11,6 @@ import {
 import { EmailAction } from "@/components/email-action";
 import { siteCopy } from "@/content/site";
 import { expeditionCopy } from "@/content/expedition";
-import Link from "next/link";
 import { homeCommand } from "@/content/home-command";
 
 const contactIcons = { ...socialIcons, Email: "gmail" };
@@ -95,12 +94,6 @@ export function ContactSection() {
       >
         {expeditionCopy.return} <span aria-hidden="true">↗</span>
       </button>
-      <Link
-        className="chapter-only journey-reading-link"
-        href="/reading#contact"
-      >
-        {expeditionCopy.readChapter}
-      </Link>
     </section>
   );
 }

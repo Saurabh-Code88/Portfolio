@@ -1,13 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { ProjectActions } from "@/components/project-actions";
 import { TechIcon, TechnologyStack } from "@/components/technology-stack";
 import { projects, projectsCopy as copy } from "@/content/projects";
 import { siteCopy } from "@/content/site";
-import { expeditionCopy } from "@/content/expedition";
 
 /** Selection is local UI state; the existing chapter owns all travel and reveal. */
 export function ProjectShowcase() {
@@ -42,9 +40,6 @@ export function ProjectShowcase() {
             </h3>
             <p>{project.showcase.summary}</p>
             <div className="showcase-actions">
-              <Link href={`/projects/${project.slug}`}>
-                {copy.caseStudyLabel} <span aria-hidden="true">↗</span>
-              </Link>
               <ProjectActions project={project} />
             </div>
             {project.liveUrl && project.showcase.liveNote && (
@@ -67,9 +62,6 @@ export function ProjectShowcase() {
             </h4>
             <p>{project.showcase.contribution}</p>
           </section>
-          <Link className="journey-reading-link" href="/reading#projects">
-            {expeditionCopy.readChapter}
-          </Link>
         </div>
         <div className="showcase-column showcase-column--systems">
           <section

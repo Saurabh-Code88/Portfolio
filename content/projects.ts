@@ -25,7 +25,7 @@ export const projectsCopy = {
   selectorLabel: "Choose a project",
   contributionHeading: "My engineering",
   evidenceHeading: "Engineering evidence",
-  sourceLabel: "Source Code",
+  sourceLabel: "GitHub Repository",
   caseStudyLabel: "Case Study",
   liveLabel: "Live Demo",
   evidenceLink: "Read the evidence",

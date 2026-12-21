@@ -2,7 +2,6 @@ import { TechIcon, TechnologyStack } from "@/components/technology-stack";
 import { research, researchCopy, type Research } from "@/content/research";
 import { siteCopy } from "@/content/site";
 import { expeditionCopy } from "@/content/expedition";
-import Link from "next/link";
 
 export function ResearchSection() {
   return (
@@ -46,10 +45,6 @@ export function ResearchSection() {
                 <h4>{researchCopy.implicationsLabel}</h4>
                 <p>{paper.chapterImplications}</p>
               </section>
-              <Link className="journey-reading-link" href="/reading#research">
-                {researchCopy.detailsLabel}{" "}
-                <span aria-hidden="true">&#8599;</span>
-              </Link>
             </div>
             <div className="research-column research-column--evidence">
               <section>
@@ -157,12 +152,6 @@ export function ResearchSection() {
           </div>
         </article>
       ))}
-      <Link
-        className="chapter-only journey-reading-link"
-        href="/reading#research"
-      >
-        {expeditionCopy.readChapter}
-      </Link>
     </section>
   );
 }
