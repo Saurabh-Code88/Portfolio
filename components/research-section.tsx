@@ -1,5 +1,5 @@
 import { TechIcon, TechnologyStack } from "@/components/technology-stack";
-import { research, researchCopy } from "@/content/research";
+import { research, researchCopy, type Research } from "@/content/research";
 import { siteCopy } from "@/content/site";
 import { expeditionCopy } from "@/content/expedition";
 import Link from "next/link";
@@ -20,53 +20,72 @@ export function ResearchSection() {
       <div className="research-editorial chapter-only">
         {research.map((paper) => (
           <article key={paper.title} aria-labelledby="research-editorial-title">
-            <header>
-              <h3 id="research-editorial-title">{paper.title}</h3>
-              <p className="research-editorial__status">
-                {siteCopy.acceptedAtPrefix} {paper.venue}, {paper.year}
-              </p>
-            </header>
-            <section aria-labelledby="research-objective-heading">
-              <h4 id="research-objective-heading">
-                {researchCopy.objectiveLabel}
-              </h4>
-              <p>{paper.objective}</p>
-            </section>
-            <section aria-labelledby="research-method-heading">
-              <h4 id="research-method-heading">
-                {researchCopy.methodologyLabel}
-              </h4>
-              <figure
-                className="research-comparison"
-                aria-label={researchCopy.comparisonLabel}
-              >
-                <ul>
-                  {paper.comparison.map((model) => (
-                    <li key={model.name}>
-                      {model.technology && <TechIcon name={model.technology} />}
-                      <strong>{model.name}</strong>
-                      <span>{model.role}</span>
-                    </li>
-                  ))}
-                </ul>
-                <figcaption className="research-comparison__description">
-                  {paper.methodology}
-                </figcaption>
-              </figure>
-            </section>
-            {paper.contribution && (
+            <div className="research-column research-column--context">
+              <header>
+                <h3 id="research-editorial-title">{paper.title}</h3>
+                <p className="research-editorial__status">
+                  {siteCopy.acceptedAtPrefix} {paper.venue}, {paper.year}
+                </p>
+              </header>
+              <p className="research-scope">{paper.scope}</p>
               <section>
-                <h4>{researchCopy.contributionLabel}</h4>
-                <p>{paper.contribution}</p>
+                <h4>{researchCopy.motivationLabel}</h4>
+                <p>{paper.chapterMotivation}</p>
               </section>
-            )}
-            <section aria-labelledby="research-finding-heading">
-              <h4 id="research-finding-heading">{researchCopy.findingLabel}</h4>
-              <p>{paper.conciseFinding}</p>
-            </section>
-            <Link className="journey-reading-link" href="/reading#research">
-              {researchCopy.detailsLabel} <span aria-hidden="true">↗</span>
-            </Link>
+              <section>
+                <h4>{researchCopy.objectiveLabel}</h4>
+                <p>{paper.objective}</p>
+              </section>
+              {paper.contribution && (
+                <section>
+                  <h4>{researchCopy.contributionLabel}</h4>
+                  <p>{paper.contribution}</p>
+                </section>
+              )}
+              <section className="research-implications">
+                <h4>{researchCopy.implicationsLabel}</h4>
+                <p>{paper.chapterImplications}</p>
+              </section>
+              <Link className="journey-reading-link" href="/reading#research">
+                {researchCopy.detailsLabel}{" "}
+                <span aria-hidden="true">&#8599;</span>
+              </Link>
+            </div>
+            <div className="research-column research-column--evidence">
+              <section>
+                <h4>{researchCopy.methodologyLabel}</h4>
+                <p>{paper.chapterMethodology}</p>
+                <figure
+                  className="research-comparison"
+                  aria-label={researchCopy.comparisonLabel}
+                >
+                  <ul>
+                    {paper.comparison.map((model) => (
+                      <li key={model.name}>
+                        <strong>
+                          {model.technology && (
+                            <TechIcon name={model.technology} />
+                          )}
+                          {model.name}
+                        </strong>
+                        <span>{model.role}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <figcaption>{researchCopy.comparisonLabel}</figcaption>
+                </figure>
+              </section>
+              <section>
+                <h4>{researchCopy.evaluationLabel}</h4>
+                <p>{paper.chapterEvaluation}</p>
+              </section>
+              <ResearchResults paper={paper} />
+              <section>
+                <h4>{researchCopy.findingLabel}</h4>
+                <p>{paper.conciseFinding}</p>
+              </section>
+              <p className="research-disclosure">{paper.disclosure}</p>
+            </div>
           </article>
         ))}
       </div>
@@ -86,10 +105,16 @@ export function ResearchSection() {
           </div>
           <div className="research-panel__details">
             <div className="research-methodology">
+              <h4>{researchCopy.motivationLabel}</h4>
+              <p>{paper.motivation}</p>
               <h4>{researchCopy.objectiveLabel}</h4>
               <p>{paper.objective}</p>
               <h4>{researchCopy.methodologyLabel}</h4>
               <p>{paper.methodology}</p>
+              <h4>{researchCopy.evaluationLabel}</h4>
+              <p>{paper.evaluation}</p>
+              <h4>{researchCopy.implicationsLabel}</h4>
+              <p>{paper.implications}</p>
               {paper.contribution && (
                 <>
                   <h4>{researchCopy.contributionLabel}</h4>
@@ -105,6 +130,8 @@ export function ResearchSection() {
                 <span className="chapter-only">{expeditionCopy.outcome}</span>
               </h4>
               <p>{paper.finding}</p>
+              <ResearchResults paper={paper} />
+              <p>{paper.disclosure}</p>
             </div>
             <div>
               <h4>{researchCopy.technologyLabel}</h4>
@@ -137,5 +164,47 @@ export function ResearchSection() {
         {expeditionCopy.readChapter}
       </Link>
     </section>
+  );
+}
+
+function ResearchResults({ paper }: { paper: Research }) {
+  return (
+    <figure className="research-results">
+      <table>
+        <caption>{researchCopy.resultsLabel}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{researchCopy.indexLabel}</th>
+            {[
+              researchCopy.ennLabel,
+              researchCopy.qiskitLabel,
+              researchCopy.qsharpLabel,
+            ].map((label) => (
+              <th scope="col" key={label}>
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {paper.results.map((row) => (
+            <tr key={row.index}>
+              <th scope="row">{row.index}</th>
+              {[row.enn, row.qiskit, row.qsharp].map((value, index) => (
+                <td key={index}>
+                  {value.toFixed(4)}
+                  <span
+                    aria-hidden="true"
+                    className={`research-result-bar research-result-bar--${index}`}
+                    style={{ width: `${(value / 0.65) * 100}%` }}
+                  />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <figcaption>{researchCopy.resultsSource}</figcaption>
+    </figure>
   );
 }
