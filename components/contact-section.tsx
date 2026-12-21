@@ -1,7 +1,13 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Local decorative brand SVG. */
 import { socialIcons } from "@/content/technologies";
-import { profile, profileContactLinks, profileResume } from "@/content/profile";
+import {
+  profile,
+  profileContactLinks,
+  profileResume,
+  professionalEmail,
+  contactFinaleCopy,
+} from "@/content/profile";
 import { EmailAction } from "@/components/email-action";
 import { siteCopy } from "@/content/site";
 import { expeditionCopy } from "@/content/expedition";
@@ -24,12 +30,27 @@ export function ContactSection() {
         </div>
         <p>
           <span className="portfolio-original">{siteCopy.contactPrompt}</span>
-          <span className="chapter-only">{expeditionCopy.contact}</span>
+          <span className="chapter-only">{contactFinaleCopy.invitation}</span>
         </p>
       </div>
       <p className="chapter-only contact-availability">
         {homeCommand.availability}
       </p>
+      <div className="chapter-only contact-primary">
+        <EmailAction className="contact-primary-action">
+          <img
+            src="/icons/technology/gmail.svg"
+            width={24}
+            height={24}
+            alt=""
+            aria-hidden="true"
+          />
+          {contactFinaleCopy.email} <span aria-hidden="true">&#8599;</span>
+        </EmailAction>
+        <a className="contact-address" href={profile.links.email}>
+          {professionalEmail}
+        </a>
+      </div>
       <nav aria-label={siteCopy.contactHeading} className="contact-links">
         {profileContactLinks.map((link) => {
           const contents = (
@@ -49,7 +70,9 @@ export function ContactSection() {
             </>
           );
           return link.label === "Email" ? (
-            <EmailAction key={link.label}>{contents}</EmailAction>
+            <EmailAction key={link.label} className="contact-link--email">
+              {contents}
+            </EmailAction>
           ) : (
             <a
               key={link.label}

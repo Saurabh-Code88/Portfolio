@@ -54,3 +54,8 @@ export const profileContactLinks = [
   { label: "LeetCode", href: profile.links.leetcode, download: false },
   { label: "Download resume", href: profileResume.href, download: true },
 ] as const;
+
+export const contactFinaleCopy = {
+  invitation: "Let's build something together.",
+  email: "Email me",
+} as const;

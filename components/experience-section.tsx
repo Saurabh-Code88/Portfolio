@@ -1,4 +1,4 @@
-import { certifications, education, experience, experienceCopy } from "@/content/experience";
+import { certifications, education, experience } from "@/content/experience";
 import { siteCopy } from "@/content/site";
 import { expeditionCopy } from "@/content/expedition";
 import Link from "next/link";
@@ -27,11 +27,6 @@ export function ExperienceSection() {
                   <li key={highlight}>{highlight}</li>
                 ))}
               </ul>
-              {role.note && (
-                <p className="content-note">
-                  {experienceCopy.dateConfirmationLabel}: {role.note}
-                </p>
-              )}
             </article>
           ))}
         </div>

@@ -35,7 +35,7 @@ export const experience: Experience[] = [
       "Built 30+ modular backend components with Node.js and Express.",
       "Built and integrated REST APIs with database-backed services; refactored server-side architecture for reuse and scalability.",
     ],
-    note: "Dates need confirmation against LinkedIn.",
+    note: "",
   },
 ];
 
