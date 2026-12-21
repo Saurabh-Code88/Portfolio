@@ -2759,10 +2759,10 @@ body:has(.hero-page):not(.space-canvas-active) {
 /* Cinematic editorial Projects: content-sized columns, no content-panel surfaces. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
-    #projects { width: 62.5%; margin-left: 32.5%; margin-right: 5%; margin-top: clamp(104px, 11vh, 132px); padding: 0; max-height: none; text-shadow: none; }
+    #projects { width: 90%; margin-left: 5%; margin-right: 5%; margin-top: clamp(104px, 11vh, 132px); padding: 0; max-height: none; text-shadow: none; }
     #projects .section-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     #projects .project-showcase { display: flex; flex-direction: column; gap: 24px; border: 0; padding: 0; }
-    #projects .project-showcase article { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-areas: "overview systems" "stack stack"; align-items: start; align-content: start; gap: 26px 36px; }
+    #projects .project-showcase article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr); grid-template-areas: "overview . systems"; align-items: start; align-content: start; gap: 0; }
     #projects .showcase-column { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
     #projects .showcase-column--overview { grid-area: overview; }
     #projects .showcase-column--systems { grid-area: systems; }
@@ -2775,7 +2775,7 @@ body:has(.hero-page):not(.space-canvas-active) {
     #projects .showcase-selector button[aria-pressed="true"] { color: #fff5e6; border-bottom-color: var(--amber); }
     #projects .showcase-selector button:hover { color: #fff5e6; border-bottom-color: #ffd494; }
     #projects .showcase-selector button:focus-visible { outline: 2px solid var(--ion); outline-offset: 3px; box-shadow: none; }
-    #projects .showcase-intro h3 { margin: 0 0 10px; color: #fff8ed; font-size: clamp(48px, 3.4vw, 64px); line-height: 1.1; letter-spacing: -.025em; }
+    #projects .showcase-intro h3 { margin: 0 0 10px; color: #fff8ed; font-size: clamp(44px, 3.4vw, 60px); line-height: 1.1; letter-spacing: -.025em; }
     #projects .project-showcase h4 { margin: 0 0 10px; color: #ffe0b0; font-size: 20px; line-height: 1.4; font-weight: 500; }
     #projects .project-showcase p { margin: 0; color: #fff3e1; font-size: 18px; line-height: 1.65; font-weight: 400; max-width: 65ch; }
     #projects .project-showcase :is(h3, h4, p, li), #projects .showcase-selector button, #projects .showcase-actions a { text-shadow: 0 1px 2px rgb(5 7 10 / 90%), 0 0 8px rgb(5 7 10 / 70%); }
@@ -2806,7 +2806,7 @@ body:has(.hero-page):not(.space-canvas-active) {
     #projects .architecture-flow strong { display: block; color: #fff3e1; font-size: 18px; font-weight: 500; }
     #projects .architecture-flow span { display: block; margin-top: 5px; color: #f3e3c8; font-size: 16px; }
     #projects .architecture-flow p { color: #f3e3c8; font-size: 16px; line-height: 1.5; }
-    #projects .showcase-technologies { grid-area: stack; padding-top: 16px; border-top: 1px solid rgb(243 227 200 / 20%); }
+    #projects .showcase-technologies { padding-top: 16px; border-top: 1px solid rgb(243 227 200 / 20%); }
     #projects .showcase-stack { margin: 0; gap: 10px 20px; }
     #projects .showcase-stack li { color: #fff3e1; font-size: 16px; line-height: 1.4; }
     #projects .showcase-stack .tech-icon { width: 32px; height: 32px; flex: 0 0 32px; }
@@ -2814,11 +2814,11 @@ body:has(.hero-page):not(.space-canvas-active) {
     #projects .journey-reading-link { margin-top: 6px; font-size: 16px; }
   }
 }
-@media (min-width: 1024px) and (max-height: 850px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (max-height: 950px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
     #projects { margin-top: 94px; }
     #projects .project-showcase { gap: 16px; }
-    #projects .project-showcase article { gap: 20px 24px; }
+    #projects .project-showcase article { gap: 0; }
     #projects .showcase-column { gap: 18px; }
     #projects .showcase-intro h3 { font-size: 48px; margin-bottom: 6px; }
     #projects .project-showcase h4 { font-size: 18px; line-height: 1.35; margin-bottom: 6px; }
@@ -2837,7 +2837,7 @@ body:has(.hero-page):not(.space-canvas-active) {
 }
 @media (min-width: 1024px) and (max-width: 1150px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
-    #projects .project-showcase article { column-gap: 20px; }
+    #projects .project-showcase article { grid-template-columns: minmax(0, 3.4fr) minmax(0, 3.2fr) minmax(0, 3.4fr); }
     #projects .showcase-column { gap: 16px; }
     #projects .showcase-selector { gap: 8px; }
     #projects .showcase-selector button { font-size: 15px; gap: 6px; padding-inline: 2px; min-height: 44px; }
@@ -2847,9 +2847,18 @@ body:has(.hero-page):not(.space-canvas-active) {
     #projects .showcase-actions { column-gap: 6px; }
     #projects .showcase-actions a { font-size: 15px; gap: 6px; }
     #projects .showcase-actions > a { padding-inline: 6px; }
+    #projects .architecture-flow :is(strong, span) { overflow-wrap: anywhere; }
     #projects .architecture-flow li { padding: 8px; min-height: 64px; }
     #projects .architecture-flow strong { font-size: 15px; }
     #projects .architecture-flow span, #projects .architecture-flow p { font-size: 14px; }
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 850px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    #projects .project-showcase { gap: 12px; }
+    #projects .showcase-column { gap: 14px; }
+    #projects .project-showcase p { font-size: 16px; line-height: 1.5; }
   }
 }
 

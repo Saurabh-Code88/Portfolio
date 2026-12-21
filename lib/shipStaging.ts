@@ -53,7 +53,7 @@ export const DESTINATION_STAGES = [
   },
   {
     id: "projects",
-    anchor: [0.16, 0.51],
+    anchor: [0.46, 0.56],
     depth: 9.6,
     scale: 1.37,
     nose: [0.03, 0.96, 0.28],
@@ -62,8 +62,8 @@ export const DESTINATION_STAGES = [
     axialPeriod: 36,
     bank: 0.27,
     profile: "diagonal depth climb",
-    departure: [0.25, 0.28, 22],
-    entry: [0.15, 0.74, 18],
+    departure: [0.5, 0.28, 22],
+    entry: [0.45, 0.74, 18],
     content: [0.32, 0.14, 0.95, 0.88],
   },
   {

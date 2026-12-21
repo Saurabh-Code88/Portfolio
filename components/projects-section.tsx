@@ -90,12 +90,6 @@ export function ProjectsSection({
           </div>
         ))}
       </div>
-      <Link
-        className="chapter-only journey-reading-link"
-        href="/reading#projects"
-      >
-        {expeditionCopy.readChapter}
-      </Link>
     </section>
   );
 }

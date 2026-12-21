@@ -7,6 +7,7 @@ import { ProjectActions } from "@/components/project-actions";
 import { TechIcon, TechnologyStack } from "@/components/technology-stack";
 import { projects, projectsCopy as copy } from "@/content/projects";
 import { siteCopy } from "@/content/site";
+import { expeditionCopy } from "@/content/expedition";
 
 /** Selection is local UI state; the existing chapter owns all travel and reveal. */
 export function ProjectShowcase() {
@@ -66,6 +67,9 @@ export function ProjectShowcase() {
             </h4>
             <p>{project.showcase.contribution}</p>
           </section>
+          <Link className="journey-reading-link" href="/reading#projects">
+            {expeditionCopy.readChapter}
+          </Link>
         </div>
         <div className="showcase-column showcase-column--systems">
           <section
@@ -84,14 +88,14 @@ export function ProjectShowcase() {
             <h4 id="showcase-evidence-heading">{copy.evidenceHeading}</h4>
             <p>{project.showcase.evidence}</p>
           </section>
+          <section
+            className="showcase-technologies command-glass command-research"
+            aria-labelledby="showcase-stack-heading"
+          >
+            <h4 id="showcase-stack-heading">{siteCopy.stackHeading}</h4>
+            <TechnologyStack tools={project.stack} className="showcase-stack" />
+          </section>
         </div>
-        <section
-          className="showcase-technologies command-glass command-research"
-          aria-labelledby="showcase-stack-heading"
-        >
-          <h4 id="showcase-stack-heading">{siteCopy.stackHeading}</h4>
-          <TechnologyStack tools={project.stack} className="showcase-stack" />
-        </section>
       </article>
     </div>
   );
