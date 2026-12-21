@@ -3074,3 +3074,27 @@ body:has(.hero-page):not(.space-canvas-active) {
     .chapter-introduction .command-research { margin-bottom: 0; }
   }
 }
+
+/* Session 05.2: readable HUD hierarchy; desktop cinematic presentation only. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    .site-brand { font-size: 17px; line-height: 1.4; }
+    .chapter-navigation { top: 20px; gap: 24px; align-items: center; padding-bottom: 32px; }
+    .chapter-navigation__identity span { font-size: 13px; line-height: 1.5; }
+    .chapter-navigation__identity strong { display: block; font-size: 21px; line-height: 1.35; }
+    .chapter-navigation__identity small { font-size: 13px; line-height: 1.5; }
+    .chapter-navigation__actions { flex-wrap: nowrap; gap: 18px; flex-shrink: 0; }
+    .chapter-navigation .chapter-button { min-height: 46px; box-sizing: border-box; padding: 10px 18px; font-size: 15px; }
+    .chapter-previous { display: inline-flex; align-items: center; min-height: 46px; font-size: 15px; }
+    .chapter-direct { top: auto; bottom: 6px; font-size: 13px; line-height: 1.5; }
+    .chapter-navigation :is(.chapter-button, .chapter-previous, .chapter-direct):hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+    .chapter-navigation .chapter-button:hover { background: rgb(232 160 69 / 10%); }
+    .chapter-navigation :is(a, button):focus-visible, .site-brand:focus-visible { outline: 2px solid var(--ion); outline-offset: 4px; }
+    .chapter-introduction { top: 152px; }
+    :is(#toolkit, #projects, #research, #experience, #contact) { margin-top: 152px; }
+    :is(#projects, #research) > .section-heading { position: static; width: auto; height: auto; overflow: visible; clip-path: none; margin-bottom: 20px; }
+    :is(#projects, #research) > .section-heading h2 { font-size: clamp(28px, 2.5vw, 38px); line-height: 1.2; font-weight: 500; text-shadow: 0 1px 2px #05070a, 0 0 8px rgb(5 7 10 / 70%); }
+    :is(#projects, #research) > .section-heading .section-kicker,
+    #projects > .section-heading > p { display: none; }
+  }
+}

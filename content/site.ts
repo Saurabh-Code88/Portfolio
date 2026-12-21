@@ -10,7 +10,7 @@ export const siteCopy = {
   demoUnavailableLabel: "Demo coming soon",
   projectDetailLabel: "Project details",
   allProjectsLabel: "All projects",
-  researchHeading: "Research",
+  researchHeading: "Research & Publications",
   researchEyebrow: "Publication",
   experienceHeading: "Experience",
   experienceEyebrow: "Work and study",
