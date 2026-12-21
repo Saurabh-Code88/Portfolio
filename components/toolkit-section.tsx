@@ -1,5 +1,5 @@
 import { TechnologyGroup } from "@/components/technology-stack";
-import { toolkitCopy } from "@/content/toolkit";
+import { cinematicToolkitColumns, toolkitCopy } from "@/content/toolkit";
 import { engineeringGroups, expeditionCopy } from "@/content/expedition";
 import Link from "next/link";
 
@@ -83,7 +83,19 @@ export function ToolkitSection() {
           <TechnologyGroup key={group.name} {...group} />
         ))}
       </div>
-      <Link className="chapter-only journey-reading-link" href="/reading#toolkit">
+      <div className="toolkit-split chapter-only">
+        {cinematicToolkitColumns.map((groups, index) => (
+          <div className="toolkit-reading-zone" key={index}>
+            {groups.map((group) => (
+              <TechnologyGroup key={group.name} {...group} />
+            ))}
+          </div>
+        ))}
+      </div>
+      <Link
+        className="chapter-only journey-reading-link"
+        href="/reading#toolkit"
+      >
         {expeditionCopy.readChapter}
       </Link>
     </section>
