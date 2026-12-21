@@ -2934,3 +2934,69 @@ body:has(.hero-page):not(.space-canvas-active) {
     .chapter-introduction .command-research { margin-bottom: 0; }
   }
 }
+
+/* Opt-in cosmic glass tokens. No chapter is painted merely by inheriting tokens. */
+.cosmic-glass {
+  --cosmic-glass-tint: rgb(224 213 195 / 16%);
+  --cosmic-glass-depth: linear-gradient(145deg, rgb(255 245 226 / 8%), transparent 48%, rgb(198 167 121 / 5%));
+  --cosmic-glass-contrast: radial-gradient(ellipse 85% 115% at 45% 50%, rgb(45 39 46 / 66%), rgb(45 39 46 / 36%) 62%, transparent 100%);
+  --cosmic-glass-fill: var(--cosmic-glass-contrast), var(--cosmic-glass-depth), var(--cosmic-glass-tint);
+  --cosmic-glass-blur: 6px;
+  --cosmic-glass-corner-light: 120px 85px;
+  --cosmic-glass-return-light: 88px 68px;
+  --cosmic-glass-cut-top: 14px;
+  --cosmic-glass-cut-bottom: 20px;
+  --cosmic-glass-rim: polygon(evenodd,
+    var(--cosmic-glass-cut-top) 0, 100% 0, 100% calc(100% - var(--cosmic-glass-cut-bottom)), calc(100% - var(--cosmic-glass-cut-bottom)) 100%, 0 100%, 0 var(--cosmic-glass-cut-top), var(--cosmic-glass-cut-top) 0,
+    calc(var(--cosmic-glass-cut-top) + .3px) .75px, .75px calc(var(--cosmic-glass-cut-top) + .3px), .75px calc(100% - .75px), calc(100% - var(--cosmic-glass-cut-bottom) - .3px) calc(100% - .75px), calc(100% - .75px) calc(100% - var(--cosmic-glass-cut-bottom) - .3px), calc(100% - .75px) .75px, calc(var(--cosmic-glass-cut-top) + .3px) .75px);
+}
+.cosmic-glass.command-contact { --cosmic-glass-cut-top: 8px; --cosmic-glass-cut-bottom: 10px; }
+.cosmic-glass.command-identity {
+  --cosmic-glass-rim: polygon(evenodd,
+    12px 0, calc(100% - 18px) 0, calc(100% - 18px) 65%, 100% 73%, 100% calc(100% - 22px), calc(100% - 28px) 100%, 20px 100%, 0 calc(100% - 18px), 0 12px, 12px 0,
+    12.3px .75px, .75px 12.3px, .75px calc(100% - 18.3px), 20.3px calc(100% - .75px), calc(100% - 28.3px) calc(100% - .75px), calc(100% - .75px) calc(100% - 22.3px), calc(100% - .75px) calc(73% + .3px), calc(100% - 18.75px) calc(65% + .3px), calc(100% - 18.75px) .75px, 12.3px .75px);
+}
+.cosmic-glass.command-projects {
+  --cosmic-glass-rim: polygon(evenodd,
+    0 0, calc(100% - 18px) 0, calc(100% - 18px) 38%, 100% 52%, 100% 100%, 60% 100%, 50% calc(100% - 12px), 0 calc(100% - 12px), 0 0,
+    .75px .75px, .75px calc(100% - 12.75px), calc(50% + .3px) calc(100% - 12.75px), calc(60% + .3px) calc(100% - .75px), calc(100% - .75px) calc(100% - .75px), calc(100% - .75px) calc(52% + .3px), calc(100% - 18.75px) calc(38% + .3px), calc(100% - 18.75px) .75px, .75px .75px);
+}
+.cosmic-glass.command-research {
+  --cosmic-glass-rim: polygon(evenodd,
+    0 0, calc(100% - 22px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 18px) 100%, 0 100%, 0 0,
+    .75px .75px, .75px calc(100% - .75px), calc(100% - 18.3px) calc(100% - .75px), calc(100% - .75px) calc(100% - 12.3px), calc(100% - .75px) 12.3px, calc(100% - 22.3px) .75px, .75px .75px);
+}
+.cosmic-glass-reflection { display: none; }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    /* Only Projects opts into paint. Layout, content and existing silhouettes are untouched. */
+    #projects .command-glass::before,
+    #projects .architecture-flow li::before,
+    #projects .showcase-selector button::before {
+      background: var(--cosmic-glass-fill); box-shadow: none;
+      backdrop-filter: blur(var(--cosmic-glass-blur)) saturate(1.08);
+      -webkit-backdrop-filter: blur(var(--cosmic-glass-blur)) saturate(1.08);
+    }
+    #projects .showcase-selector button { position: relative; isolation: isolate; background: transparent; --cosmic-glass-cut-top: 10px; --cosmic-glass-cut-bottom: 10px; --cosmic-glass-corner-light: 50px 35px; --cosmic-glass-return-light: 44px 30px; }
+    #projects .showcase-selector button::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; clip-path: inherit; }
+    #projects .showcase-selector button:hover { background: transparent; --cosmic-glass-tint: rgb(224 213 195 / 20%); }
+    #projects .showcase-selector button[aria-pressed="true"] { background: var(--amber); color: var(--bg); text-shadow: none; }
+    #projects .showcase-selector button[aria-pressed="true"]::before { content: none; }
+    #projects .architecture-flow li { --cosmic-glass-cut-top: 8px; --cosmic-glass-cut-bottom: 12px; --cosmic-glass-corner-light: 50px 35px; --cosmic-glass-return-light: 44px 30px; --cosmic-glass-contrast: radial-gradient(ellipse at 45% 50%, rgb(45 39 46 / 40%), transparent 100%); }
+    #projects .architecture-flow li::before { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    #projects .cosmic-glass > .cosmic-glass-reflection { display: block; position: absolute; inset: 0; z-index: 0; margin: 0; pointer-events: none; clip-path: var(--cosmic-glass-rim); background: linear-gradient(135deg, rgb(255 248 230 / 90%), rgb(255 234 201 / 26%) 55%, rgb(255 248 230 / 62%)); mask-image: radial-gradient(ellipse var(--cosmic-glass-corner-light) at 0 0, #000, transparent 100%), radial-gradient(ellipse var(--cosmic-glass-return-light) at 100% 100%, rgb(0 0 0 / 65%), transparent 100%); mask-repeat: no-repeat; opacity: .7; animation: cosmic-glass-reflection 38s ease-in-out infinite; }
+    #projects .project-showcase :is(h3, h4, p, li), #projects .showcase-selector button { text-shadow: 0 1px 2px rgb(21 15 24 / 90%), 0 0 5px rgb(21 15 24 / 65%); }
+    #projects .project-showcase :is(p, li), #projects .architecture-flow :is(strong, span) { color: #fff3df; }
+    #projects .project-showcase h4 { color: #ffe8c4; }
+    #projects .showcase-actions > a { text-shadow: none; }
+  }
+}
+/* Stationary masks only: a six-percentage-point opacity drift, not moving light. */
+@keyframes cosmic-glass-reflection {
+  0%, 100% { opacity: .7; }
+  43% { opacity: .73; }
+  76% { opacity: .67; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-glass-reflection { animation: none; }
+}
