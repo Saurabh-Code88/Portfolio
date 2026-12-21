@@ -2915,6 +2915,45 @@ body:has(.hero-page):not(.space-canvas-active) {
   }
 }
 
+.research-methodology h4:not(:first-child) { margin-top: 18px; }
+/* Academic Research: a natural-height reading column outside the central sun. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    #research { align-self: flex-start; width: 29%; margin: 100px 66% 0 5%; padding: 0; max-height: none; overflow: visible; text-shadow: none; }
+    #research > .section-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #research > .research-panel, #research > .journey-reading-link { display: none; }
+    #research .research-editorial { display: block; position: relative; isolation: isolate; }
+    #research .research-editorial::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 38% 46% at 59% 50%, rgb(5 7 10 / 16%), rgb(5 7 10 / 5%) 55%, transparent 100%); }
+    #research .research-editorial article { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+    #research .research-editorial h3 { margin: 0 0 12px; color: #fff8ed; font-size: clamp(30px, 2.6vw, 42px); line-height: 1.18; font-weight: 500; text-wrap: initial; }
+    #research .research-editorial h4 { margin: 0 0 8px; color: #ffe0b0; font-size: 18px; line-height: 1.4; font-weight: 500; }
+    #research .research-editorial p { margin: 0; color: #fff3e1; font-size: 18px; line-height: 1.55; font-weight: 400; }
+    #research .research-editorial .research-editorial__status { color: #ffe0b0; font-size: 16px; line-height: 1.5; }
+    #research .research-editorial :is(h3,h4,p,li,figcaption) { text-shadow: 0 1px 2px #05070a, 0 0 8px rgb(5 7 10 / 70%); }
+    #research .research-editorial :is(h3,h4,p,li)::before { content: none; }
+    #research .research-comparison { margin: 0; }
+    #research .research-comparison ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+    #research .research-comparison li { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; min-width: 0; padding: 10px; position: relative; isolation: isolate; background: none; font-size: 16px; line-height: 1.35; color: #fff3e1; }
+    #research .research-comparison li::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: rgb(255 224 176 / 44%); clip-path: polygon(evenodd, 7px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 7px, 7px 0, 7.4px 1px, 1px 7.4px, 1px calc(100% - 1px), calc(100% - 9.4px) calc(100% - 1px), calc(100% - 1px) calc(100% - 9.4px), calc(100% - 1px) 1px, 7.4px 1px); }
+    #research .research-comparison strong { font-weight: 500; }
+    #research .research-comparison span { color: #f3e3c8; }
+    #research .research-comparison .tech-icon { width: 28px; height: 28px; position: absolute; right: 8px; top: 8px; opacity: .8; }
+    #research .research-comparison li:has(.tech-icon) { padding-top: 40px; }
+    /* Full methodology remains accessible here and visible in the reading route. */
+    #research .research-comparison__description { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #research .research-editorial .journey-reading-link { margin: 0; font-size: 16px; }
+  }
+}
+@media (min-width: 1024px) and (max-height: 850px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    #research { margin-top: 94px; }
+    #research .research-editorial article { gap: 12px; }
+    #research .research-editorial h3 { font-size: 30px; line-height: 1.15; margin-bottom: 8px; }
+    #research .research-editorial p { font-size: 16px; line-height: 1.5; }
+    #research .research-editorial h4 { font-size: 17px; margin-bottom: 6px; }
+  }
+}
+
 /* Floating editorial Home: opt in only to the existing cinematic desktop mode. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
