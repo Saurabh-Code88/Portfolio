@@ -68,7 +68,7 @@ export const DESTINATION_STAGES = [
   },
   {
     id: "research",
-    anchor: [0.84, 0.51],
+    anchor: [0.46, 0.53],
     depth: 10,
     scale: 1.37,
     nose: [-0.28, 0.91, 0.31],
@@ -78,7 +78,7 @@ export const DESTINATION_STAGES = [
     bank: -0.28,
     profile: "receding broad sweep",
     departure: [0.61, 0.33, 24],
-    entry: [0.9, 0.74, 18],
+    entry: [0.525, 0.74, 18],
     content: [0.05, 0.14, 0.67, 0.88],
   },
   {

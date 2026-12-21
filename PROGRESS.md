@@ -1,20 +1,18 @@
 # Progress
-Session: 05.3 editorial research showcase; branch feature/cinematic-space-redesign; baseline f306b0f.
-Done: Research-only two-column, card-free editorial layout with full manuscript title and existing acceptance status.
-Sources: Supplied 10-page Research_Paper.pdf, typed research content, repository status/editorial documentation and reading summary.
-Status: Retained Accepted at Elsevier ICMLDE 5.0, 2026; placeholder Procedia volume/pages do not establish publication.
-Content: Motivation/objective, recurrent QENN/DCQGA methodology, shared evaluation, findings and implications.
-Comparison: Classical ENN, Qiskit QENN and Q# QENN are parallel branches; existing authentic Qiskit icon retained.
-Results: All 18 displayed NMSE values transcribed from manuscript Table 4; ENN-100 vs two QENN implementations across six indices.
-Visualization: Compact semantic table with proportional zero-based bars; means over 10 runs; lower is better; no mixed-protocol dispersion.
-Disclosure: All Q# runs used host-side fallback, not compiled Q#/Azure runtime; software-only results and global-normalization leakage risk explicit.
-Attribution: Individual contribution remains null because no supplied source attributes author-specific work; nothing invented.
-Reading: Full methodology/evaluation/implications and result table retained in /reading#research; existing supporting link preserved.
-Layout: Content ends near 75% viewport width before the existing spacecraft; local feathered contrast only; no new scroll regions.
-Checks: 1024x768, 1280x800, 1440x900, 1920x1080, 1280x650 fit vertically with no horizontal overflow; 375/768 reading access retains six rows.
-Limits: DOM/bounds checks, not a full visual/flight regression; compact short-height prose uses reading route for methodology detail.
-Preview: Duplicate dev servers caused stale output/404/500; stopped both, checked using one fresh server, then stopped it before build.
-Frozen: Other chapters, video/framing/scrubbing, ship/staging, timing/flight/hyperspace, loading and fallback architecture unchanged.
-Validation: Sequential once: lint 0; tests 0 (50/50); production build 0; typecheck 0; diff check 0.
-Next: Owner visual review and author-specific contribution details if desired; no rendering constants changed.
-Delivery: style: develop editorial research showcase; local commit only; no push, merge or deployment.
+Session: 05.3.1 Research composition refinement; branch feature/cinematic-space-redesign; baseline f6dc9a5.
+Done: Left editorial column approximately 5-33%; complete evidence group approximately 64-96%, raised to upper chapter content.
+Readability: Table 14px/5px cell padding on taller desktops; 13px/3px on laptop heights; all six rows remain together.
+Short viewport: Local top/gap adjustment clears lower HUD; no nested scrolling introduced.
+Ship: Research resting anchor moved from [0.84,0.51] to [0.46,0.53]; orientation, scale, depth and lighting unchanged.
+Calibration: Inspected actual settled Research frame near video12s; hull overlaps solar disc with recognizable detail and clear text zones.
+Approach: Research-only entry x moved 0.9 to 0.525 to align incoming tangent with unchanged resting nose; controller untouched.
+Content: Full title, acceptance status, numerical results, source references, findings and caveats unchanged byte-for-byte in content source.
+Protected: Header, other chapters/poses, video/framing/scrubbing, assets, rendering/loading lifecycle, DPR, hyperspace and fallbacks unchanged.
+Checks: 1024x768, 1280x800, 1440x900, 1920x1080 and 1280x650; no horizontal overflow and all content within viewport.
+Short result: At 1280x650, left bottom608.85px/right606.35px; zero nested Research scroll regions; six table rows present.
+Scope: Only Research desktop CSS and shared Research staging configuration changed; compact and reading-route rules preserved.
+Validation: Sequential full commands once: lint0; tests1 (49/50); production build0; typecheck0; diff check0.
+Correction: Initial approach-heading failure fixed via Research entry control, then targeted approach/spline/handoff checks passed (3/3, exit0).
+Continuity: Existing targeted tests cover four widths, position/quaternion joins, depth, retargeting and manual handoff; no controller changes.
+Next: Owner visual review of central silhouette; no unresolved validation failure after targeted correction; full suite not rerun.
+Delivery: style: compose research around central solar silhouette; local commit only; no push, merge or deployment.
