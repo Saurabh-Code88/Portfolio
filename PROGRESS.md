@@ -1,16 +1,16 @@
 # Progress
-Branch: feature/cinematic-space-redesign; Projects split cinematic composition; baseline 196ed7f.
-Done: Card-free reading columns flank an open central scene; no background reframing or new contrast system.
-Layout: Desktop section x5-95%; left content x5-32%, right x68-95%; <=1150px widens columns to approximately x5-36% and x64-95%.
-Content: Introduction/actions/problem/contribution and reading link at left; architecture/evidence/wrapping technology stack at right.
-Preserved: All five selections, verified copy, authentic icons, action links, private-beta distinction, diagrams and case studies.
-Typography: Titles 44-60px; body 16-18px; existing warm editorial colors and localized readability support retained.
-Staging: Projects anchor 0.46,0.56; scale 1.37, upward nose, depth and idle unchanged; Projects entry/departure x updated to follow the new anchor.
-Flight: Existing spline builder/sampler only; forward/reverse position, quaternion and scale continuity verified on adjacent legs.
-Geometry: All-axis projected Projects hull approximately x42-50%; clears both reading zones at all four measured viewport sizes.
-Browser: All five selections checked at 1024x800, 1280x800, 1440x900, 1920x1080; fit corrected on shorter displays; no content hidden or inner scroller added.
-Frozen: Home/other destination poses, station, lighting, chapter reveal, scroll/hyperspace and initialization/render/fallback architecture untouched.
-Background: Assets, position, scale/crop/object-fit, playback, seek scheduler and timestamps unchanged; no reframing controls.
-Validation: Sequential single runs: lint 0; tests 0 (47/47); production build 0; typecheck 0; dev server stopped before build; diff check 0.
-Limitations/next: Owner visual review; integrated preview remains hidden, so moving-video readability/physical-GPU flight review is not claimed.
-Delivery: style: compose projects around central illuminated spacecraft; local commit only; no push, merge or deployment.
+Branch: feature/cinematic-space-redesign; final Projects readability refinement; approved baseline b582b27.
+Done: Projects-only CSS adds extremely soft feathered contrast inside the two existing reading columns.
+Contrast: Left peak 12%, right peak 18%; transparent perimeter, no central-scene coverage, panels, blur or borders.
+Reveal: Pseudo-elements composite with existing chapterContentStyle section opacity; no controller, timers or runtime pixel analysis.
+Reading: Contrast remains constant at settled opacity; arrival/departure/reverse use the unchanged reveal owner.
+Typography: Essential body copy increases to 18px at >=1280x900 and 19px at >=1600x1000; compact typography retained.
+Logos: Existing bundled monochrome Gemini path now uses the same white presentation as other dark brand marks; colored logos unchanged.
+Frozen: Approved split grid, spacing, title sizing, ship 46%/56% anchor, scale/orientation, diagrams/actions and all five projects.
+Protected: Background assets/framing/timestamps/playback, flight, Home/station, hyperspace, loading/readiness/render/fallback architecture untouched.
+Browser: All five selections checked at 1024x800, 1280x800, 1440x900 and 1920x1080; no text outside columns or selector overflow.
+Geometry: Pseudo-elements remain column-bounded and non-interactive; compact layout dimensions match the approved baseline.
+Contrast evidence: Existing Case Study foreground/background pair 9.17:1; no blanket video-text WCAG AA claim.
+Validation: Sequential once each: lint 0; tests 0 (47/47); production build 0; typecheck 0; dev server stopped before build; diff check 0.
+Limits/next: Owner final visual review; integrated browser stays hidden, so moving-video readability is not certified.
+Delivery: style: refine localized cinematic reading contrast; local commit only; no push, merge or deployment.
