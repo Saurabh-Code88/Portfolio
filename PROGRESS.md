@@ -1,16 +1,17 @@
 # Progress
-Branch: feature/cinematic-space-redesign; natural cosmic glass; baseline cf72b0e.
-Done: Projects modules, selector and compact diagram nodes opt into reusable cosmic-glass tokens/classes; warm surface tint 16%.
-Material: Champagne/warm-gray tint, shallow internal gradients, localized neutral contrast support and 6px backdrop blur; no nested node blur.
-Reflections: Approx. 0.75px shape-matched rims fade around selected corners/chamfers; most perimeter remains invisible.
-Shimmer: Stationary corner masks only; opacity .67-.73 over 38s; no traveling light/gradient transforms; disabled for reduced motion.
-Markup: Only aria-hidden, pointer-transparent decorative overlays added; architecture node order, arrows, text and logos unchanged.
-Layout: Preserved 32.5% offset, 62.5% width, 1.15:1 columns, natural heights and 20-24px row gaps; CTA hierarchy and selected accent retained.
-Frozen: Floating Home remains surface-free; all other chapters, ship poses/scales, cinematic systems, scroll, video, readiness, rendering and fallback logic unchanged.
+Branch: feature/cinematic-space-redesign; cinematic editorial Projects redesign; baseline 49dec88.
+Done: Removed rejected cosmic-glass tokens, fills, blur, reflections and shimmer markup/keyframes; no further glass tuning.
+Composition: Floating introduction/problem/contribution at left; architecture/evidence at right; shared full-width technology stack below.
+Layout: Existing 32.5% left reservation and 62.5% width retained; content-sized columns, natural heights and responsive spacing; no forced distribution.
+Selector: Minimal horizontal icon/name navigation; selected amber underline and brighter text; aria-pressed and visible keyboard focus retained.
+Typography: Project names 44-64px, headings 18-20px, body 16-18px with responsive 1.5-1.65 line height; warm near-white/champagne palette.
+Architecture: Same ordered nodes, labels, arrows and relationships; static 1px angular outlines, subtle 4% node fill and warm connectors; no outer card or new engine.
+Readability: Subtle two-layer text shadows and text-sized feathered ellipses only; no rectangular scrims, gray panels, animated borders or backdrop blur.
+Preserved: All five projects, approved copy, icons, source/demo/case-study actions and selection logic; mobile/tablet/reduced-motion layouts unchanged.
+Frozen: Home CSS comparison passed; other chapters, ship/station/camera, video, scroll, transitions, hyperspace, initialization/readiness and rendering/fallback architecture untouched.
+Browser: 20/20 desktop selection checks fit without inner/selector overflow at 1024x800, 1280x800, 1440x900 and 1920x1080.
+Fallback checks: 375px, 768px and reduced motion retain all five original project cards; no mobile/tablet horizontal overflow.
 Validation: Sequential single runs: lint 0; tests 0 (47/47); build 0; typecheck 0; dev server stopped before build; diff check 0.
-Browser: Minimal 1366x768 geometry/computed-style check; supported rim clipping, overlay margin 0, paired rows aligned, Home surface none.
-Accessibility: Selected control contrast 9.17:1; near-white body/champagne labels with localized text support; reduced-motion animation none verified.
-Limits: Translucent text contrast varies with footage; no blanket AA certification. Final aesthetic/contrast review belongs to owner; no extended captures/profiling.
-Next: Owner review of glass tint, thin corner reflections and shimmer subtlety; do not broaden chapter scope without a new task.
-Constants: Tint 16%; hover 20%; blur 6px; rim inset .75px; corner masks 120x85/88x68px, small surfaces 50x35/44x30px.
-Delivery: style: introduce natural cosmic glass reflections. Local commit only; no push, merge or deployment.
+Next/limits: Owner final visual/contrast approval; geometry checks are not a cinematic hardware/performance or blanket contrast certification.
+Constants: Columns 1.15:1; desktop gap 26px, compact 18/16px; 850px short-height and 1150px narrow-desktop type rules.
+Delivery: style: refine cinematic editorial project presentation; local commit only; no push, merge or deployment.

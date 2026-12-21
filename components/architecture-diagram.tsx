@@ -31,8 +31,8 @@ export function ArchitectureDiagram({
       <div className="architecture-flow">
         <ol aria-label={`${project.title} architecture`}>
           {nodes.map((node, index) => (
-            <li key={node} className="cosmic-glass">
-              <span className="cosmic-glass-reflection" aria-hidden="true" />
+            <li key={node}>
+              <span className="architecture-flow__outline" aria-hidden="true" />
               <strong>{node}</strong>
               <span>{descriptions[index]}</span>
             </li>

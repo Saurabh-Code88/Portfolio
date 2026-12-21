@@ -2756,123 +2756,100 @@ body:has(.hero-page):not(.space-canvas-active) {
 .showcase-stack .tech-icon--light:not([src$="googlegemini.svg"]) { filter: brightness(0) invert(1); }
 .showcase-stack .tech-icon[src$="googlegemini.svg"] { filter: none; }
 
-/* Projects use natural-height, top-aligned rows without viewport-height distribution. */
+/* Cinematic editorial Projects: content-sized columns, no content-panel surfaces. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
-    #projects { width: 62.5%; margin-left: 32.5%; margin-right: 5%; margin-top: 100px; padding: 0; max-height: none; text-shadow: none; }
+    #projects { width: 62.5%; margin-left: 32.5%; margin-right: 5%; margin-top: clamp(104px, 11vh, 132px); padding: 0; max-height: none; text-shadow: none; }
     #projects .section-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    #projects :is(h2, h3, h4, p, li, a, button) { text-shadow: none; }
-    #projects :is(h2, h3, h4, p, li, summary)::before { content: none; }
-    #projects .project-showcase { display: flex; flex-direction: column; gap: 18px; border: 0; padding: 0; }
-    #projects .project-showcase article { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-areas: "intro architecture" "problem contribution" "evidence stack"; grid-template-rows: repeat(3, auto); align-items: start; align-content: start; gap: 24px 18px; }
-    #projects .command-glass { padding: clamp(16px, 1.5vh, 24px) 20px; min-width: 0; }
-    #projects .command-glass::before { background: linear-gradient(135deg, rgb(255 242 218 / 7%), transparent 45%), rgb(5 7 10 / 62%); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-
-    #projects .showcase-column { display: contents; }
-    #projects .showcase-intro { grid-area: intro; }
-    #projects .showcase-architecture { grid-area: architecture; margin-top: 0; }
-    #projects .showcase-column--overview > .command-contact:not(.showcase-evidence) { grid-area: problem; }
-    #projects .showcase-column--systems > .command-projects { grid-area: contribution; }
-    #projects .showcase-evidence { grid-area: evidence; }
-    #projects .showcase-technologies { grid-area: stack; margin-top: 0; }
-    #projects .showcase-selector { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-    #projects .showcase-selector button { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 52px; padding: 8px; border: 0; border-radius: 0; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); background: rgb(5 7 10 / 65%); color: var(--ink); font: 500 16px/1.35 var(--font-ibm-plex-sans), sans-serif; cursor: pointer; }
-    #projects .showcase-selector .tech-icon { flex: 0 0 22px; width: 22px; height: 22px; object-fit: contain; }
-    #projects .showcase-selector button[aria-pressed="true"] { background: var(--amber); color: var(--bg); }
-    #projects .showcase-selector button:hover { background: var(--surface-2); color: var(--ink); }
-    #projects .showcase-selector button:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--ion); }
-    #projects .showcase-intro h3 { margin: 0 0 12px; color: #fff9ee; font-size: clamp(48px, 3.1vw, 56px); line-height: 1.12; }
-    #projects .project-showcase p { margin: 0; font-size: clamp(18px, 1.05vw, 20px); line-height: 1.5; font-weight: 400; max-width: 52ch; }
-    #projects .project-showcase h4 { margin: 0 0 12px; color: #ffd494; font-size: 18px; line-height: 1.4; font-weight: 500; }
-    #projects .showcase-actions, #projects .showcase-actions .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; }
-    #projects .showcase-actions .project-actions { margin: 0; }
-    #projects .showcase-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 12px; box-sizing: border-box; border: 0; border-radius: 0; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); background: rgb(232 160 69 / 12%); color: #ffd494; font-size: 17px; text-decoration: none; }
-    #projects .showcase-actions > a { background: var(--amber); color: var(--bg); }
-    #projects .showcase-actions .project-actions a:first-child::before { content: ""; width: 20px; height: 20px; flex: 0 0 20px; background: url('/icons/technology/github.svg') center / contain no-repeat; filter: brightness(0) invert(1); }
-    #projects .showcase-actions a:hover { background: var(--surface-2); color: var(--ink); text-decoration: underline; }
-    #projects .showcase-actions a:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--ion); }
-    #projects .project-showcase .showcase-access { margin-top: 12px; padding-left: 12px; color: #ffd494; font-size: 16px; line-height: 1.45; font-weight: 500; }
+    #projects .project-showcase { display: flex; flex-direction: column; gap: 24px; border: 0; padding: 0; }
+    #projects .project-showcase article { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-areas: "overview systems" "stack stack"; align-items: start; align-content: start; gap: 26px 36px; }
+    #projects .showcase-column { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+    #projects .showcase-column--overview { grid-area: overview; }
+    #projects .showcase-column--systems { grid-area: systems; }
+    #projects .command-glass { padding: 0; min-width: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    #projects .command-glass::before, #projects .command-glass::after { content: none; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    #projects .showcase-selector { display: flex; flex-wrap: nowrap; gap: clamp(8px, 1.3vw, 24px); border-bottom: 1px solid rgb(243 227 200 / 16%); }
+    #projects .showcase-selector button { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: 7px; min-width: 0; min-height: 48px; padding: 8px 4px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; clip-path: none; background: none; color: #dfd3c1; font: 500 17px/1.35 var(--font-ibm-plex-sans), sans-serif; cursor: pointer; }
+    #projects .showcase-selector button::before, #projects .showcase-selector button::after { content: none; }
+    #projects .showcase-selector .tech-icon { display: block; flex: 0 0 22px; width: 22px; height: 22px; object-fit: contain; }
+    #projects .showcase-selector button[aria-pressed="true"] { color: #fff5e6; border-bottom-color: var(--amber); }
+    #projects .showcase-selector button:hover { color: #fff5e6; border-bottom-color: #ffd494; }
+    #projects .showcase-selector button:focus-visible { outline: 2px solid var(--ion); outline-offset: 3px; box-shadow: none; }
+    #projects .showcase-intro h3 { margin: 0 0 10px; color: #fff8ed; font-size: clamp(48px, 3.4vw, 64px); line-height: 1.1; letter-spacing: -.025em; }
+    #projects .project-showcase h4 { margin: 0 0 10px; color: #ffe0b0; font-size: 20px; line-height: 1.4; font-weight: 500; }
+    #projects .project-showcase p { margin: 0; color: #fff3e1; font-size: 18px; line-height: 1.65; font-weight: 400; max-width: 65ch; }
+    #projects .project-showcase :is(h3, h4, p, li), #projects .showcase-selector button, #projects .showcase-actions a { text-shadow: 0 1px 2px rgb(5 7 10 / 90%), 0 0 8px rgb(5 7 10 / 70%); }
+    /* Text-sized ellipses fade completely before their bounds; no rectangular scrim. */
+    #projects .project-showcase :is(h3, h4, p) { position: relative; isolation: isolate; }
+    #projects .project-showcase :is(h3, h4, p)::before { content: ""; position: absolute; z-index: -1; inset: -12px -20px; pointer-events: none; background: radial-gradient(ellipse 50% 50% at 40% 50%, rgb(5 7 10 / 24%) 0%, rgb(5 7 10 / 8%) 65%, transparent 100%); }
+    #projects .showcase-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; }
+    #projects .showcase-actions .project-actions { display: contents; }
+    #projects .showcase-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 6px 0; box-sizing: border-box; border: 0; border-radius: 0; background: none; color: #ffe0b0; font-size: 16px; text-decoration: none; text-underline-offset: 5px; }
+    #projects .showcase-actions > a { padding-inline: 10px; background: var(--amber); color: var(--bg); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); text-shadow: none; }
+    #projects .showcase-actions .project-actions a:first-child::before { content: ""; width: 18px; height: 18px; flex: 0 0 18px; background: url('/icons/technology/github.svg') center / contain no-repeat; filter: brightness(0) invert(1); }
+    #projects .showcase-actions .project-actions a:first-child > span[aria-hidden] { display: none; }
+    #projects .showcase-actions a:hover { text-decoration: underline; }
+    #projects .showcase-actions a:focus-visible { outline: 2px solid var(--ion); outline-offset: 3px; }
+    #projects .showcase-actions > a:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--ion); }
+    #projects .project-showcase .showcase-access { margin-top: 8px; color: #ffe0b0; font-size: 15px; line-height: 1.5; }
     #projects .architecture-flow ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0 0 14px; gap: 28px; }
-    #projects .architecture-flow li { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 78px; padding: 12px; box-sizing: border-box; line-height: 1.35; }
-    #projects .architecture-flow li::before { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 8px); background: rgb(108 184 255 / 10%); }
+    #projects .architecture-flow li { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 82px; padding: 12px; box-sizing: border-box; line-height: 1.4; }
+    #projects .architecture-flow li::before { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 8px); background: rgb(108 184 255 / 4%); }
+    #projects .architecture-flow .architecture-flow__outline { position: absolute; display: block; inset: 0; margin: 0; pointer-events: none; background: rgb(255 224 176 / 44%); clip-path: polygon(evenodd, 8px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 8px, 8px 0, 8.4px 1px, 1px 8.4px, 1px calc(100% - 1px), calc(100% - 12.4px) calc(100% - 1px), calc(100% - 1px) calc(100% - 12.4px), calc(100% - 1px) 1px, 8.4px 1px); }
     #projects .architecture-flow li:nth-child(1) { grid-area: 1 / 1; }
     #projects .architecture-flow li:nth-child(2) { grid-area: 1 / 2; }
     #projects .architecture-flow li:nth-child(3) { grid-area: 2 / 2; }
     #projects .architecture-flow li:nth-child(4) { grid-area: 2 / 1; }
-    #projects .architecture-flow li:not(:last-child)::after { content: "\2192"; position: absolute; left: calc(100% + 4px); top: 50%; transform: translateY(-50%); color: var(--ion); font: 24px/1 sans-serif; }
+    #projects .architecture-flow li:not(:last-child)::after { content: "\2192"; position: absolute; left: calc(100% + 4px); top: 50%; transform: translateY(-50%); color: #edc28c; font: 24px/1 sans-serif; }
     #projects .architecture-flow li:nth-child(2)::after { content: "\2193"; left: 50%; top: calc(100% + 2px); transform: translateX(-50%); }
     #projects .architecture-flow li:nth-child(3)::after { content: "\2190"; left: auto; right: calc(100% + 4px); }
-    #projects .architecture-flow strong { display: block; color: var(--ink); font-size: 18px; font-weight: 500; }
-    #projects .architecture-flow span { display: block; margin-top: 5px; font-size: 16px; color: #e9dfcf; }
-    #projects .architecture-flow p { font-size: 16px; color: #e9dfcf; }
-    #projects .showcase-stack { margin: 0; gap: 12px 16px; }
-    #projects .showcase-stack li { color: var(--ink); font-size: 17px; line-height: 1.4; }
+    #projects .architecture-flow strong { display: block; color: #fff3e1; font-size: 18px; font-weight: 500; }
+    #projects .architecture-flow span { display: block; margin-top: 5px; color: #f3e3c8; font-size: 16px; }
+    #projects .architecture-flow p { color: #f3e3c8; font-size: 16px; line-height: 1.5; }
+    #projects .showcase-technologies { grid-area: stack; padding-top: 16px; border-top: 1px solid rgb(243 227 200 / 20%); }
+    #projects .showcase-stack { margin: 0; gap: 10px 20px; }
+    #projects .showcase-stack li { color: #fff3e1; font-size: 16px; line-height: 1.4; }
     #projects .showcase-stack .tech-icon { width: 32px; height: 32px; flex: 0 0 32px; }
     #projects .showcase-stack .tech-icon[src$="googlegemini.svg"] { filter: none; }
-    #projects .journey-reading-link { font-size: 16px; margin-top: 6px; }
-  }
-}
-@media (min-width: 1024px) and (max-height: 900px) and (prefers-reduced-motion: no-preference) {
-  body.space-canvas-active:has(.horizontal-journey--active) {
-    #projects { margin-top: 94px; }
-    #projects .project-showcase { gap: 12px; }
-    #projects .project-showcase article { gap: 20px 18px; }
-    #projects .command-glass { padding: 12px 14px; }
-    #projects .showcase-intro h3 { font-size: 48px; margin-bottom: 8px; }
-    #projects .project-showcase p { font-size: 18px; line-height: 1.45; }
-    #projects .project-showcase h4 { font-size: 17px; margin-bottom: 8px; }
-    #projects .showcase-actions { margin-top: 10px; }
-    #projects .showcase-actions a { min-height: 44px; font-size: 16px; padding: 6px 10px; }
-    #projects .showcase-architecture, #projects .showcase-column--systems > .command-projects, #projects .showcase-technologies { margin-top: 0; }
-    #projects .architecture-flow li { min-height: 68px; padding: 10px; }
-    #projects .architecture-flow strong { font-size: 16px; }
-    #projects .architecture-flow span, #projects .architecture-flow p { font-size: 14px; }
-    #projects .showcase-stack { gap: 8px 12px; }
-    #projects .showcase-stack li { font-size: 16px; }
-    #projects .showcase-stack .tech-icon { width: 28px; height: 28px; flex-basis: 28px; }
+    #projects .journey-reading-link { margin-top: 6px; font-size: 16px; }
   }
 }
 @media (min-width: 1024px) and (max-height: 850px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
-    #projects .project-showcase { gap: 10px; }
-    #projects .project-showcase article { column-gap: 12px; }
+    #projects { margin-top: 94px; }
+    #projects .project-showcase { gap: 16px; }
+    #projects .project-showcase article { gap: 20px 24px; }
+    #projects .showcase-column { gap: 18px; }
+    #projects .showcase-intro h3 { font-size: 48px; margin-bottom: 6px; }
+    #projects .project-showcase h4 { font-size: 18px; line-height: 1.35; margin-bottom: 6px; }
+    #projects .project-showcase p { font-size: 17px; line-height: 1.55; }
+    #projects .showcase-actions { gap: 6px 10px; margin-top: 8px; }
+    #projects .project-showcase .showcase-access { font-size: 14px; line-height: 1.45; margin-top: 6px; }
+    #projects .architecture-flow li { min-height: 68px; padding: 10px; }
+    #projects .architecture-flow strong { font-size: 16px; }
+    #projects .architecture-flow span, #projects .architecture-flow p { font-size: 14px; }
+    #projects .architecture-flow ol { gap: 24px; }
+    #projects .showcase-technologies { padding-top: 12px; }
+    #projects .showcase-stack { gap: 8px 16px; }
+    #projects .showcase-stack .tech-icon { width: 28px; height: 28px; flex-basis: 28px; }
     #projects .journey-reading-link { margin-top: 0; }
-    #projects .command-glass { padding: 10px 12px; }
-    #projects .showcase-selector button { min-height: 46px; }
+  }
+}
+@media (min-width: 1024px) and (max-width: 1150px) and (prefers-reduced-motion: no-preference) {
+  body.space-canvas-active:has(.horizontal-journey--active) {
+    #projects .project-showcase article { column-gap: 20px; }
+    #projects .showcase-column { gap: 16px; }
+    #projects .showcase-selector { gap: 8px; }
+    #projects .showcase-selector button { font-size: 15px; gap: 6px; padding-inline: 2px; min-height: 44px; }
+    #projects .showcase-selector .tech-icon { width: 18px; height: 18px; flex-basis: 18px; }
     #projects .showcase-intro h3 { font-size: 44px; }
-    #projects .project-showcase p { font-size: 17px; line-height: 1.42; }
-    #projects .project-showcase h4 { font-size: 16px; margin-bottom: 6px; }
-    #projects .project-showcase .showcase-access { font-size: 14px; margin-top: 8px; }
-    #projects .architecture-flow ol { gap: 24px; margin-bottom: 10px; }
-    #projects .architecture-flow li { min-height: 62px; padding: 8px; }
-    #projects .architecture-flow span { margin-top: 3px; }
-    #projects .architecture-flow p { font-size: 14px; }
-  }
-}
-@media (min-width: 1024px) and (max-width: 1279px) and (prefers-reduced-motion: no-preference) {
-  body.space-canvas-active:has(.horizontal-journey--active) {
-    #projects .showcase-selector button { font-size: 15px; padding-inline: 6px; }
-    #projects .showcase-selector .tech-icon { display: none; }
-    #projects .showcase-actions a { gap: 5px; padding-inline: 8px; font-size: 15px; }
-  }
-}
-@media (min-width: 1024px) and (max-height: 740px) and (prefers-reduced-motion: no-preference) {
-  body.space-canvas-active:has(.horizontal-journey--active) {
-    #projects .project-showcase article { column-gap: 10px; }
-    #projects .command-glass { padding: 8px 10px; }
-    #projects .showcase-intro h3 { font-size: 40px; }
-    #projects .project-showcase p { font-size: 16px; }
-    #projects .showcase-actions a { min-height: 40px; }
-    #projects .architecture-flow li { padding: 7px; min-height: 56px; }
-    #projects .architecture-flow span { font-size: 13px; }
-    #projects .showcase-stack { gap: 6px 10px; }
-  }
-}
-/* Keep the established very-short-window reading fallback, without inner scrolling. */
-@media (min-width: 1024px) and (max-height: 640px) and (prefers-reduced-motion: no-preference) {
-  body.space-canvas-active:has(.horizontal-journey--active) {
-    #projects .project-showcase article { grid-template-areas: "intro architecture"; grid-template-rows: auto; }
-    #projects .showcase-column--overview > .command-contact, #projects .showcase-column--systems > .command-projects, #projects .showcase-technologies { display: none; }
+    #projects .project-showcase p { font-size: 16px; line-height: 1.5; }
+    #projects .showcase-actions { column-gap: 6px; }
+    #projects .showcase-actions a { font-size: 15px; gap: 6px; }
+    #projects .showcase-actions > a { padding-inline: 6px; }
+    #projects .architecture-flow li { padding: 8px; min-height: 64px; }
+    #projects .architecture-flow strong { font-size: 15px; }
+    #projects .architecture-flow span, #projects .architecture-flow p { font-size: 14px; }
   }
 }
 
@@ -2933,70 +2910,4 @@ body:has(.hero-page):not(.space-canvas-active) {
     .chapter-introduction .command-engineering .technology-stack li { font-size: 16px; }
     .chapter-introduction .command-research { margin-bottom: 0; }
   }
-}
-
-/* Opt-in cosmic glass tokens. No chapter is painted merely by inheriting tokens. */
-.cosmic-glass {
-  --cosmic-glass-tint: rgb(224 213 195 / 16%);
-  --cosmic-glass-depth: linear-gradient(145deg, rgb(255 245 226 / 8%), transparent 48%, rgb(198 167 121 / 5%));
-  --cosmic-glass-contrast: radial-gradient(ellipse 85% 115% at 45% 50%, rgb(45 39 46 / 66%), rgb(45 39 46 / 36%) 62%, transparent 100%);
-  --cosmic-glass-fill: var(--cosmic-glass-contrast), var(--cosmic-glass-depth), var(--cosmic-glass-tint);
-  --cosmic-glass-blur: 6px;
-  --cosmic-glass-corner-light: 120px 85px;
-  --cosmic-glass-return-light: 88px 68px;
-  --cosmic-glass-cut-top: 14px;
-  --cosmic-glass-cut-bottom: 20px;
-  --cosmic-glass-rim: polygon(evenodd,
-    var(--cosmic-glass-cut-top) 0, 100% 0, 100% calc(100% - var(--cosmic-glass-cut-bottom)), calc(100% - var(--cosmic-glass-cut-bottom)) 100%, 0 100%, 0 var(--cosmic-glass-cut-top), var(--cosmic-glass-cut-top) 0,
-    calc(var(--cosmic-glass-cut-top) + .3px) .75px, .75px calc(var(--cosmic-glass-cut-top) + .3px), .75px calc(100% - .75px), calc(100% - var(--cosmic-glass-cut-bottom) - .3px) calc(100% - .75px), calc(100% - .75px) calc(100% - var(--cosmic-glass-cut-bottom) - .3px), calc(100% - .75px) .75px, calc(var(--cosmic-glass-cut-top) + .3px) .75px);
-}
-.cosmic-glass.command-contact { --cosmic-glass-cut-top: 8px; --cosmic-glass-cut-bottom: 10px; }
-.cosmic-glass.command-identity {
-  --cosmic-glass-rim: polygon(evenodd,
-    12px 0, calc(100% - 18px) 0, calc(100% - 18px) 65%, 100% 73%, 100% calc(100% - 22px), calc(100% - 28px) 100%, 20px 100%, 0 calc(100% - 18px), 0 12px, 12px 0,
-    12.3px .75px, .75px 12.3px, .75px calc(100% - 18.3px), 20.3px calc(100% - .75px), calc(100% - 28.3px) calc(100% - .75px), calc(100% - .75px) calc(100% - 22.3px), calc(100% - .75px) calc(73% + .3px), calc(100% - 18.75px) calc(65% + .3px), calc(100% - 18.75px) .75px, 12.3px .75px);
-}
-.cosmic-glass.command-projects {
-  --cosmic-glass-rim: polygon(evenodd,
-    0 0, calc(100% - 18px) 0, calc(100% - 18px) 38%, 100% 52%, 100% 100%, 60% 100%, 50% calc(100% - 12px), 0 calc(100% - 12px), 0 0,
-    .75px .75px, .75px calc(100% - 12.75px), calc(50% + .3px) calc(100% - 12.75px), calc(60% + .3px) calc(100% - .75px), calc(100% - .75px) calc(100% - .75px), calc(100% - .75px) calc(52% + .3px), calc(100% - 18.75px) calc(38% + .3px), calc(100% - 18.75px) .75px, .75px .75px);
-}
-.cosmic-glass.command-research {
-  --cosmic-glass-rim: polygon(evenodd,
-    0 0, calc(100% - 22px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 18px) 100%, 0 100%, 0 0,
-    .75px .75px, .75px calc(100% - .75px), calc(100% - 18.3px) calc(100% - .75px), calc(100% - .75px) calc(100% - 12.3px), calc(100% - .75px) 12.3px, calc(100% - 22.3px) .75px, .75px .75px);
-}
-.cosmic-glass-reflection { display: none; }
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  body.space-canvas-active:has(.horizontal-journey--active) {
-    /* Only Projects opts into paint. Layout, content and existing silhouettes are untouched. */
-    #projects .command-glass::before,
-    #projects .architecture-flow li::before,
-    #projects .showcase-selector button::before {
-      background: var(--cosmic-glass-fill); box-shadow: none;
-      backdrop-filter: blur(var(--cosmic-glass-blur)) saturate(1.08);
-      -webkit-backdrop-filter: blur(var(--cosmic-glass-blur)) saturate(1.08);
-    }
-    #projects .showcase-selector button { position: relative; isolation: isolate; background: transparent; --cosmic-glass-cut-top: 10px; --cosmic-glass-cut-bottom: 10px; --cosmic-glass-corner-light: 50px 35px; --cosmic-glass-return-light: 44px 30px; }
-    #projects .showcase-selector button::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; clip-path: inherit; }
-    #projects .showcase-selector button:hover { background: transparent; --cosmic-glass-tint: rgb(224 213 195 / 20%); }
-    #projects .showcase-selector button[aria-pressed="true"] { background: var(--amber); color: var(--bg); text-shadow: none; }
-    #projects .showcase-selector button[aria-pressed="true"]::before { content: none; }
-    #projects .architecture-flow li { --cosmic-glass-cut-top: 8px; --cosmic-glass-cut-bottom: 12px; --cosmic-glass-corner-light: 50px 35px; --cosmic-glass-return-light: 44px 30px; --cosmic-glass-contrast: radial-gradient(ellipse at 45% 50%, rgb(45 39 46 / 40%), transparent 100%); }
-    #projects .architecture-flow li::before { backdrop-filter: none; -webkit-backdrop-filter: none; }
-    #projects .cosmic-glass > .cosmic-glass-reflection { display: block; position: absolute; inset: 0; z-index: 0; margin: 0; pointer-events: none; clip-path: var(--cosmic-glass-rim); background: linear-gradient(135deg, rgb(255 248 230 / 90%), rgb(255 234 201 / 26%) 55%, rgb(255 248 230 / 62%)); mask-image: radial-gradient(ellipse var(--cosmic-glass-corner-light) at 0 0, #000, transparent 100%), radial-gradient(ellipse var(--cosmic-glass-return-light) at 100% 100%, rgb(0 0 0 / 65%), transparent 100%); mask-repeat: no-repeat; opacity: .7; animation: cosmic-glass-reflection 38s ease-in-out infinite; }
-    #projects .project-showcase :is(h3, h4, p, li), #projects .showcase-selector button { text-shadow: 0 1px 2px rgb(21 15 24 / 90%), 0 0 5px rgb(21 15 24 / 65%); }
-    #projects .project-showcase :is(p, li), #projects .architecture-flow :is(strong, span) { color: #fff3df; }
-    #projects .project-showcase h4 { color: #ffe8c4; }
-    #projects .showcase-actions > a { text-shadow: none; }
-  }
-}
-/* Stationary masks only: a six-percentage-point opacity drift, not moving light. */
-@keyframes cosmic-glass-reflection {
-  0%, 100% { opacity: .7; }
-  43% { opacity: .73; }
-  76% { opacity: .67; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cosmic-glass-reflection { animation: none; }
 }
