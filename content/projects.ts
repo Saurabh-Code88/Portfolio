@@ -111,7 +111,7 @@ export const projects: Project[] = [
     ],
     metric: null,
     repoUrl: "https://github.com/Saurabh-Code88/AI-customer-support",
-    liveUrl: null,
+    liveUrl: "https://ai-customer-support-0j1q.onrender.com/",
     showcase: {
       name: "Northstar",
       summary:
