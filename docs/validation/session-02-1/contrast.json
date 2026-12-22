@@ -1,0 +1,203 @@
+{
+  "method": "1280px native Edge screenshot; first glyph outer contour foreground within 3 RGB levels; darkest shadow-support pixel within 3px, WCAG luminance ratio. Representative outlined-text samples only; not full glyph, frame or AA certification.",
+  "results": [
+    {
+      "name": "research",
+      "index": 3,
+      "samples": [
+        {
+          "text": "Publication",
+          "ratio": 14.83,
+          "target": 4.5
+        },
+        {
+          "text": "Research",
+          "ratio": 19.45,
+          "target": 3
+        },
+        {
+          "text": "Cross-stack reproduction of a Quantum Elman Neural Network",
+          "ratio": 19.48,
+          "target": 3
+        },
+        {
+          "text": "Cross-stack reproduction of a Quantum Elman Neural Network",
+          "ratio": 19.61,
+          "target": 3
+        },
+        {
+          "text": "A cross-stack reproduction for stock closing-price predictio",
+          "ratio": 18.34,
+          "target": 4.5
+        },
+        {
+          "text": "Accepted at",
+          "ratio": 18.34,
+          "target": 4.5
+        },
+        {
+          "text": "Elsevier ICMLDE 5.0",
+          "ratio": 18.49,
+          "target": 4.5
+        },
+        {
+          "text": ",",
+          "ratio": null,
+          "target": 4.5
+        },
+        {
+          "text": "2026",
+          "ratio": 18.09,
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions",
+          "ratio": 18.16,
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions",
+          "ratio": 18.39,
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions",
+          "ratio": 18.34,
+          "target": 4.5
+        },
+        {
+          "text": "The classical Elman baseline beat both quantum reproductions",
+          "ratio": 18.31,
+          "target": 4.5
+        },
+        {
+          "text": "Technology",
+          "ratio": 14.8,
+          "target": 4.5
+        },
+        {
+          "text": "Co-authors",
+          "ratio": 14.88,
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "name": "experience",
+      "index": 4,
+      "samples": [
+        {
+          "text": "Work and study",
+          "ratio": 14.8,
+          "target": 4.5
+        },
+        {
+          "text": "July 2025",
+          "ratio": 14.7,
+          "target": 4.5
+        },
+        {
+          "text": "–",
+          "ratio": null,
+          "target": 4.5
+        },
+        {
+          "text": "December 2025",
+          "ratio": 14.8,
+          "target": 4.5
+        },
+        {
+          "text": "Backend Developer Intern",
+          "ratio": 19.39,
+          "target": 3
+        },
+        {
+          "text": "Unified Mentor Pvt Ltd",
+          "ratio": 17.9,
+          "target": 4.5
+        },
+        {
+          "text": "Built 30+ modular backend components with Node.js and Expres",
+          "ratio": 18.13,
+          "target": 4.5
+        },
+        {
+          "text": "Built 30+ modular backend components with Node.js and Expres",
+          "ratio": 18.13,
+          "target": 4.5
+        },
+        {
+          "text": "Built and integrated REST APIs with database-backed services",
+          "ratio": 18.21,
+          "target": 4.5
+        },
+        {
+          "text": "Built and integrated REST APIs with database-backed services",
+          "ratio": 17.75,
+          "target": 4.5
+        },
+        {
+          "text": "Note",
+          "ratio": 17.93,
+          "target": 4.5
+        },
+        {
+          "text": ":",
+          "ratio": null,
+          "target": 4.5
+        },
+        {
+          "text": "Dates need confirmation against LinkedIn.",
+          "ratio": 18.01,
+          "target": 4.5
+        }
+      ]
+    },
+    {
+      "name": "contact",
+      "index": 5,
+      "samples": [
+        {
+          "text": "Noida, India",
+          "ratio": 14.63,
+          "target": 4.5
+        },
+        {
+          "text": "Contact",
+          "ratio": 18.5,
+          "target": 3
+        },
+        {
+          "text": "Email",
+          "ratio": 14.71,
+          "target": 4.5
+        },
+        {
+          "text": "GitHub",
+          "ratio": 14.51,
+          "target": 4.5
+        },
+        {
+          "text": "LinkedIn",
+          "ratio": 14.57,
+          "target": 4.5
+        },
+        {
+          "text": "X",
+          "ratio": 14,
+          "target": 4.5
+        },
+        {
+          "text": "LeetCode",
+          "ratio": 12.76,
+          "target": 4.5
+        },
+        {
+          "text": "Download resume",
+          "ratio": 13.57,
+          "target": 4.5
+        }
+      ]
+    }
+  ]
+}

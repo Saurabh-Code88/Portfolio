@@ -10,6 +10,7 @@ export type Technology = {
 export const technologies: readonly Technology[] = [
   { id: "react", name: "React", icon: "react", color: "#61dafb" },
   { id: "nodejs", name: "Node.js", icon: "nodejs", color: "#5fa04e" },
+  { id: "javascript", name: "JavaScript", icon: "javascript", color: "#f7df1e" },
   { id: "python", name: "Python", icon: "python", color: "#3776ab" },
   {
     id: "express",

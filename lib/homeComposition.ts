@@ -4,12 +4,15 @@ import type { CinematicPose } from "./cinematicFlight.ts";
 export const HOME_COMPOSITION = {
   enlargement: 1.8,
   shipEmphasis: 1.2,
+  shipScale: .8,
+  stationScale: .75,
   stationPitch: -0.18,
   stationYaw: Math.PI / 2,
   shipAxialAngle: Math.PI / 4,
   top: 96,
   bottom: 68,
-  clearance: 0.16,
+  framingClearance: 0.16,
+  clearance: 0.032,
   depth: 8.35,
 };
 export const SHIP_HULL = new Box3(
@@ -116,7 +119,7 @@ export function createHomeComposition(
       position: new Vector3(
         0,
         rotatedStation.max.y * stationScale +
-          c.clearance * multiplier -
+          c.framingClearance * multiplier -
           shipRotated.min.y * shipScale,
         8 - c.depth,
       ),
@@ -157,6 +160,12 @@ export function createHomeComposition(
     else high = m;
   }
   const result = build(low);
+  // Shrink only the fitted Home models, retaining the established dock envelope.
+  result.station.scale *= c.stationScale;
+  result.ship.scale *= c.shipScale;
+  // Retain the established envelope-relative dock and its small positive gap.
+  result.ship.position.y = result.station.position.y + rotatedStation.max.y * result.station.scale
+    + c.clearance * low - shipRotated.min.y * result.ship.scale;
   return {
     ...result,
     multiplier: low,
@@ -211,7 +220,7 @@ export function fitStationDrag(
       b.right <= width * 0.96 &&
       b.top >= HOME_COMPOSITION.top &&
       b.bottom <= height - HOME_COMPOSITION.bottom &&
-      stationTop * scale + home.station.position.y < shipBottom - 0.08;
+      stationTop * scale + home.station.position.y < shipBottom - HOME_COMPOSITION.clearance * home.multiplier;
     if (fits) low = scale;
     else high = scale;
   }

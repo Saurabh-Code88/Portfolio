@@ -1,4 +1,4 @@
-import { TechnologyStack } from "@/components/technology-stack";
+import { ProjectShowcase } from "@/components/project-showcase";
 import Link from "next/link";
 import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { ProjectActions } from "@/components/project-actions";
@@ -26,55 +26,16 @@ export function ProjectsSection({
         <p>{projectsCopy.listingIntro}</p>
       </div>
 
-      <div className="editorial-projects chapter-only">
-        {projects.map((project, index) => (
-          <article
-            className="editorial-project"
-            key={project.slug}
-            aria-labelledby={`case-${project.slug}`}
-          >
-            <span className="editorial-index">
-              {String(index + 1).padStart(2, "0")} / {expeditionCopy.caseStudy}
-            </span>
-            <h3 id={`case-${project.slug}`}>{project.title}</h3>
-            <p className="editorial-subtitle">{project.oneLiner}</p>
-            <h4>{siteCopy.problemHeading}</h4>
-            <p>{project.problem}</p>
-            <h4>{siteCopy.architectureHeading}</h4>
-            <p>{project.architecture.replace(/ Diagram:.*$/, "")}</p>
-            {project.highlights.length > 0 && (
-              <ul className="editorial-highlights">
-                {project.highlights.slice(0, 4).map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-            )}
-            {project.metric && (
-              <p className="project-metric">
-                {project.metric.value} / {project.metric.label}
-              </p>
-            )}
-            <TechnologyStack tools={project.stack} />
-            <ProjectActions project={project} />
-            <details className="editorial-architecture">
-              <summary>{siteCopy.architectureHeading}</summary>
-              <ArchitectureDiagram project={project} />
-              <Link href={`/projects/${project.slug}`}>
-                {siteCopy.projectDetailLabel}
-              </Link>
-            </details>
-          </article>
-        ))}
-      </div>
+      <ProjectShowcase />
       <div className="project-list portfolio-original">
         {projects.map((project) => (
           <div className="project-case" key={project.slug}>
             <details className="project-card">
               <summary className="project-card__summary">
                 {headingLevel === 1 ? (
-                  <h2>{project.title}</h2>
+                  <h2>{project.showcase.name}</h2>
                 ) : (
-                  <h3>{project.title}</h3>
+                  <h3>{project.showcase.name}</h3>
                 )}
                 <p>{project.oneLiner}</p>
                 <small className="chapter-only">
@@ -94,6 +55,10 @@ export function ProjectsSection({
                 <div className="project-card__body">
                   <div>
                     <p>{project.problem}</p>
+                    <h4>{projectsCopy.contributionHeading}</h4>
+                    <p>{project.showcase.contribution}</p>
+                    <h4>{projectsCopy.evidenceHeading}</h4>
+                    <p>{project.showcase.evidence}</p>
                     {project.metric && (
                       <p className="project-metric">
                         <span>{project.metric.value}</span>{" "}

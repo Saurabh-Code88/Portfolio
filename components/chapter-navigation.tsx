@@ -3,9 +3,10 @@ import Link from "next/link";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { useActiveSection } from "@/components/active-section-provider";
 import { chapters, expeditionCopy as copy } from "@/content/expedition";
-import { profile } from "@/content/profile";
+import { HomeCommand } from "@/components/home-command";
 import { chapterNeighbors, cinematicChapters } from "@/lib/chapterNavigation";
 import { journeyRevealPosition } from "@/lib/horizontalJourney";
+import { chapterContentStyle } from "@/lib/journeyMotion";
 import { stationReturnStatus } from "@/lib/stationReturnStatus";
 
 export function ChapterNavigation() {
@@ -62,14 +63,12 @@ export function ChapterNavigation() {
           progress.current.value =
             state.x / Math.max(1, state.panels.at(-1)?.offset ?? 1);
         if (introduction.current && state) {
-          const opacity = Math.max(
-            0,
-            1 - state.x / Math.max(1, state.width * 0.25),
-          );
+          const { opacity, y } = chapterContentStyle(state.x, state.panels.map(({ offset }) => offset), 0);
           introduction.current.style.opacity = String(opacity);
+          introduction.current.style.transform = `translateY(${y}px)`;
           introduction.current.style.visibility =
             opacity > 0 ? "visible" : "hidden";
-          introduction.current.inert = opacity === 0;
+          introduction.current.inert = opacity < 1;
         }
       }),
     [],
@@ -82,15 +81,7 @@ export function ChapterNavigation() {
           ref={introduction}
           aria-labelledby="chapter-introduction-heading"
         >
-          <p className="chapter-introduction__eyebrow">{copy.eyebrow}</p>
-          <h1 id="chapter-introduction-heading" tabIndex={-1}>
-            {profile.name}.
-          </h1>
-          <p className="chapter-introduction__role">{copy.role}</p>
-          <p>{copy.description}</p>
-          <a className="chapter-button" href="#toolkit">
-            {copy.begin} <span aria-hidden="true">→</span>
-          </a>
+          <HomeCommand />
         </section>
       )}
       <nav className="chapter-navigation" aria-label={copy.navigation}>
@@ -169,7 +160,7 @@ export function ChapterNavigation() {
           >
             {Array.from({ length: 44 }, (_, i) => {
               const a = i * 2.39996,
-                r = 90 + (i % 7) * 52,
+                r = 45 + (i % 7) * 48,
                 x = Math.cos(a),
                 y = Math.sin(a);
               return (
@@ -177,9 +168,12 @@ export function ChapterNavigation() {
                   key={i}
                   x1={500 + x * r}
                   y1={500 + y * r}
-                  x2={500 + x * (r + 30 + (i % 5) * 15)}
-                  y2={500 + y * (r + 30 + (i % 5) * 15)}
-                  style={{ animationDelay: `${(i % 9) * -0.21}s` }}
+                  x2={500 + x * (r + 90 + (i % 5) * 60)}
+                  y2={500 + y * (r + 90 + (i % 5) * 60)}
+                  pathLength={100}
+                  strokeOpacity={0.5 + (i % 5) * 0.1}
+                  strokeWidth={0.7 + (i % 4) * 0.25}
+                  style={{ animationDelay: `${(i % 9) * -0.11}s`, animationDuration: `${0.28 + (i % 7) * 0.055}s` }}
                 />
               );
             })}

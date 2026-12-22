@@ -29,7 +29,7 @@ export const DESTINATION_STAGES = [
     nose: [0, 1, 0],
     levitation: 0,
     period: 6,
-    axialPeriod: 44,
+    axialPeriod: 0, // Docked: no automatic axial rotation.
     bank: 0,
     profile: "docked",
     departure: [0.6, 0.3, 16],
@@ -53,7 +53,7 @@ export const DESTINATION_STAGES = [
   },
   {
     id: "projects",
-    anchor: [0.16, 0.51],
+    anchor: [0.46, 0.56],
     depth: 9.6,
     scale: 1.37,
     nose: [0.03, 0.96, 0.28],
@@ -62,13 +62,13 @@ export const DESTINATION_STAGES = [
     axialPeriod: 36,
     bank: 0.27,
     profile: "diagonal depth climb",
-    departure: [0.25, 0.28, 22],
-    entry: [0.15, 0.74, 18],
+    departure: [0.5, 0.28, 22],
+    entry: [0.45, 0.74, 18],
     content: [0.32, 0.14, 0.95, 0.88],
   },
   {
     id: "research",
-    anchor: [0.84, 0.51],
+    anchor: [0.46, 0.53],
     depth: 10,
     scale: 1.37,
     nose: [-0.28, 0.91, 0.31],
@@ -78,7 +78,7 @@ export const DESTINATION_STAGES = [
     bank: -0.28,
     profile: "receding broad sweep",
     departure: [0.61, 0.33, 24],
-    entry: [0.9, 0.74, 18],
+    entry: [0.525, 0.74, 18],
     content: [0.05, 0.14, 0.67, 0.88],
   },
   {
@@ -98,7 +98,7 @@ export const DESTINATION_STAGES = [
   },
   {
     id: "contact",
-    anchor: [0.17, 0.51],
+    anchor: [0.82, 0.58],
     depth: 9.4,
     scale: 1.37,
     nose: [0.18, 0.95, 0.26],
@@ -107,9 +107,9 @@ export const DESTINATION_STAGES = [
     axialPeriod: 40,
     bank: -0.12,
     profile: "rising diagonal glide",
-    departure: [0.17, 0.4, 17],
-    entry: [0.13, 0.72, 13],
-    content: [0.33, 0.18, 0.94, 0.85],
+    departure: [0.82, 0.4, 17],
+    entry: [0.79, 0.76, 13],
+    content: [0.05, 0.18, 0.36, 0.85],
   },
 ] as const satisfies readonly DestinationStage[];
 
@@ -170,7 +170,7 @@ export function applyShipIdle(
   state.elapsed += Math.min(delta, 0.25);
   state.weight = Math.min(1, state.elapsed / 1.2);
   const blend = state.weight * state.weight * (3 - 2 * state.weight);
-  state.angle = (state.elapsed * Math.PI * 2) / stage.axialPeriod;
+  state.angle = stage.axialPeriod > 0 ? (state.elapsed * Math.PI * 2) / stage.axialPeriod : 0;
   pose.position.y +=
     Math.sin((state.elapsed * Math.PI * 2) / stage.period) *
     stage.levitation *

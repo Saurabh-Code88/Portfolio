@@ -10,3 +10,5 @@ Technologies without bundled authoritative artwork retain visible names rather t
 Three additional SVGs (LangGraph, Google Gemini, Qiskit) come from Simple Icons v16.0.0 (CC0 collection).
 LICENSE, disclaimer and per-icon source/license metadata are bundled. Brand rights remain separate.
 https://github.com/simple-icons/simple-icons/tree/16.0.0
+
+Gmail: official 2020 Gmail product mark, sourced from Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Gmail_icon_(2020).svg); downloaded unmodified from https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg. Brand rights remain with Google.

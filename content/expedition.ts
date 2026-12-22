@@ -4,7 +4,7 @@ export const chapters = [
     id: "hero",
     label: "Home",
     title: "The departure",
-    description: "Full-Stack & AI Developer",
+    description: "Software Engineer | AI & Backend Systems",
   },
   {
     id: "toolkit",
@@ -49,7 +49,7 @@ export const expeditionCopy = {
   returning: "Returning to station",
   preparing: "Preparing the Home environment",
   arriving: "Approaching the station",
-  eyebrow: "Full-Stack & AI Developer",
+  eyebrow: "Software Engineer | AI & Backend Systems",
   role: "Engineering intelligent experiences.",
   description:
     "I build full-stack applications, intelligent software and reliable backend systems.",
@@ -61,6 +61,9 @@ export const expeditionCopy = {
   outcome: "Findings and limitations",
   experience: "Professional experience and education",
   contact: "Build something together",
+  readingTitle: "Full portfolio reading view",
+  readChapter: "Open full reading view",
+  returnToJourney: "Return to the journey",
 } as const;
 export const engineeringGroups = [
   {

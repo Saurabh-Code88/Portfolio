@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { technologies, technologyFor } from "./technologies.ts";
-import { toolkitCopy } from "./toolkit.ts";
+import { cinematicToolkitColumns, toolkitCopy } from "./toolkit.ts";
 import { projects } from "./projects.ts";
 import { research } from "./research.ts";
 import { engineeringGroups } from "./expedition.ts";
@@ -16,6 +16,8 @@ test("technology registry resolves every actual stack and aliases without invent
   assert.equal(technologyFor("Yjs (CRDT)"), technologyFor("Yjs"));
   assert.equal(technologyFor("Unverified framework"), undefined);
   const supported = new Set(toolkitCopy.groups.flatMap((g) => [...g.tools]));
+  const cinematic = cinematicToolkitColumns.flatMap((groups) => groups.flatMap((g) => [...g.tools]));
+  assert.deepEqual([...cinematic].sort(), [...supported].sort(), "cinematic regrouping must retain every verified skill exactly once");
   for (const g of engineeringGroups)
     for (const name of g.tools) assert.ok(supported.has(name));
   assert.equal(

@@ -1,7 +1,7 @@
 "use client";
 import { DESTINATION_STAGES, applyShipIdle, createShipIdle, stageWorldPoint } from "@/lib/shipStaging";
 import { stationDeparture } from "@/lib/backgroundJourney";
-import { advanceStationReturn, cancelStationReturn, canStartStationReturn, createStationReturn, returnDeparture, stationApproach, sampleStationApproach, stationReturnStatus, RETURN_TIMING } from "@/lib/stationReturn";
+import { advanceStationReturn, cancelStationReturn, canStartStationReturn, createStationReturn, returnDeparture, sampleReturnDeparture, stationApproach, sampleStationApproach, stationReturnAppearance, stationReturnStatus, RETURN_TIMING } from "@/lib/stationReturn";
 
 import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { createShipArrival, updateShipArrival } from "@/lib/shipArrival";
@@ -268,7 +268,7 @@ function FlightShip({
   const cinematicTarget = useMemo(createCinematicPose, []);
   const stagingIdle = useRef(createShipIdle());
   const returning = useRef(createStationReturn());
-  const returnPaths = useRef<{departure: CinematicSegment; approach: ReturnType<typeof stationApproach> | null} | null>(null);
+  const returnPaths = useRef<{departure: ReturnType<typeof returnDeparture>; approach: ReturnType<typeof stationApproach> | null} | null>(null);
   const cancelReturn = useCallback(() => {
     const video=document.querySelector<HTMLVideoElement>(".space-background video");
     if(returning.current.reset&&video&&(video.seeking||video.currentTime>.1)) document.body.dataset.returnPoster="true";
@@ -278,6 +278,8 @@ function FlightShip({
     document.body.removeAttribute("data-station-return");
     document.documentElement.style.removeProperty("--return-opacity");
     document.documentElement.style.removeProperty("--return-stars");
+    document.documentElement.style.removeProperty("--return-light");
+    document.documentElement.style.removeProperty("--return-reveal");
   },[]);
   const arrival = useRef(createShipArrival());
   const shipHull = useRef(SHIP_HULL.clone());
@@ -708,7 +710,7 @@ function FlightShip({
       const from={position:group.current.position.clone(),quaternion:group.current.quaternion.clone(),scale:group.current.scale.x};
       if(shipUserGroup.current) {from.quaternion.multiply(shipUserGroup.current.quaternion);shipUserGroup.current.quaternion.identity();}
       rotationMotion.current.ship.velocity.set(0,0,0);rotationMotion.current.ship.pointerId=null;
-      returnPaths.current={departure:returnDeparture(from),approach:null};
+      returnPaths.current={departure:returnDeparture(from,homeLayout.current?.value.ship ?? from),approach:null};
       returning.current={phase:"departing",started:performance.now(),reset:false};
       document.body.dataset.stationReturn="departing";
       stationReturnStatus.publish("departing");
@@ -1035,23 +1037,29 @@ function FlightShip({
         }
         if(returningState.phase==="approach" && previous!=="approach") {
           if(!ready) document.body.dataset.returnPoster="true";
-          returnPaths.current.approach=stationApproach(path.anchors[0]);
+          sampleReturnDeparture(returnPaths.current.departure,1,cinematicPose);
+          returnPaths.current.approach=stationApproach(path.anchors[0],cinematicPose);
         }
         const phase=returningState.phase;
         const elapsed=now-returningState.started;
-        const opacity=phase==="departing" ? smoothstep(elapsed/RETURN_TIMING.departure)*.94 : phase==="hyperspace" ? .94+.06*smoothstep(elapsed/RETURN_TIMING.hyperspace) : phase==="preparing" ? 1 : phase==="approach" ? 1-smoothstep(Math.min(1,elapsed/(RETURN_TIMING.approach*.75))) : 0;
-        document.documentElement.style.setProperty("--return-opacity",String(opacity));
-        document.documentElement.style.setProperty("--return-stars",String(phase==="hyperspace"||phase==="preparing"?.65:phase==="approach"?opacity*.65:0));
+        const look=stationReturnAppearance(phase,elapsed);
+        document.documentElement.style.setProperty("--return-opacity",String(look.veil));
+        document.documentElement.style.setProperty("--return-stars",String(look.stars));
+        document.documentElement.style.setProperty("--return-light",String(look.light));
+        document.documentElement.style.setProperty("--return-reveal",String(look.reveal));
         if(document.body.dataset.stationReturn!==phase) document.body.dataset.stationReturn=phase;
         stationReturnStatus.publish(phase);
-        if(phase==="departing") sampleCinematicSegment(returnPaths.current.departure,elapsed/RETURN_TIMING.departure,cinematicPose);
-        else if(phase==="hyperspace"||phase==="preparing") sampleCinematicSegment(returnPaths.current.departure,1,cinematicPose);
+        if(phase==="departing") sampleReturnDeparture(returnPaths.current.departure,elapsed/RETURN_TIMING.departure,cinematicPose);
+        else if(phase==="hyperspace"||phase==="preparing") sampleReturnDeparture(returnPaths.current.departure,1,cinematicPose);
         else if(phase==="approach" && returnPaths.current.approach) sampleStationApproach(returnPaths.current.approach,elapsed/RETURN_TIMING.approach,cinematicPose);
         else {
           cinematicPose.position.copy(path.anchors[0].position);cinematicPose.quaternion.copy(path.anchors[0].quaternion);cinematicPose.scale=path.anchors[0].scale;
           stagingIdle.current=createShipIdle();cancelReturn();
           document.querySelector<HTMLElement>(".chapter-introduction h1")?.focus({preventScroll:true});
         }
+        cinematicPose.quaternion.multiply(idleRotation.setFromAxisAngle(localForward,look.spin)).normalize();
+        if (stationGroup.current) stationGroup.current.position.y -= look.stationRise;
+        enginePower.current=MathUtils.damp(enginePower.current,look.engine,6,delta);
       }
       if(document.body.hasAttribute("data-return-poster")) {
         const video=document.querySelector<HTMLVideoElement>(".space-background video");
@@ -1100,9 +1108,7 @@ function FlightShip({
         journey.documentDistance;
       flightScreenVelocity.set(0, 0);
       warp.current = 0;
-      enginePower.current = returning.current.phase!=="idle"
-        ? MathUtils.damp(enginePower.current,returning.current.phase==="approach"?.55:.95,4,delta)
-        : atStop ? 0.55 : 0.85;
+      if (returning.current.phase==="idle") enginePower.current=atStop ? 0.55 : 0.85;
       if (trail.current) trail.current.visible = false;
       const destinationIndex = navigation
         ? FLIGHT_SECTION_IDS.indexOf(navigation.sectionId)
@@ -1562,14 +1568,19 @@ function BackgroundScene({
     // Desktop Home needs a frontal key: the legacy key was behind the camera-facing hull.
     const lightBlend=journey && enabled ? 1 : 0;
     const departureLight=journey ? smoothstep(Math.min(1,coordinate/.3)) : 0;
+    // Reuse the existing return clock and lights; normal chapter lighting is unchanged.
+    const returnLight=lightBlend*Number(document.documentElement.style.getPropertyValue("--return-light"));
     if (stagingKey.current) {
       stagingKey.current.position.set(-2+(5+3*departureLight)*lightBlend,3+(2+3*departureLight)*lightBlend,-4+16*lightBlend);
-      stagingKey.current.intensity=2.1+(1.1-.4*departureLight)*lightBlend;
+      stagingKey.current.intensity=2.1+(1.1-.4*departureLight)*lightBlend+.7*returnLight;
       stagingKey.current.color.lerpColors(originalKeyColor,stagedKeyColor,lightBlend);
     }
-    if (stagingFill.current) stagingFill.current.intensity=.24+(.26+.14*departureLight)*lightBlend;
-    if (stagingRim.current) { stagingRim.current.intensity=(1.4+departureLight)*lightBlend; stagingRim.current.visible=lightBlend>0; }
-    if (originalPoint.current) originalPoint.current.intensity=1.25*(1-lightBlend);
+    if (stagingFill.current) stagingFill.current.intensity=.24+(.26+.14*departureLight)*lightBlend+.22*returnLight;
+    if (stagingRim.current) { stagingRim.current.intensity=(1.4+departureLight)*lightBlend+.6*returnLight; stagingRim.current.visible=lightBlend>0; }
+    if (originalPoint.current) {
+      originalPoint.current.intensity=1.25*(1-lightBlend)+3.2*returnLight;
+      originalPoint.current.position.set(3*(1-returnLight),1.5-3.5*returnLight,-4+8*returnLight);
+    }
     if (farStars.current) {
       farStars.current.rotation.x = MathUtils.damp(farStars.current.rotation.x, pointer.current.y * 0.012, 1.5, delta);
       farStars.current.rotation.y = MathUtils.damp(farStars.current.rotation.y, pointer.current.x * 0.012, 1.5, delta);

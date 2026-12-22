@@ -1,11 +1,9 @@
 "use client";
 
-import { profile, profileContactLinks } from "@/content/profile";
-import { heroCopy, heroProofPoints } from "@/content/hero";
-import { HudFrame } from "@/components/hud-frame";
+import { profile } from "@/content/profile";
+import { PersonnelProfile, EngineeringProfile, ExpeditionMap } from "@/components/home-command";
 
 export function Hero() {
-  const resumeLink = profileContactLinks.find(({ download }) => download);
 
   return (
     <section id="hero" className="hero-page" aria-labelledby="hero-heading" data-flight-section="hero">
@@ -17,13 +15,9 @@ export function Hero() {
             <div className="hero-starfield__layer hero-starfield__layer--near" />
           </div>
           <div className="hero-panel__content">
-            <HudFrame variant="left" className="hero-frame hero-frame--intro">
-              <p className="hero-kicker">
-                {profile.name} · {profile.role}
-              </p>
-              <h1 id="hero-heading">{profile.headline}</h1>
-              <p className="hero-subline">{profile.subline}</p>
-            </HudFrame>
+            <div className="hero-frame hero-frame--intro">
+              <PersonnelProfile headingId="hero-heading" />
+            </div>
             <div className="hero-static-ship" aria-hidden="true">
               <svg viewBox="0 0 240 300" role="presentation" focusable="false">
                 <path className="hero-static-ship__outline" d="M120 10 151 88 151 166 194 220 145 207 120 283 95 207 46 220 89 166 89 88Z" />
@@ -32,25 +26,10 @@ export function Hero() {
                 <circle cx="120" cy="130" r="5" />
               </svg>
             </div>
-            <HudFrame variant="right" className="hero-frame hero-frame--proof">
-              <p className="hero-frame__eyebrow">{heroCopy.proofPointsLabel}</p>
-              <ul className="hero-proof-points" aria-label={heroCopy.proofPointsLabel}>
-                {heroProofPoints.map((point) => (
-                  <li key={point.label}>
-                    <span>{point.label}</span>
-                    <strong>{point.value}</strong>
-                  </li>
-                ))}
-              </ul>
-              <div className="hero-actions">
-                <a className="hero-action hero-action--primary" href="#projects">{heroCopy.viewProjectsLabel}</a>
-                {resumeLink && (
-                  <a className="hero-action hero-action--outlined" href={resumeLink.href} download>
-                    {heroCopy.downloadResumeLabel}
-                  </a>
-                )}
-              </div>
-            </HudFrame>
+            <div className="hero-frame hero-frame--proof">
+              <EngineeringProfile />
+            </div>
+            <ExpeditionMap />
           </div>
           <button
             className="hero-ship-trigger"

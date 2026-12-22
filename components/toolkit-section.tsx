@@ -1,5 +1,5 @@
 import { TechnologyGroup } from "@/components/technology-stack";
-import { toolkitCopy } from "@/content/toolkit";
+import { cinematicToolkitColumns, toolkitCopy } from "@/content/toolkit";
 import { engineeringGroups, expeditionCopy } from "@/content/expedition";
 
 function ToolIcon({ name, index }: { name: string; index: number }) {
@@ -80,6 +80,15 @@ export function ToolkitSection() {
       <div className="toolkit-groups chapter-only">
         {engineeringGroups.map((group) => (
           <TechnologyGroup key={group.name} {...group} />
+        ))}
+      </div>
+      <div className="toolkit-split chapter-only">
+        {cinematicToolkitColumns.map((groups, index) => (
+          <div className="toolkit-reading-zone" key={index}>
+            {groups.map((group) => (
+              <TechnologyGroup key={group.name} {...group} />
+            ))}
+          </div>
         ))}
       </div>
     </section>
