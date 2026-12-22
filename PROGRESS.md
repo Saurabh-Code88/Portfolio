@@ -1,16 +1,14 @@
 # Progress
-Task: Correct resume, update X and modestly enlarge non-Home typography; baseline b0b3a05.
-Resume: public/resume.pdf replaced byte-for-byte with supplied AI_Dev_Saurabh_.pdf; 155909 bytes; PDF signature verified.
-Integrity: SHA-256 1898cf3e6344a20dd22b08019502e9f5b33942bf99cc3867655a25603fc546bf matches source and public copy.
-Downloads: Existing shared /resume.pdf destination and professional download filename retained; all resume actions use the replacement.
-Social: Canonical X URL is https://x.com/notfunnysaurabh; no old runtime X URL remains in content/components/app.
-Typography: Scoped non-Home content sizes increased 4%, or 2.5% within existing compact viewport rules; inherited reading size 1.04rem.
-Protected: Home/command typography, shared navigation/HUD sizes, non-font layout declarations, grids, widths, spacing and breakpoints unchanged.
-CSS verification: Parsed before/after comparison passed after normalizing CRLF; all non-font declarations and Home/navigation font declarations identical.
-Layout: Existing responsive/compact flow preserved; no zoom, transforms, column changes, controllers or dependencies added.
-Cinematic: Video, assets, ship/station poses, flight, scrolling, hyperspace and rendering/loading/fallback architecture untouched.
-Validation: Sequential once: lint0; tests0 (50/50); production build0; typecheck0; diff check0; no dev server running during build.
-Verification: No browser automation or screenshots, consistent with owner preference; owner visual review remains.
-Pending: Proposed INJ UX contributions/skills and conflicting Unified Mentor dates still need owner confirmation.
-Next: Refresh the portfolio and download the replacement resume; review the modest non-Home text increase.
-Delivery: fix: update resume social link and reading typography; local commit only; no push, merge or deployment.
+Task: Further enlarge non-Home text; baseline facb266.
+Done: Additional 8% increase to scoped non-Home font sizes; 4% within existing compact width/height rules.
+Scope: Toolkit, Projects, Research, Experience/education/certifications, Contact and reading/detail content.
+Protected: Home/command content, navigation and HUD fonts unchanged; no zoom or scaling transforms.
+Structure: Parsed CSS comparison confirms all non-font declarations unchanged, including columns, logo spacing, widths, gaps and breakpoints.
+Responsive: Existing compact rules retain a smaller increase; original responsive and reduced-motion behavior preserved.
+Cinematic: No video, spacecraft, station, flight, scroll, hyperspace, initialization/rendering or fallback changes.
+Validation: Sequential once: lint0; tests0 (50/50); production build0; typecheck0; diff check0; preview stopped before build.
+Verification: No browser automation or screenshots per owner preference; visual wrapping/overflow review remains with owner.
+Retained: Supplied replacement resume, canonical X URL and Northstar live demo unchanged.
+Pending: INJ UX responsibilities/skills and conflicting Unified Mentor dates require owner confirmation.
+Next: Owner review of the stronger reading-size increase; no layout/cinematic constants changed.
+Delivery: style: enlarge non-home typography; local commit only; no push, merge or deployment.
