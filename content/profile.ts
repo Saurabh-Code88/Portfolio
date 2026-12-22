@@ -40,7 +40,7 @@ export const profile: Profile = {
   links: {
     github: "https://github.com/Saurabh-Code88",
     linkedin: "https://www.linkedin.com/in/saurabh-pramanik-41a6211b1/",
-    x: "https://x.com/pramanik_codes",
+    x: "https://x.com/notfunnysaurabh",
     leetcode: "https://leetcode.com/u/PRAMANIKSAURABH",
     email: `mailto:${professionalEmail}`,
   },
