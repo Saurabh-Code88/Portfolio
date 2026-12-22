@@ -3285,13 +3285,15 @@ body:has(.hero-page):not(.space-canvas-active) {
 
 /* Supplied organization marks support the existing professional timeline. */
 #experience .organization-logo { position: absolute; top: 0; left: 0; width: 48px; height: 48px; object-fit: contain; }
-#experience :is(.experience-entry, .compact-entry) { position: relative; padding-left: 62px; }
+#experience :is(.experience-entry, .compact-entry) { position: relative; min-height: 48px; padding-left: 62px; }
 #experience .experience-company { color: var(--amber); font-weight: 500; }
 #experience :is(.experience-meta, .experience-skills) { font-size: 14px; line-height: 1.45; margin-block: 6px; }
 #experience .certificate-link { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; color: var(--amber); font-size: 14px; text-underline-offset: 4px; }
 #experience .certificate-link:focus-visible { outline: 2px solid var(--ion); outline-offset: 3px; }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   body.space-canvas-active:has(.horizontal-journey--active) {
+    /* Match the cinematic reset specificity so text reserves the logo column. */
+    #experience :is(.experience-entry, .compact-entry) { padding-left: 62px; min-height: 48px; }
     #experience .experience-column { gap: 20px; }
     #experience .experience-entry h3 { font-size: clamp(20px, 1.6vw, 26px); margin-bottom: 5px; }
     #experience .experience-entry .experience-date { font-size: 14px; margin-bottom: 5px; }
