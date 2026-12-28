@@ -185,19 +185,19 @@ test("rush rotation stays longitudinal and brakes to whole turns with all effect
   assert.equal(settled.stars, 0);
   assert.equal(settled.veil, 0);
 });
-test("Home holds its position while inheriting the former station's restrained yaw", () => {
-  const state = createShipIdle(),
-    home = createHomeComposition(1280, 800).ship,
-    out = createCinematicPose(),
-    q = new Quaternion(),
-    previous = home.quaternion.clone();
+test("Home levitation and attitude stay bounded without continuous idle rotation", () => {
+  const state = createShipIdle(), home = createHomeComposition(1280, 800).ship;
+  const out = createCinematicPose(), q = new Quaternion(), previous = home.quaternion.clone();
+  let maxHeight = 0;
   for (let i = 0; i < 44 * 60; i++) {
-    out.position.copy(home.position);
-    out.quaternion.copy(home.quaternion);
+    out.position.copy(home.position); out.quaternion.copy(home.quaternion);
     applyShipIdle(state, 0, 1 / 60, out, q);
-    assert.ok(out.position.equals(home.position));
+    maxHeight = Math.max(maxHeight, Math.abs(out.position.y - home.position.y));
+    assert.ok(Math.abs(out.position.y - home.position.y) <= .055 + 1e-9);
+    assert.ok(out.quaternion.angleTo(home.quaternion) < .025);
     assert.ok(out.quaternion.angleTo(previous) < .002);
     previous.copy(out.quaternion);
   }
-  assert.ok(state.angle > 2 && state.angle < 2.3);
+  assert.ok(maxHeight > .04);
+  assert.ok(Math.abs(state.angle) <= .009);
 });

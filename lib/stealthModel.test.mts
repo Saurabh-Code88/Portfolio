@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Box3, BoxGeometry, Group, Mesh, MeshStandardMaterial, Vector3 } from "three";
-import { prepareStealthModel, stealthNozzles } from "./stealthModel.ts";
+import { prepareStealthModel, stealthFramingPoints } from "./stealthModel.ts";
 
 test("stealth instances center and normalize while sharing loader-owned GPU resources", () => {
   const source = new Group();
@@ -23,14 +23,14 @@ test("stealth instances center and normalize while sharing loader-owned GPU reso
   assert.equal(mesh.position.x, 3);
 });
 
-test("engine anchors follow normalized rear geometry and remain symmetric", () => {
+test("compact framing slices preserve the full normalized hull envelope", () => {
   const source = new Group();
   source.add(new Mesh(new BoxGeometry(4, 2, 10), new MeshStandardMaterial()));
-  const anchors = stealthNozzles(prepareStealthModel(source).clone(true));
-  assert.equal(anchors.length, 2);
-  assert.ok(Math.abs(anchors[0][0] + anchors[1][0]) < 1e-6);
-  for (const anchor of anchors) {
-    assert.ok(anchor.every(Number.isFinite));
-    assert.ok(Math.abs(anchor[2] + 1) < 1e-6);
-  }
+  const model = prepareStealthModel(source).clone(true);
+  const points = stealthFramingPoints(model);
+  assert.ok(points.length <= 256 && points.length > 0);
+  const bounds = new Box3().setFromPoints(points), original = new Box3().setFromObject(model);
+  assert.ok(bounds.min.distanceTo(original.min) < 1e-8);
+  assert.ok(bounds.max.distanceTo(original.max) < 1e-8);
+  assert.ok(points.every(p => p.toArray().every(Number.isFinite)));
 });

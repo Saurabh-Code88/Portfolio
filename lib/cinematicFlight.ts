@@ -36,45 +36,59 @@ export function createCinematicSegment(
   const rotations: Quaternion[] = [];
   const matrix = new Matrix4(),
     tangent = new Vector3(),
-    roll = new Quaternion(),
-    pitch = new Quaternion();
-  const before = new Vector3(),
+    before = new Vector3(),
     after = new Vector3();
-  const times = [0, 0.2, 0.48, 0.76, 1];
-  const keys = times.map((t, i) => {
-    if (i === 0) return from.quaternion.clone();
-    if (i === times.length - 1) return to.quaternion.clone();
-    curve.getTangent(easeCinematic(t), tangent);
-    curve.getTangent(Math.max(0, easeCinematic(t) - 0.025), before);
-    curve.getTangent(Math.min(1, easeCinematic(t) + 0.025), after);
+  const roll = new Quaternion(),
+    pitch = new Quaternion(),
+    transport = new Quaternion();
+  const frame = new Quaternion(),
+    previousTangent = new Vector3();
+  const initialUp = up.clone().applyQuaternion(from.quaternion);
+  for (let i = 0; i <= 128; i++) {
+    const t = i / 128,
+      travel = easeCinematic(t);
+    curve.getTangent(travel, tangent);
+    curve.getTangent(Math.max(0, travel - 0.008), before);
+    curve.getTangent(Math.min(1, travel + 0.025), after);
     const curvature = Math.max(
       -1,
       Math.min(1, before.cross(after).dot(up) * 3),
     );
-    return new Quaternion()
-      .setFromRotationMatrix(matrix.lookAt(tangent, origin, up))
+    const banking =
+      Math.max(-0.14, Math.min(0.14, bank * 0.35 + curvature * 0.14)) *
+      Math.sin(Math.PI * t) ** 2;
+    // Parallel transport avoids the world-up roll flip at near-vertical tangents.
+    if (i === 0)
+      frame.setFromRotationMatrix(matrix.lookAt(tangent, origin, initialUp));
+    else
+      frame
+        .premultiply(transport.setFromUnitVectors(previousTangent, tangent))
+        .normalize();
+    previousTangent.copy(tangent);
+    const orientation = frame
+      .clone()
+      .multiply(roll.setFromAxisAngle(forward, banking))
       .multiply(
-        roll.setFromAxisAngle(
-          forward,
-          (bank * 0.5 + curvature * 0.2) * Math.sin(Math.PI * t) ** 2,
-        ),
-      )
-      .multiply(pitch.setFromAxisAngle(right, -0.045 * Math.sin(2 * Math.PI * t)));
-  });
-  // Sequential quaternion keyframes avoid hemisphere flips from re-blending a changing look direction.
-  for (let i = 0; i <= 128; i++) {
-    const t = i / 128;
-    let key = 0;
-    while (key < times.length - 2 && t > times[key + 1]) key++;
-    rotations.push(
-      keys[key]
-        .clone()
-        .slerp(
-          keys[key + 1],
-          easeCinematic((t - times[key]) / (times[key + 1] - times[key])),
-        )
-        .normalize(),
-    );
+        pitch.setFromAxisAngle(right, -0.025 * Math.sin(2 * Math.PI * t)),
+      );
+    // Take the current visible attitude into departure, then follow the real
+    // curve tangent. Deceleration has a longer, eased resting-pose handoff.
+    const leaving = easeCinematic(Math.min(1, t / 0.22));
+    orientation.slerp(from.quaternion, 1 - leaving);
+    const arriving = easeCinematic(Math.max(0, (t - 0.68) / 0.32));
+    orientation.slerp(to.quaternion, arriving).normalize();
+    if (
+      rotations.length &&
+      rotations[rotations.length - 1].dot(orientation) < 0
+    ) {
+      orientation.set(
+        -orientation.x,
+        -orientation.y,
+        -orientation.z,
+        -orientation.w,
+      );
+    }
+    rotations.push(orientation);
   }
   return { curve, rotations, fromScale: from.scale, toScale: to.scale };
 }
@@ -94,8 +108,12 @@ export function sampleCinematicSegment(
     sample - index,
   );
   out.scale =
-    segment.fromScale +
-    (segment.toScale - segment.fromScale) * easeCinematic(t);
+    t === 0
+      ? segment.fromScale
+      : t === 1
+        ? segment.toScale
+        : segment.fromScale +
+          (segment.toScale - segment.fromScale) * easeCinematic(t);
   return out;
 }
 /** Fixed existing perspective camera; screen-safe anchor composition, actual world-space Z. */

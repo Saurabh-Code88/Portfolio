@@ -14,7 +14,7 @@ export const RETURN_TIMING = {
   maximumPrepare: 2200,
   approach: 2300,
 };
-export const RETURN_LOOK = { enlargement: 1.2, spinSpeed: 7, enginePeak: 1.3, stationRise: 2.4, settleAt: .8 };
+export const RETURN_LOOK = { enlargement: 1.2, spinSpeed: 1.7, enginePeak: 1.3, stationRise: 2.4, settleAt: .8 };
 /** Pure samples of the existing phase clock, not a second animation owner. */
 export function stationReturnAppearance(phase: ReturnPhase, elapsed: number) {
   const t = Math.max(0, Math.min(1, elapsed / (phase === "departing" ? RETURN_TIMING.departure : phase === "hyperspace" ? RETURN_TIMING.hyperspace : RETURN_TIMING.approach)));

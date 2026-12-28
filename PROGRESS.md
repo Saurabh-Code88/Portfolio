@@ -1,18 +1,18 @@
 # Progress
-Task: Correct the upgrade to ONE persistent spacecraft fulfilling both former station and flying roles.
-Done: Removed the separate station render root; the existing FlightShip controller owns the sole model across home, travel, orbit, parking, hyperspace and return.
-Home: Rotation-safe single-craft framing replaces paired-model composition; former station slow yaw and pointer controls now belong to this craft.
-Motion: Existing destination anchors, path controls, timings and triggers retained; return scale no longer compensates for a second docked ship.
-Quality: Moved the existing adaptive FPS policy into a model-free hook, preserving DPR recovery/reduction and hardware/accessibility fallbacks.
-Files: [scene](components/space/SpaceBackgroundCanvas.tsx), [quality hook](components/ship/useSpacecraftQuality.ts), [home framing](lib/spacecraftHome.ts), [state readout](lib/spacecraftMotion.ts).
-Files: [staging](lib/shipStaging.ts), [return](lib/stationReturn.ts), [home tests](lib/spacecraftHome.test.mts), [return tests](lib/chapterJourney.test.mts), [idle tests](lib/cinematicJourney.test.mts), [scripts](package.json).
-Checks: Lint, typecheck, all 56 tests and production build pass. A conflicting same-worktree dev server was stopped before final build.
-Browser: Scene inspection found exactly one root and one spacecraft mesh; BOTH UUIDs remained unchanged through every destination and departing/hyperspace/preparing/approach/idle return.
-Browser: Returned to the exact home position and scale; manual forward/reverse scroll and tablet orbit also retained one mesh and identical UUIDs, without console errors.
-Accessibility: Actual 375px check has no overflow or canvas; reduced motion disables canvas and retains semantic content. No browser console errors.
-Visuals: New desktop home/return and mobile screenshots saved for review; content, layout, typography, backgrounds, HUD, APIs and MCP untouched.
-Lighthouse: Homepage performance 44 (preceding two-instance run 27), still below required 90; project routes 99/100. Accessibility, best practices and SEO 100 on all three routes.
-Limits: No prolonged real-device GPU leak/FPS profiling; prior sequential debug-preview teardown issue is outside this correction.
-Next: Review this single-craft correction before any deployment; profile the homepage background/video separately if performance gate remains below target.
-Decisions: One transform owner and no duplicate model or keyed model swaps; quality hook and state readout do not introduce another motion clock. No new dependencies.
-Constants: Home desktop artwork column 35%-65%, tablet 55%-97%; previous yaw rate 0.05 rad/s, existing camera FOV/depth and route durations retained.
+Task: Refine the existing ONE persistent spacecraft; preserve navigation, trajectories, layout, content, HUD, backgrounds, accessibility, SEO and APIs/MCP. No deployment.
+Done: Front-facing 12.5-degree hero tilt, 1.3x projected target within the existing artwork column, bounded levitation/no continuous idle spin, composed responsive chapter poses and tangent-following quaternion transport with restrained banking.
+Done: Deep graphite PBR, soft warm key/cool rim reflections, separate cyan/red emissive mask, five raw-geometry-calibrated warm layered engine outlets with measured-motion thrust and hyperspace boost.
+Fixes: Exact return endpoints, vertical-tangent roll continuity, preview HTML portal ownership, and a bounded flame-tip fade preventing NaNs from corrupting rear-view bloom.
+Asset: Raw 1,499,924 triangles / 80,369,796 bytes -> 329,982 triangles / 11,098,180 bytes; Meshopt; original 4096px albedo/normal, 2048px ORM and selective emissive mask; raw source untouched.
+Decisions: No new dependencies or LOD/model swaps; immutable loader geometry/materials/textures shared; baked 32-slice hull framing; existing adaptive DPR retained; composer MSAA 2x. KTX2 evaluated but external KTX encoder unavailable; WebP retained.
+Files: [model renderer](components/ship/ShipModel.tsx), [propulsion](components/ship/Propulsion.tsx), [loader](components/ship/useStealthModel.ts), [preview](components/ship/ShipPreviewCanvas.tsx), [scene](components/space/SpaceBackgroundCanvas.tsx).
+Files: [model preparation](lib/stealthModel.ts), [home framing](lib/spacecraftHome.ts), [staging](lib/shipStaging.ts), [flight](lib/cinematicFlight.ts), [return](lib/stationReturn.ts), [look/nozzles](lib/spacecraftLook.ts), [thrust](lib/propulsion.ts).
+Files: [asset builder](scripts/build-spacecraft.mjs), [commands](package.json), [derived GLB](public/models/stealth-web.glb), [progress](PROGRESS.md).
+Tests: [asset](lib/spacecraftAsset.test.mts), [refinement](lib/spacecraftRefinement.test.mts), [sharing/framing](lib/stealthModel.test.mts), [home](lib/spacecraftHome.test.mts), [journey](lib/cinematicJourney.test.mts), [return](lib/chapterJourney.test.mts).
+Checks: Lint, typecheck, all 63 tests and production build pass. Lighthouse performance: home 26 (earlier recorded 44; required 90 unmet), projects 94, GhostApply 93; accessibility/best practices/SEO 100 and console-error assertions pass on all three routes. Home LCP 3.5s, TBT 1760ms; no performance-gate pass claimed.
+Browser: Final production run preserved identical sole root/mesh UUIDs through six chapters, all return phases, rapid retarget/skip, manual forward/reverse scroll and 1024px resize; no console errors. Rear-angle central-crop pixel checks passed (1793/2288 warm pixels); five aligned outlets visually verified.
+Accessibility: Actual 375px layout has no overflow and no canvas; reduced motion removes canvas while semantic content remains available.
+Performance: Final local headless Chrome / Intel UHD 620 / DPR 1: home and refined preview ~59.9 FPS vs raw ~30.2 FPS; model-ready 6.29s vs raw 21.02s / previous 3.85s. Single-run observations, not network-only timings or cross-device guarantees; geometry/texture counts stayed 12/26 across all six chapters.
+Memory: Estimated model texture RGBA8+mips 213.3 MiB vs raw 256 MiB / previous 64 MiB; geometry buffers 8.1 MiB vs raw 44.7 MiB. These are estimates, not total resident GPU memory.
+Limits: No supplied recording to inspect; no prolonged real-device leak test, cross-device FPS guarantee or exact GPU-memory measurement; texture residency is the deliberate fidelity trade-off.
+Next: Review this local commit before any deployment; resolve the homepage Lighthouse performance gate, ideally with KTX2 encoder availability and dedicated startup profiling. No push/deployment; tune hero/chapter constants, nozzle calibration or asset quality only if review requires it.

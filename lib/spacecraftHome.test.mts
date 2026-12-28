@@ -11,11 +11,11 @@ import { applyShipIdle, createShipIdle, restingPose } from "./shipStaging.ts";
 const hull = new Box3(new Vector3(-.48, -.265, -1), new Vector3(.48, .265, 1));
 test("one home pose fits the former station column through arbitrary user rotation", () => {
   for (const [width, height] of [[1280, 800], [1024, 768], [768, 1024], [1920, 1080]]) {
-    const { pose } = createSpacecraftHome(width, height, hull);
-    assert.ok(pose.scale > 0);
     for (let step = 0; step < 40; step++) {
       const rotation = new Quaternion().setFromEuler(new Euler(step * .31, step * .67, step * .19));
-      const bounds = projectedBounds(hull, { ...pose, quaternion: rotation }, width, height);
+      const { pose } = createSpacecraftHome(width, height, hull, undefined, rotation);
+      assert.ok(pose.scale > 0);
+      const bounds = projectedBounds(hull, { ...pose, quaternion: pose.quaternion.clone().multiply(rotation) }, width, height);
       assert.ok(bounds.left >= width * (width >= 1024 ? .35 : .55) - .01);
       assert.ok(bounds.right <= width * (width >= 1024 ? .65 : .97) + .01);
       assert.ok(bounds.top >= 96 - .01);
@@ -47,7 +47,7 @@ test("departure and hyperspace return use the identical home pose; destinations 
   assert.equal(pose.scale, home.scale);
 });
 
-test("navigation departure starts from the visible home idle rotation, without a pose swap", () => {
+test("navigation departure starts from the visible levitating home pose, without a pose swap", () => {
   const home = createSpacecraftHome(1280, 800, hull).pose;
   const idle = createShipIdle();
   for (let i = 0; i < 240; i++) {

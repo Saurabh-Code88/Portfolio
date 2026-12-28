@@ -9,6 +9,7 @@ export function prepareStealthModel(source: Object3D) {
   const cached = prepared.get(source);
   if (cached) return cached;
   const root = new Group();
+  root.userData = { ...source.userData };
   const model = source.clone(true);
   const bounds = new Box3().setFromObject(model);
   const center = bounds.getCenter(new Vector3());
@@ -21,25 +22,28 @@ export function prepareStealthModel(source: Object3D) {
   return root;
 }
 
-/** Measure the two rear hull clusters in normalized model space, not old-ship offsets. */
-export function stealthNozzles(model: Object3D): readonly (readonly [number, number, number])[] {
-  model.updateMatrixWorld(true);
+/** Compact depth-sliced envelope, retaining the narrow nose and wide wings.
+ * Unlike a whole-model box this does not pair the nose depth with rear wing width.
+ */
+export function stealthFramingPoints(model: Object3D) {
+  const baked = model.userData.spacecraftFraming as number[][] | undefined;
+  if (baked?.length && baked.length <= 256 && baked.every(point => point.length === 3 && point.every(Number.isFinite))) {
+    return baked.map(point => new Vector3(...point as [number, number, number]));
+  }
+  model.updateWorldMatrix(true, true);
   const bounds = new Box3().setFromObject(model);
-  const center = bounds.getCenter(new Vector3());
-  const rearDepth = bounds.getSize(new Vector3()).z * 0.04;
-  const clusters = [new Box3(), new Box3()];
+  const depth = Math.max(.001, bounds.max.z - bounds.min.z);
+  const slices = Array.from({ length: 32 }, () => new Box3());
   const point = new Vector3();
-  model.traverse((object) => {
+  model.traverse(object => {
     if (!(object instanceof Mesh)) return;
     const positions = object.geometry.attributes.position;
     for (let i = 0; i < positions.count; i++) {
       point.fromBufferAttribute(positions, i).applyMatrix4(object.matrixWorld);
-      if (point.z <= bounds.min.z + rearDepth) clusters[point.x < center.x ? 0 : 1].expandByPoint(point);
+      const index = Math.min(31, Math.max(0, Math.floor((point.z - bounds.min.z) / depth * 32)));
+      slices[index].expandByPoint(point);
     }
   });
-  return clusters.filter(box => !box.isEmpty()).map(box => {
-    const nozzle = box.getCenter(new Vector3());
-    return [nozzle.x, nozzle.y, bounds.min.z] as const;
-  });
+  return slices.filter(box => !box.isEmpty()).flatMap(box => [box.min.x, box.max.x].flatMap(x =>
+    [box.min.y, box.max.y].flatMap(y => [box.min.z, box.max.z].map(z => new Vector3(x, y, z)))));
 }
-

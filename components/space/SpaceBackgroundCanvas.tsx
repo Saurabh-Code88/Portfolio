@@ -250,6 +250,7 @@ function FlightShip({
   },[]);
   const arrival = useRef(createShipArrival());
   const shipHull = useRef(SHIP_HULL.clone());
+  const shipFramingPoints = useRef<Vector3[] | undefined>(undefined);
   const homeLayout = useRef<{key:string; value:ReturnType<typeof createSpacecraftHome>} | null>(null);
   const idleRotation = useMemo(() => new Quaternion(), []);
   const priorStagingProgress = useRef(0);
@@ -331,8 +332,9 @@ function FlightShip({
       tailY: (1 - tailPoint.y) * canvasSize.height / 2 });
   }, [camera, canvasSize, tailPoint, group]);
   const modelLoaded = useCallback(() => { ready.current = true; cinematicDiagnostics.stationLoaded = true; }, [ready]);
-  const modelMeasured = useCallback((bounds: { nose: number; box: Box3 }) => {
+  const modelMeasured = useCallback((bounds: { nose: number; box: Box3; points?: Vector3[] }) => {
     shipHull.current.copy(bounds.box);
+    shipFramingPoints.current = bounds.points;
     homeLayout.current=null;
   }, []);
 
@@ -780,9 +782,11 @@ function FlightShip({
       ? HERO_SHIP_BREAKPOINT_OVERRIDES.desktop : HERO_SHIP_BREAKPOINT_OVERRIDES.tablet;
     const aspect = state.size.width / Math.max(1, state.size.height);
     const heroAspectScale = Math.max(1, aspect / 1.6);
-    const homeKey = `${state.size.width}:${state.size.height}`;
+    const framingRotation = heroBlend < .001 && !activeFlight && returning.current.phase === "idle"
+      ? shipUserGroup.current?.quaternion ?? identityRotation : identityRotation;
+    const homeKey = `${state.size.width}:${state.size.height}:${framingRotation.toArray().map(n => n.toFixed(3)).join()}`;
     if (homeLayout.current?.key !== homeKey) homeLayout.current = {
-      key: homeKey, value: createSpacecraftHome(state.size.width, state.size.height, shipHull.current),
+      key: homeKey, value: createSpacecraftHome(state.size.width, state.size.height, shipHull.current, shipFramingPoints.current, framingRotation),
     };
     const home = homeLayout.current.value;
     heroDockPosition.copy(home.pose.position);
@@ -1385,8 +1389,8 @@ function BackgroundScene({
   const stagingFill = useRef<AmbientLight>(null);
   const stagingRim = useRef<DirectionalLight>(null);
   const originalPoint = useRef<PointLight>(null);
-  const originalKeyColor = useMemo(()=>new Color("#e8a045"),[]);
-  const stagedKeyColor = useMemo(()=>new Color("#fff1dc"),[]);
+  const originalKeyColor = useMemo(()=>new Color("#f1d2ad"),[]);
+  const stagedKeyColor = useMemo(()=>new Color("#dfe7ef"),[]);
   const [bloomEnabled, setBloomEnabled] = useState(false);
   const loaded = useRef(false);
   const warp = useRef(0);
@@ -1434,17 +1438,17 @@ function BackgroundScene({
     // Desktop Home needs a frontal key: the legacy key was behind the camera-facing hull.
     const lightBlend=journey && enabled ? 1 : 0;
     const departureLight=journey ? smoothstep(Math.min(1,coordinate/.3)) : 0;
-    // Reuse the existing return clock and lights; normal chapter lighting is unchanged.
+    // Reuse the existing light rig and return clock; keep warm reflections subtle.
     const returnLight=lightBlend*Number(document.documentElement.style.getPropertyValue("--return-light"));
     if (stagingKey.current) {
       stagingKey.current.position.set(-2+(5+3*departureLight)*lightBlend,3+(2+3*departureLight)*lightBlend,-4+16*lightBlend);
-      stagingKey.current.intensity=2.1+(1.1-.4*departureLight)*lightBlend+.7*returnLight;
+      stagingKey.current.intensity=1.75+(.8-.25*departureLight)*lightBlend+.7*returnLight;
       stagingKey.current.color.lerpColors(originalKeyColor,stagedKeyColor,lightBlend);
     }
-    if (stagingFill.current) stagingFill.current.intensity=.24+(.26+.14*departureLight)*lightBlend+.22*returnLight;
-    if (stagingRim.current) { stagingRim.current.intensity=.35+(1.05+departureLight)*lightBlend+.6*returnLight; stagingRim.current.visible=true; }
+    if (stagingFill.current) stagingFill.current.intensity=.17+(.16+.1*departureLight)*lightBlend+.2*returnLight;
+    if (stagingRim.current) { stagingRim.current.intensity=.5+(.85+.55*departureLight)*lightBlend+.6*returnLight; stagingRim.current.visible=true; }
     if (originalPoint.current) {
-      originalPoint.current.intensity=1.25*(1-lightBlend)+3.2*returnLight;
+      originalPoint.current.intensity=.55*(1-lightBlend)+2.4*returnLight;
       originalPoint.current.position.set(3*(1-returnLight),1.5-3.5*returnLight,-4+8*returnLight);
     }
     if (farStars.current) {
@@ -1459,14 +1463,15 @@ function BackgroundScene({
 
   return (
     <>
-      <ambientLight ref={stagingFill} intensity={0.24} />
-      <directionalLight ref={stagingKey} position={[-2, 3, -4]} intensity={2.1} color="#e8a045" />
-      <pointLight ref={originalPoint} position={[3, 1.5, -4]} intensity={1.25} color="#6cb8ff" distance={14} />
+      <ambientLight ref={stagingFill} intensity={0.17} />
+      <directionalLight ref={stagingKey} position={[-2, 3, -4]} intensity={1.75} color="#f1d2ad" />
+      <pointLight ref={originalPoint} position={[3, 1.5, -4]} intensity={.55} color="#bad1e6" distance={14} />
       <directionalLight ref={stagingRim} position={[4,6,-12]} visible={false} intensity={0} color="#b6d7ee" />
       <Environment resolution={128} background={false}>
-        <Lightformer form="rect" intensity={0.7} color="#fff0d9" position={[0, 4, 1]} scale={[6, 1.4, 1]} />
-        <Lightformer form="rect" intensity={1.15} color="#6cb8ff" position={[4, 1, -3]} scale={[1.2, 4, 1]} />
-        <Lightformer form="rect" intensity={0.9} color="#e8a045" position={[-4, 0, -3]} scale={[1.4, 3, 1]} />
+        <Lightformer form="rect" intensity={1} color="#dde6ee" position={[0, 4, 2]} scale={[6, 2, 1]} />
+        <Lightformer form="rect" intensity={1.1} color="#e5edf5" position={[1.5, 3.5, 6]} scale={[4, 2, 1]} />
+        <Lightformer form="rect" intensity={.85} color="#9bbcd3" position={[4, 1, -3]} scale={[1.2, 4, 1]} />
+        <Lightformer form="rect" intensity={.45} color="#e8a045" position={[-4, 0, -3]} scale={[1.4, 3, 1]} />
       </Environment>
       <group ref={farStars}>
         <Stars radius={34} depth={36} count={480} factor={2.1} saturation={0.18} fade speed={0.04} />
@@ -1477,7 +1482,7 @@ function BackgroundScene({
       <HyperspaceStreaks ready={loaded} warp={warp} />
       <FlightShip ready={loaded} progress={progress} warp={warp} onStationQualityChange={onStationQualityChange} />
       {bloomEnabled && (
-        <EffectComposer>
+        <EffectComposer multisampling={2}>
           <Bloom luminanceThreshold={1} luminanceSmoothing={0.08} intensity={0.8} mipmapBlur />
         </EffectComposer>
       )}
