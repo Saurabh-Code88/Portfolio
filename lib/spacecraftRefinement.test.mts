@@ -100,10 +100,17 @@ test("every chapter curve, especially Projects to Research, keeps the dorsal hul
     new Box3(new Vector3(-0.48, -0.265, -1), new Vector3(0.48, 0.265, 1)),
   ).pose;
   const path = createCinematicFlight(1.6, 48, home),
-    pose = createCinematicPose();
+    pose = createCinematicPose(),
+    previousPose = createCinematicPose();
   for (const segment of path.segments)
     for (let i = 0; i <= 500; i++) {
       sampleCinematicSegment(segment, i / 500, pose);
+      if (i)
+        assert.ok(
+          pose.quaternion.angleTo(previousPose.quaternion) < 0.045,
+          "angular travel must remain bounded through turns",
+        );
+      previousPose.quaternion.copy(pose.quaternion);
       assert.ok(
         new Vector3(0, 1, 0).applyQuaternion(pose.quaternion).y > 0.5,
         "dorsal axis must never invert",

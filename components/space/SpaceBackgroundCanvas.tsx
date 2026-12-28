@@ -317,7 +317,7 @@ function FlightShip({
   const bezierEnd = useMemo(() => new Vector2(), []);
   const flightOrientation = useMemo(() => new Quaternion(), []);
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬ Hero dwell state: when scroll is near top, park in the hero's right half Ã¢â€â‚¬Ã¢â€â‚¬
+  // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Hero dwell state: when scroll is near top, park in the hero's right half ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
   const heroQuat = useMemo(() => new Quaternion(), []);
   const dockQuat = useMemo(() => new Quaternion().setFromEuler(new Euler(-Math.PI / 2, 0, 0)), []);
   const idleSpinRotation = useMemo(() => new Quaternion(), []);
@@ -776,7 +776,7 @@ function FlightShip({
     const p = displayedProgress.current;
     const activeFlight = phase === "idle" ? null : flight;
     // The sole spacecraft rests in the previous station artwork column.
-    const heroDwellEnd = stops.current[1] ?? 0.1; // end of hero Ã¢â€ â€™ start of toolkit
+    const heroDwellEnd = stops.current[1] ?? 0.1; // end of hero ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ start of toolkit
     const heroBlend = MathUtils.clamp(p / Math.max(0.001, heroDwellEnd * 0.5), 0, 1);
 
     const shipPreset = state.size.width >= HERO_SHIP_BREAKPOINT_OVERRIDES.desktop.minWidth
@@ -940,7 +940,7 @@ function FlightShip({
           stagingIdle.current=createShipIdle();cancelReturn();
           document.querySelector<HTMLElement>(".chapter-introduction h1")?.focus({preventScroll:true});
         }
-        if (manualCamera instanceof PerspectiveCamera) { const cruise = phase === "hyperspace" ? smoothstep(Math.min(1,elapsed/RETURN_TIMING.hyperspace)) : phase === "preparing" ? 1 : phase === "approach" ? 1-smoothstep(Math.min(1,elapsed/(RETURN_TIMING.approach*.8))) : 0; manualCamera.fov = STATION_HERO_CAMERA_FOV + 8*cruise; manualCamera.updateProjectionMatrix(); }
+        if (manualCamera instanceof PerspectiveCamera) { const cruise = phase === "hyperspace" ? smoothstep(Math.min(1,elapsed/RETURN_TIMING.hyperspace)) : phase === "preparing" ? 1 : phase === "approach" ? 1-smoothstep(Math.min(1,elapsed/RETURN_TIMING.approach)) : 0; manualCamera.fov = STATION_HERO_CAMERA_FOV + 6*cruise; manualCamera.position.z = 8 + .5*cruise; manualCamera.lookAt(0,0,0); manualCamera.updateProjectionMatrix(); }
         enginePower.current=MathUtils.damp(enginePower.current,look.engine,6,delta);
       }
       if(document.body.hasAttribute("data-return-poster")) {
@@ -1073,7 +1073,7 @@ function FlightShip({
     };
 
     if (activeFlight?.sectionId === "hero" || (heroBlend < 1 && !activeFlight)) {
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Hero parking position with idle bob Ã¢â€â‚¬Ã¢â€â‚¬
+      // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Hero parking position with idle bob ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
       const bobY = Math.sin(state.clock.elapsedTime * HERO_BOB_SPEED) * HERO_BOB_AMPLITUDE;
       dockedPosition.copy(heroDockPosition);
       dockedPosition.y += bobY * 0.35;
@@ -1174,7 +1174,7 @@ function FlightShip({
       return;
     }
 
-    // Ã¢â€â‚¬Ã¢â€â‚¬ Section orbit flight or fixed viewport parking Ã¢â€â‚¬Ã¢â€â‚¬
+    // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Section orbit flight or fixed viewport parking ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
     const sample = sampleFlight(p, stops.current);
     const camera = state.camera;
     const perspectiveCamera = camera instanceof PerspectiveCamera ? camera : null;

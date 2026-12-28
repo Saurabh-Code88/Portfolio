@@ -48,7 +48,7 @@ export const expeditionCopy = {
   direct: "Read portfolio without animation",
   returning: "Returning home",
   preparing: "Preparing the Home environment",
-  arriving: "Approaching the station",
+  arriving: "Arriving home",
   eyebrow: "Software Engineer | AI & Backend Systems",
   role: "Engineering intelligent experiences.",
   description:

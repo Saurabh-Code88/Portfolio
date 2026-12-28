@@ -2717,6 +2717,7 @@ body:has(.hero-page):not(.space-canvas-active) {
     .chapter-introduction :is(.command-education, .command-availability) { font-size: 14.4px; line-height: 1.5; margin: 0 0 10px; }
     .chapter-introduction:not([style*="opacity: 1;"]) .command-glass::before, .chapter-introduction:not([style*="opacity: 1;"]) .command-map { backdrop-filter: none; -webkit-backdrop-filter: none; }
     .command-instruments { display: flex; flex-direction: column; align-items: center; align-self: center; opacity: .35; color: #ffd494; font: 8.8px var(--font-code), monospace; transform: scale(.85); }
+    .command-instruments > span { transform: translateY(clamp(96px, 14vh, 128px)); }
     .command-instruments svg { width: 100%; height: auto; stroke: #e8a045; stroke-width: .65; }
     .command-map { grid-column: 1 / -1; align-self: end; display: flex; align-items: center; gap: 14px; padding: 6px 16px; border-radius: 8px; border-top-color: rgb(232 160 69 / 40%); }
     .command-map .command-label { font-size: 10.4px; margin: 0; white-space: nowrap; }

@@ -51,7 +51,7 @@ void main() {
   vec3 yellow = mix(vec3(1.0, .55, .055), vec3(1.0, .94, .69), uCore);
   vec3 color = mix(yellow, vec3(1.0, .075, .008), smoothstep(.12, 1.0, t));
   color *= mix(.9, 1.8, uCore) * (.65 + .45 * uPower + .65 * uBoost);
-  gl_FragColor = vec4(color, density * ripple * fade * mix(.22, .46, uCore));
+  gl_FragColor = vec4(color, density * ripple * fade * (.85 + .15 * sin(t * 63.0 - uTime * 15.0 + vSeed)) * mix(.19, .40, uCore));
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
@@ -73,7 +73,7 @@ export function Propulsion({
   const lights = useRef<(PointLight | null)[]>([]);
   const cleanupTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const resources = useMemo(() => {
-    const geometry = new CylinderGeometry(0.018, 1, 1, 24, 16, true);
+    const geometry = new CylinderGeometry(0.018, 1, 1, 32, 16, true);
     geometry.setAttribute(
       "engineSeed",
       new InstancedBufferAttribute(

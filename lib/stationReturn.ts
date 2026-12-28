@@ -19,7 +19,7 @@ export const RETURN_LOOK = {
   spinSpeed: 0,
   enginePeak: 1.3,
   stationRise: 0,
-  settleAt: 0.8,
+  settleAt: 1,
 };
 export const CHASE_ROTATION = new Quaternion().setFromAxisAngle(
   new Vector3(0, 1, 0),

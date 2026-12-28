@@ -102,6 +102,18 @@ export function createCinematicSegment(
       rotations[i].copy(previous[i]).slerp(midpoint, 0.5);
     }
   }
+  // Symmetric projection bounds angular travel while preserving exact endpoints.
+  // No extra clock or frame-rate-dependent rotation owner is introduced.
+  for (let pass = 0; pass < 32; pass++) {
+    for (let i = 1; i < 128; i++) {
+      const angle = rotations[i - 1].angleTo(rotations[i]);
+      if (angle > 0.16) rotations[i].slerp(rotations[i - 1], 1 - 0.16 / angle);
+    }
+    for (let i = 127; i > 0; i--) {
+      const angle = rotations[i + 1].angleTo(rotations[i]);
+      if (angle > 0.16) rotations[i].slerp(rotations[i + 1], 1 - 0.16 / angle);
+    }
+  }
   return { curve, rotations, fromScale: from.scale, toScale: to.scale };
 }
 export type CinematicSegment = ReturnType<typeof createCinematicSegment>;
