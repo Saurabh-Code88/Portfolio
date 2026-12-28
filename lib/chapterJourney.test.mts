@@ -10,6 +10,8 @@ import {
   canStartStationReturn,
   createStationReturn,
   returnDeparture,
+  sampleReturnCruise,
+  CHASE_ROTATION,
   sampleReturnDeparture,
   stationApproach,
   sampleStationApproach,
@@ -18,9 +20,7 @@ import {
   stationReturnStatus,
   RETURN_TIMING,
 } from "./stationReturn.ts";
-import {
-  createCinematicPose,
-} from "./cinematicFlight.ts";
+import { createCinematicPose } from "./cinematicFlight.ts";
 import { createShipIdle, applyShipIdle, restingPose } from "./shipStaging.ts";
 import { createHomeComposition } from "./homeComposition.ts";
 test("chapter neighbors preserve real section order and supported technologies", () => {
@@ -53,12 +53,21 @@ test("return phases conceal reset, wait for readiness and use a bounded timeout"
   s.phase = "departing";
   const cut = RETURN_TIMING.departure + RETURN_TIMING.hyperspace;
   const arrival = cut + RETURN_TIMING.minimumPrepare;
-  assert.equal(advanceStationReturn(s, RETURN_TIMING.departure - 1, false), "departing");
-  assert.equal(advanceStationReturn(s, RETURN_TIMING.departure, false), "hyperspace");
+  assert.equal(
+    advanceStationReturn(s, RETURN_TIMING.departure - 1, false),
+    "departing",
+  );
+  assert.equal(
+    advanceStationReturn(s, RETURN_TIMING.departure, false),
+    "hyperspace",
+  );
   assert.equal(advanceStationReturn(s, cut, false), "preparing");
   assert.equal(advanceStationReturn(s, arrival - 1, true), "preparing");
   assert.equal(advanceStationReturn(s, arrival, true), "approach");
-  assert.equal(advanceStationReturn(s, arrival + RETURN_TIMING.approach, true), "idle");
+  assert.equal(
+    advanceStationReturn(s, arrival + RETURN_TIMING.approach, true),
+    "idle",
+  );
   s.phase = "preparing";
   s.started = 0;
   assert.equal(
@@ -106,22 +115,26 @@ test("recall centers and enlarges the ship, then arrives vertically at the uncha
   assert.ok(out.quaternion.angleTo(from.quaternion) < 1e-6);
   assert.ok(out.position.equals(from.position));
   const departureEnd = sampleReturnDeparture(recall, 1, createCinematicPose());
-  assert.equal(departureEnd.scale, Math.max(from.scale, home.scale) * RETURN_LOOK.enlargement);
+  assert.equal(
+    departureEnd.scale,
+    Math.max(from.scale, home.scale) * RETURN_LOOK.enlargement,
+  );
   assert.equal(departureEnd.position.x, 0);
   assert.equal(departureEnd.position.y, 0);
   assert.equal(departureEnd.position.z, home.position.z);
   assert.ok(departureEnd.scale > from.scale && departureEnd.scale > home.scale);
-  assert.ok(departureEnd.quaternion.angleTo(home.quaternion) < 1e-6);
+  assert.ok(departureEnd.quaternion.angleTo(CHASE_ROTATION) < 1e-6);
   const joinedPath = stationApproach(home, departureEnd);
   sampleStationApproach(joinedPath, 0, out);
   assert.ok(out.position.distanceTo(departureEnd.position) < 1e-9);
   assert.ok(out.quaternion.angleTo(departureEnd.quaternion) < 1e-6);
   assert.equal(out.scale, departureEnd.scale);
-  for (const t of [0, .25, .5, .8, 1]) {
+  for (const t of [0, 0.25, 0.5, 0.8, 1]) {
     sampleStationApproach(joinedPath, t, out);
     assert.equal(out.position.x, home.position.x);
     assert.ok(Math.abs(out.position.z - home.position.z) < 1e-9);
-    assert.ok(out.quaternion.angleTo(home.quaternion) < 1e-6);
+    if (t >= RETURN_LOOK.settleAt)
+      assert.ok(out.quaternion.angleTo(home.quaternion) < 1e-6);
     if (t >= RETURN_LOOK.settleAt) {
       assert.ok(out.position.distanceTo(home.position) < 1e-9);
       assert.equal(out.scale, home.scale);
@@ -130,7 +143,12 @@ test("recall centers and enlarges the ship, then arrives vertically at the uncha
 });
 
 test("Contact recall starts at the staged pose and joins the unchanged Home approach", () => {
-  for (const [width, height] of [[1024,800], [1280,800], [1440,900], [1920,1080]]) {
+  for (const [width, height] of [
+    [1024, 800],
+    [1280, 800],
+    [1440, 900],
+    [1920, 1080],
+  ]) {
     const from = restingPose(5, width / height, 48);
     const home = createHomeComposition(width, height).ship;
     const path = returnDeparture(from, home);
@@ -151,53 +169,55 @@ test("Contact recall starts at the staged pose and joins the unchanged Home appr
   }
 });
 
-test("rush rotation stays longitudinal and brakes to whole turns with all effects settled", () => {
-  const home = createHomeComposition(1280, 800).ship;
-  const nose = new Vector3(0, 0, 1).applyQuaternion(home.quaternion);
-  assert.equal(stationReturnAppearance("departing", RETURN_TIMING.departure).spin, stationReturnAppearance("hyperspace", 0).spin);
-  assert.equal(stationReturnAppearance("hyperspace", RETURN_TIMING.hyperspace).spin, stationReturnAppearance("approach", 0).spin);
-  assert.equal(stationReturnAppearance("preparing", 0).veil, 1);
-  assert.equal(stationReturnAppearance("preparing", 0).stars, 0);
-  let previousSpin = -Infinity, previousRise = Infinity;
-  let previousSpeed = RETURN_LOOK.spinSpeed;
+test("rear-facing hyperspace is stable, moves away, and joins arrival without a pose swap", () => {
+  const home = createHomeComposition(1280, 800).ship,
+    departure = returnDeparture(restingPose(5, 1.6, 48), home);
+  let previousZ = Infinity;
   for (let i = 0; i <= 100; i++) {
-    const look = stationReturnAppearance("approach", RETURN_TIMING.approach * i / 100);
-    assert.ok(look.spin >= previousSpin - 1e-9);
-    assert.ok(look.stationRise <= previousRise);
-    assert.ok(look.engine >= .55 && look.engine <= 1.3);
-    if (i > 0) {
-      const speed = (look.spin - previousSpin) / (RETURN_TIMING.approach / 100000);
-      assert.ok(speed >= -1e-9 && speed <= previousSpeed + 1e-9, "arrival must only decelerate");
-      assert.ok(speed <= 7 + 1e-9, "no corrective speed-up above the new peak");
-      previousSpeed = speed;
-    }
-    const rotation = home.quaternion.clone().multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), look.spin));
-    assert.ok(new Vector3(0, 0, 1).applyQuaternion(rotation).distanceTo(nose) < 1e-6);
-    previousSpin = look.spin; previousRise = look.stationRise;
+    const pose = sampleReturnCruise(departure, i / 100, createCinematicPose());
+    assert.ok(pose.quaternion.angleTo(CHASE_ROTATION) < 1e-6);
+    assert.ok(new Vector3(0, 1, 0).applyQuaternion(pose.quaternion).y > 0.99);
+    assert.ok(new Vector3(0, 0, 1).applyQuaternion(pose.quaternion).z < -0.99);
+    assert.ok(pose.position.z <= previousZ);
+    previousZ = pose.position.z;
+    for (const phase of [
+      "departing",
+      "hyperspace",
+      "preparing",
+      "approach",
+    ] as const)
+      assert.equal(stationReturnAppearance(phase, i * 30).spin, 0);
   }
-  const settled = stationReturnAppearance("approach", RETURN_TIMING.approach);
-  assert.equal(stationReturnAppearance("hyperspace", 0).engine, 1.3);
-  assert.equal(stationReturnAppearance("approach", RETURN_TIMING.approach * RETURN_LOOK.settleAt).spin, settled.spin);
-  assert.ok(Math.abs(settled.spin / (2 * Math.PI) - Math.round(settled.spin / (2 * Math.PI))) < 1e-9);
-  assert.equal(settled.stationRise, 0);
-  assert.equal(settled.engine, .55);
-  assert.equal(settled.light, 0);
-  assert.equal(settled.stars, 0);
-  assert.equal(settled.veil, 0);
+  const end = sampleReturnCruise(departure, 1, createCinematicPose()),
+    arrival = stationApproach(home, end);
+  const join = sampleStationApproach(arrival, 0, createCinematicPose());
+  assert.ok(join.position.distanceTo(end.position) < 1e-9);
+  assert.ok(join.quaternion.angleTo(end.quaternion) < 1e-6);
+  assert.equal(join.scale, end.scale);
+  const dock = sampleStationApproach(arrival, 1, createCinematicPose());
+  assert.ok(dock.position.distanceTo(home.position) < 1e-9);
+  assert.ok(dock.quaternion.angleTo(home.quaternion) < 1e-6);
+  assert.equal(dock.scale, home.scale);
+  assert.ok(stationReturnAppearance("preparing", 0).veil < 0.5);
 });
+
 test("Home levitation and attitude stay bounded without continuous idle rotation", () => {
-  const state = createShipIdle(), home = createHomeComposition(1280, 800).ship;
-  const out = createCinematicPose(), q = new Quaternion(), previous = home.quaternion.clone();
+  const state = createShipIdle(),
+    home = createHomeComposition(1280, 800).ship;
+  const out = createCinematicPose(),
+    q = new Quaternion(),
+    previous = home.quaternion.clone();
   let maxHeight = 0;
   for (let i = 0; i < 44 * 60; i++) {
-    out.position.copy(home.position); out.quaternion.copy(home.quaternion);
+    out.position.copy(home.position);
+    out.quaternion.copy(home.quaternion);
     applyShipIdle(state, 0, 1 / 60, out, q);
     maxHeight = Math.max(maxHeight, Math.abs(out.position.y - home.position.y));
-    assert.ok(Math.abs(out.position.y - home.position.y) <= .055 + 1e-9);
-    assert.ok(out.quaternion.angleTo(home.quaternion) < .025);
-    assert.ok(out.quaternion.angleTo(previous) < .002);
+    assert.ok(Math.abs(out.position.y - home.position.y) <= 0.055 + 1e-9);
+    assert.ok(out.quaternion.angleTo(home.quaternion) < 0.025);
+    assert.ok(out.quaternion.angleTo(previous) < 0.002);
     previous.copy(out.quaternion);
   }
-  assert.ok(maxHeight > .04);
-  assert.ok(Math.abs(state.angle) <= .009);
+  assert.ok(maxHeight > 0.04);
+  assert.ok(Math.abs(state.angle) <= 0.009);
 });

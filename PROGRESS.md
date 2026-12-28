@@ -1,16 +1,16 @@
 # Progress
-Task: Satin-metallic stealth hull, violet/gold illumination and smoother spacecraft-specific pacing; no redesign or deployment.
-Done: Authored geometry, albedo/normal/ORM/emissive textures and single persistent model retained unchanged; no new GPU textures, environment probes or dependencies.
-Materials: Runtime shared PBR roughness .68, metallic 1, graphite factor (.34,.36,.39), environment intensity 1.15; original roughness/metalness maps retain their surface variation.
-Palette: Selective linear-space shader recolours cyan illumination/albedo into amethyst #AC75F5; secondary emissive details champagne #FFD58A; reduced emissive gain .75. Five warm propulsion outlets unchanged.
-IBL: Existing non-background 128px environment retained; reflection cards violet/gold, with existing warm key/rim and orientation/view-dependent PBR reflections. Visible background untouched.
-Axes: Existing normalized rig verified +Z nose, +Y upper hull, -Y underside, -Z rear/nozzles; no corrective axis flip needed.
-Motion: Existing spline control points and endpoints retained; position/tangent use arc-length sampling; precomputed quaternion-neighbour smoothing distributes angular acceleration through tight bends; exact endpoint poses preserved.
-Pacing: Manual chapter coordinate damped at lambda 14 with 2 chapter-units/sec speed limit and .05s delta cap; direct navigation retains its controller/durations; home pose/scale/levitation unchanged.
-Files: [material](lib/spacecraftMaterial.ts), [shared preparation](lib/stealthModel.ts), [flight](lib/cinematicFlight.ts), [scene](components/space/SpaceBackgroundCanvas.tsx), [flight tests](lib/spacecraftRefinement.test.mts), [progress](PROGRESS.md).
-Tests: All 63 pass, retaining endpoint/continuity/rapid-retarget/return/asset checks; forward attitude tolerance allows up to ~26 degrees anticipation instead of demanding instantaneous tangent lock.
-Checks: Lint, typecheck, all 63 tests and production build pass. Browser: forward/reverse navigation, scroll stress, return/skip requests, same model identity, no console errors, 375px no overflow/canvas; captured violet hull review screenshot.
-Asset: Unchanged 329,982 triangles / 11,098,180 bytes, Meshopt, 4K albedo/normal and 2K ORM/emissive; estimated texture memory remains 213.3 MiB (not actual resident VRAM).
-Limits: No recording attached; no new Lighthouse measurement (previous home 26 vs required 90 remains unresolved); no long-duration real-device leak/cross-device profiling.
-Performance: Local headless Chrome 1280x800, 2-second RAF sample ~60.2 FPS; scene geometry/texture counts constant 12/26 across nine navigation stops. Not a cross-device or long-duration benchmark.
-Next: Review local commit; do not deploy. Tune roughness/emissive gain, angular neighbourhood smoothing and manual coordinate speed only after visual review.
+Task: Final warm titanium hull, upright fighter choreography and stable rear-facing hyperspace; preserve ONE persistent spacecraft and website identity. No deployment.
+Materials: Runtime roughness .46, metalness 1, envMapIntensity 1.65; authored geometry/normal/albedo/ORM textures and GLB unchanged. Selective amber #FFB833, burnt amber #E87819 and red-orange #C42B20 replace violet; warm five-nozzle origins retained; curved plasma profile, softer angular density/fade, reduced peak length/opacity avoid solid beams.
+Lighting: Reused non-background IBL cards (warm gold/red), stronger chapter-aware warm key; no new rendering passes, textures, probes or dependencies; visible backgrounds unchanged.
+Axes: Normalized +Z nose/-Z rear/+Y dorsal/-Y underside/+X lateral; immutable source rig remains separate from path heading, bank and resting orientation.
+Flight: Arc-length route retained; world-up heading frame and bounded ~37-degree pitch replace accumulated transport roll. Restrained bank and smoothed quaternion neighbourhood retain deliberate turning; smoothing buffers reused instead of allocating clones each pass.
+Return: Existing phase clocks/events retained; departure turns to yaw pi, cruise holds exact rear-facing attitude and recedes in depth with gradual 48-to-56 FOV, arrival alone rotates to the unchanged canonical hero. Spin removed; veil capped .28 to avoid blackout; all nozzle thrust/streaks follow existing phase clock.
+Continuity: Cruise endpoint is explicitly passed to arrival (position/quaternion/scale); skip, reset and return events remain compatible. Existing manual damping/speed limit retained.
+Composition: Toolkit faces slightly more forward and sits a little higher; Experience raised slightly; hero scale/levitation and Contact pose unchanged. Obsolete Home/Return labels updated without changing event names.
+Files: [materials](lib/spacecraftMaterial.ts), [flight](lib/cinematicFlight.ts), [return](lib/stationReturn.ts), [staging](lib/shipStaging.ts), [scene](components/space/SpaceBackgroundCanvas.tsx), [plasma](components/ship/Propulsion.tsx), [home label](content/home-command.ts), [return label](content/expedition.ts).
+Tests: [return](lib/chapterJourney.test.mts), [upright all-route regression](lib/spacecraftRefinement.test.mts), [progress](PROGRESS.md); all 64 tests pass, including dense Projects-to-Research dorsal/pitch checks, stable chase, exact return joins and endpoints.
+Checks: Lint/typecheck and production build pass. Final production rerun passes all forward/reverse chapter flights, upright/chase assertions, return/skip, mobile no-overflow/no-canvas fallback and single-root/mesh identity; no console errors.
+Asset: Unchanged 329,982 triangles / 11,098,180 bytes, Meshopt, 4K albedo/normal and 2K ORM/emissive; estimated texture residency remains 213.3 MiB (not measured total VRAM).
+Limits: No recording attached; previous homepage Lighthouse performance 26/90 remains unresolved and is not claimed improved; no prolonged real-device memory/GPU profiling.
+Performance: Final local Chrome / Intel UHD 620, 1280x800: journey median 58.1 FPS (p95 33.9ms); identical-light preview refined 59.9 FPS vs raw 30.2 FPS. Geometry/texture counts held 12/26; short samples, not cross-device guarantees.
+Next: Review this local commit; no push/deployment. Tune roughness/reflection gain, bounded cruise pitch and return camera depth/FOV only after visual review.

@@ -43,10 +43,10 @@ export const DESTINATION_STAGES = [
   },
   {
     id: "toolkit",
-    anchor: [0.5, 0.8],
+    anchor: [0.5, 0.78],
     depth: 8.8,
     scale: 2.2,
-    nose: [0.32, 0.14, 0.937],
+    nose: [0.24, 0.1, 0.965],
     levitation: 0.05,
     period: 6,
     axialPeriod: 0,
@@ -88,7 +88,7 @@ export const DESTINATION_STAGES = [
   },
   {
     id: "experience",
-    anchor: [0.5, 0.8],
+    anchor: [0.5, 0.78],
     depth: 7.8,
     scale: 2.0,
     nose: [-0.37, 0.14, 0.919],

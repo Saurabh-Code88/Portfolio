@@ -1,6 +1,6 @@
 "use client";
 import { DESTINATION_STAGES, applyShipIdle, createShipIdle, stageWorldPoint } from "@/lib/shipStaging";
-import { advanceStationReturn, cancelStationReturn, canStartStationReturn, createStationReturn, returnDeparture, sampleReturnDeparture, stationApproach, sampleStationApproach, stationReturnAppearance, stationReturnStatus, RETURN_TIMING } from "@/lib/stationReturn";
+import { advanceStationReturn, cancelStationReturn, canStartStationReturn, createStationReturn, returnDeparture, sampleReturnDeparture, sampleReturnCruise, stationApproach, sampleStationApproach, stationReturnAppearance, stationReturnStatus, RETURN_TIMING } from "@/lib/stationReturn";
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import { createShipArrival, updateShipArrival } from "@/lib/shipArrival";
@@ -317,7 +317,7 @@ function FlightShip({
   const bezierEnd = useMemo(() => new Vector2(), []);
   const flightOrientation = useMemo(() => new Quaternion(), []);
 
-  // â”€â”€ Hero dwell state: when scroll is near top, park in the hero's right half â”€â”€
+  // Ã¢â€â‚¬Ã¢â€â‚¬ Hero dwell state: when scroll is near top, park in the hero's right half Ã¢â€â‚¬Ã¢â€â‚¬
   const heroQuat = useMemo(() => new Quaternion(), []);
   const dockQuat = useMemo(() => new Quaternion().setFromEuler(new Euler(-Math.PI / 2, 0, 0)), []);
   const idleSpinRotation = useMemo(() => new Quaternion(), []);
@@ -776,7 +776,7 @@ function FlightShip({
     const p = displayedProgress.current;
     const activeFlight = phase === "idle" ? null : flight;
     // The sole spacecraft rests in the previous station artwork column.
-    const heroDwellEnd = stops.current[1] ?? 0.1; // end of hero â†’ start of toolkit
+    const heroDwellEnd = stops.current[1] ?? 0.1; // end of hero Ã¢â€ â€™ start of toolkit
     const heroBlend = MathUtils.clamp(p / Math.max(0.001, heroDwellEnd * 0.5), 0, 1);
 
     const shipPreset = state.size.width >= HERO_SHIP_BREAKPOINT_OVERRIDES.desktop.minWidth
@@ -920,7 +920,7 @@ function FlightShip({
         }
         if(returningState.phase==="approach" && previous!=="approach") {
           if(!ready) document.body.dataset.returnPoster="true";
-          sampleReturnDeparture(returnPaths.current.departure,1,cinematicPose);
+          sampleReturnCruise(returnPaths.current.departure,1,cinematicPose);
           returnPaths.current.approach=stationApproach(path.anchors[0],cinematicPose);
         }
         const phase=returningState.phase;
@@ -933,14 +933,14 @@ function FlightShip({
         if(document.body.dataset.stationReturn!==phase) document.body.dataset.stationReturn=phase;
         stationReturnStatus.publish(phase);
         if(phase==="departing") sampleReturnDeparture(returnPaths.current.departure,elapsed/RETURN_TIMING.departure,cinematicPose);
-        else if(phase==="hyperspace"||phase==="preparing") sampleReturnDeparture(returnPaths.current.departure,1,cinematicPose);
+        else if(phase==="hyperspace"||phase==="preparing") sampleReturnCruise(returnPaths.current.departure,phase==="preparing" ? 1 : elapsed/RETURN_TIMING.hyperspace,cinematicPose);
         else if(phase==="approach" && returnPaths.current.approach) sampleStationApproach(returnPaths.current.approach,elapsed/RETURN_TIMING.approach,cinematicPose);
         else {
           cinematicPose.position.copy(path.anchors[0].position);cinematicPose.quaternion.copy(path.anchors[0].quaternion);cinematicPose.scale=path.anchors[0].scale;
           stagingIdle.current=createShipIdle();cancelReturn();
           document.querySelector<HTMLElement>(".chapter-introduction h1")?.focus({preventScroll:true});
         }
-        cinematicPose.quaternion.multiply(idleRotation.setFromAxisAngle(localForward,look.spin)).normalize();
+        if (manualCamera instanceof PerspectiveCamera) { const cruise = phase === "hyperspace" ? smoothstep(Math.min(1,elapsed/RETURN_TIMING.hyperspace)) : phase === "preparing" ? 1 : phase === "approach" ? 1-smoothstep(Math.min(1,elapsed/(RETURN_TIMING.approach*.8))) : 0; manualCamera.fov = STATION_HERO_CAMERA_FOV + 8*cruise; manualCamera.updateProjectionMatrix(); }
         enginePower.current=MathUtils.damp(enginePower.current,look.engine,6,delta);
       }
       if(document.body.hasAttribute("data-return-poster")) {
@@ -1073,7 +1073,7 @@ function FlightShip({
     };
 
     if (activeFlight?.sectionId === "hero" || (heroBlend < 1 && !activeFlight)) {
-      // â”€â”€ Hero parking position with idle bob â”€â”€
+      // Ã¢â€â‚¬Ã¢â€â‚¬ Hero parking position with idle bob Ã¢â€â‚¬Ã¢â€â‚¬
       const bobY = Math.sin(state.clock.elapsedTime * HERO_BOB_SPEED) * HERO_BOB_AMPLITUDE;
       dockedPosition.copy(heroDockPosition);
       dockedPosition.y += bobY * 0.35;
@@ -1174,7 +1174,7 @@ function FlightShip({
       return;
     }
 
-    // â”€â”€ Section orbit flight or fixed viewport parking â”€â”€
+    // Ã¢â€â‚¬Ã¢â€â‚¬ Section orbit flight or fixed viewport parking Ã¢â€â‚¬Ã¢â€â‚¬
     const sample = sampleFlight(p, stops.current);
     const camera = state.camera;
     const perspectiveCamera = camera instanceof PerspectiveCamera ? camera : null;
@@ -1395,7 +1395,7 @@ function BackgroundScene({
   const stagingRim = useRef<DirectionalLight>(null);
   const originalPoint = useRef<PointLight>(null);
   const originalKeyColor = useMemo(()=>new Color("#f1d2ad"),[]);
-  const stagedKeyColor = useMemo(()=>new Color("#dfe7ef"),[]);
+  const stagedKeyColor = useMemo(()=>new Color("#ffe1b0"),[]);
   const [bloomEnabled, setBloomEnabled] = useState(false);
   const loaded = useRef(false);
   const warp = useRef(0);
@@ -1447,7 +1447,7 @@ function BackgroundScene({
     const returnLight=lightBlend*Number(document.documentElement.style.getPropertyValue("--return-light"));
     if (stagingKey.current) {
       stagingKey.current.position.set(-2+(5+3*departureLight)*lightBlend,3+(2+3*departureLight)*lightBlend,-4+16*lightBlend);
-      stagingKey.current.intensity=1.75+(.8-.25*departureLight)*lightBlend+.7*returnLight;
+      stagingKey.current.intensity=1.75+(.8+.25*departureLight+.45*Math.sin(Math.min(1,coordinate/5)*Math.PI))*lightBlend+.7*returnLight;
       stagingKey.current.color.lerpColors(originalKeyColor,stagedKeyColor,lightBlend);
     }
     if (stagingFill.current) stagingFill.current.intensity=.17+(.16+.1*departureLight)*lightBlend+.2*returnLight;
@@ -1471,12 +1471,12 @@ function BackgroundScene({
       <ambientLight ref={stagingFill} intensity={0.17} />
       <directionalLight ref={stagingKey} position={[-2, 3, -4]} intensity={1.75} color="#f1d2ad" />
       <pointLight ref={originalPoint} position={[3, 1.5, -4]} intensity={.55} color="#bad1e6" distance={14} />
-      <directionalLight ref={stagingRim} position={[4,6,-12]} visible={false} intensity={0} color="#d6b5ee" />
+      <directionalLight ref={stagingRim} position={[4,6,-12]} visible={false} intensity={0} color="#e5bda0" />
       <Environment resolution={128} background={false}>
         <Lightformer form="rect" intensity={1} color="#dde6ee" position={[0, 4, 2]} scale={[6, 2, 1]} />
         <Lightformer form="rect" intensity={1.1} color="#e5edf5" position={[1.5, 3.5, 6]} scale={[4, 2, 1]} />
-        <Lightformer form="rect" intensity={.85} color="#AC75F5" position={[4, 1, -3]} scale={[1.2, 4, 1]} />
-        <Lightformer form="rect" intensity={.45} color="#FFD58A" position={[-4, 0, -3]} scale={[1.4, 3, 1]} />
+        <Lightformer form="rect" intensity={.85} color="#C45A42" position={[4, 1, -3]} scale={[1.2, 4, 1]} />
+        <Lightformer form="rect" intensity={1.1} color="#FFD58A" position={[-4, 0, -3]} scale={[1.4, 3, 1]} />
       </Environment>
       <group ref={farStars}>
         <Stars radius={34} depth={36} count={480} factor={2.1} saturation={0.18} fade speed={0.04} />

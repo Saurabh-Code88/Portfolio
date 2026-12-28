@@ -28,8 +28,8 @@ void main() {
   float t = uv.y;
   vec3 p = position;
   float turbulence = sin(t * 32.0 - uTime * 9.0 + engineSeed) * sin(t * 13.0 + uTime * 3.0);
-  p.xz *= 1.0 + .065 * turbulence * t;
-  p.y = (p.y + .5) * (.7 + 9.0 * max(0.0, uPower - .15) + 15.0 * uBoost);
+  p.xz *= (1.0 + .10 * turbulence * t) * (1.0 + .28 * sin(3.141593 * t));
+  p.y = (p.y + .5) * (.7 + 7.0 * max(0.0, uPower - .15) + 9.0 * uBoost);
   vec4 mv = modelViewMatrix * instanceMatrix * vec4(p, 1.0);
   vViewNormal = normalize(normalMatrix * mat3(instanceMatrix) * normal);
   vViewDirection = -mv.xyz;
@@ -45,13 +45,13 @@ void main() {
   // Perspective interpolation can overshoot the tip UV by a few ulps.
   // A fractional power of a negative fade poisons bloom with NaNs from behind.
   float t = clamp(vAxial, 0.0, 1.0);
-  float density = pow(abs(dot(normalize(vViewNormal), normalize(vViewDirection))), .7);
+  float density = pow(abs(dot(normalize(vViewNormal), normalize(vViewDirection))), 1.8);
   float ripple = .88 + .12 * sin(t * 37.0 - uTime * 12.0 + vSeed);
-  float fade = smoothstep(0.0, .035, t) * pow(max(0.0, 1.0 - t), 1.4);
+  float fade = smoothstep(0.0, .035, t) * pow(max(0.0, 1.0 - t), 2.4);
   vec3 yellow = mix(vec3(1.0, .55, .055), vec3(1.0, .94, .69), uCore);
   vec3 color = mix(yellow, vec3(1.0, .075, .008), smoothstep(.12, 1.0, t));
-  color *= mix(1.2, 2.5, uCore) * (.7 + .6 * uPower + 1.1 * uBoost);
-  gl_FragColor = vec4(color, density * ripple * fade * mix(.38, .72, uCore));
+  color *= mix(.9, 1.8, uCore) * (.65 + .45 * uPower + .65 * uBoost);
+  gl_FragColor = vec4(color, density * ripple * fade * mix(.22, .46, uCore));
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;

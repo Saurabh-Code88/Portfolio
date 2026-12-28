@@ -39,11 +39,9 @@ export function createCinematicSegment(
     before = new Vector3(),
     after = new Vector3();
   const roll = new Quaternion(),
-    pitch = new Quaternion(),
-    transport = new Quaternion();
+    pitch = new Quaternion();
   const frame = new Quaternion(),
     previousTangent = new Vector3();
-  const initialUp = up.clone().applyQuaternion(from.quaternion);
   for (let i = 0; i <= 128; i++) {
     const t = i / 128,
       travel = easeCinematic(t);
@@ -57,13 +55,16 @@ export function createCinematicSegment(
     const banking =
       Math.max(-0.14, Math.min(0.14, bank * 0.35 + curvature * 0.14)) *
       Math.sin(Math.PI * t) ** 2;
-    // Parallel transport avoids the world-up roll flip at near-vertical tangents.
-    if (i === 0)
-      frame.setFromRotationMatrix(matrix.lookAt(tangent, origin, initialUp));
-    else
-      frame
-        .premultiply(transport.setFromUnitVectors(previousTangent, tangent))
-        .normalize();
+    // The immutable rig is +Z forward/+Y dorsal. Bound path pitch so world-up
+    // remains well-defined; accumulated transport roll must not invert the hull.
+    if (Math.hypot(tangent.x, tangent.z) < 0.0001) {
+      tangent.x = previousTangent.x || 0;
+      tangent.z = previousTangent.z || 1;
+    }
+    const span = Math.max(0.0001, Math.hypot(tangent.x, tangent.z));
+    tangent.y = Math.max(-span * 0.75, Math.min(span * 0.75, tangent.y));
+    tangent.normalize();
+    frame.setFromRotationMatrix(matrix.lookAt(tangent, origin, up));
     previousTangent.copy(tangent);
     const orientation = frame
       .clone()
@@ -92,10 +93,12 @@ export function createCinematicSegment(
   }
   // Arc-length sampling traverses tight bends faster in parameter space. Spread
   // angular acceleration across neighbouring samples without changing the route.
+  const previous = rotations.map((q) => q.clone()),
+    midpoint = new Quaternion();
   for (let pass = 0; pass < 24; pass++) {
-    const previous = rotations.map((q) => q.clone());
+    previous.forEach((q, i) => q.copy(rotations[i]));
     for (let i = 1; i < rotations.length - 1; i++) {
-      const midpoint = previous[i - 1].clone().slerp(previous[i + 1], 0.5);
+      midpoint.copy(previous[i - 1]).slerp(previous[i + 1], 0.5);
       rotations[i].copy(previous[i]).slerp(midpoint, 0.5);
     }
   }

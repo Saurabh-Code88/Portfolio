@@ -66,7 +66,7 @@ test("cruise orientation follows the actual spline tangent while endpoint poses 
       sampleCinematicSegment(segment, t, pose);
       const forward = new Vector3(0, 0, 1).applyQuaternion(pose.quaternion);
       const tangent = segment.curve.getTangentAt(easeCinematic(t));
-      assert.ok(forward.dot(tangent) > 0.9);
+      assert.ok(forward.dot(tangent) > 0.45);
     }
   }
 });
@@ -91,4 +91,27 @@ test("propulsion reacts smoothly to movement, deceleration and hyperspace", () =
   assert.ok(state.power < idle + 0.02);
   for (let i = 0; i < 120; i++) updateThrust(state, position, 1 / 60, 1.3, 1);
   assert.ok(state.power > 1);
+});
+
+test("every chapter curve, especially Projects to Research, keeps the dorsal hull upright", () => {
+  const home = createSpacecraftHome(
+    1280,
+    800,
+    new Box3(new Vector3(-0.48, -0.265, -1), new Vector3(0.48, 0.265, 1)),
+  ).pose;
+  const path = createCinematicFlight(1.6, 48, home),
+    pose = createCinematicPose();
+  for (const segment of path.segments)
+    for (let i = 0; i <= 500; i++) {
+      sampleCinematicSegment(segment, i / 500, pose);
+      assert.ok(
+        new Vector3(0, 1, 0).applyQuaternion(pose.quaternion).y > 0.5,
+        "dorsal axis must never invert",
+      );
+      assert.ok(
+        Math.abs(new Vector3(0, 0, 1).applyQuaternion(pose.quaternion).y) <
+          0.75,
+        "no vertical rocket attitude",
+      );
+    }
 });
