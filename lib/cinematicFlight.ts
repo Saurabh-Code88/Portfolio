@@ -47,9 +47,9 @@ export function createCinematicSegment(
   for (let i = 0; i <= 128; i++) {
     const t = i / 128,
       travel = easeCinematic(t);
-    curve.getTangent(travel, tangent);
-    curve.getTangent(Math.max(0, travel - 0.008), before);
-    curve.getTangent(Math.min(1, travel + 0.025), after);
+    curve.getTangentAt(travel, tangent);
+    curve.getTangentAt(Math.max(0, travel - 0.008), before);
+    curve.getTangentAt(Math.min(1, travel + 0.025), after);
     const curvature = Math.max(
       -1,
       Math.min(1, before.cross(after).dot(up) * 3),
@@ -90,6 +90,15 @@ export function createCinematicSegment(
     }
     rotations.push(orientation);
   }
+  // Arc-length sampling traverses tight bends faster in parameter space. Spread
+  // angular acceleration across neighbouring samples without changing the route.
+  for (let pass = 0; pass < 24; pass++) {
+    const previous = rotations.map((q) => q.clone());
+    for (let i = 1; i < rotations.length - 1; i++) {
+      const midpoint = previous[i - 1].clone().slerp(previous[i + 1], 0.5);
+      rotations[i].copy(previous[i]).slerp(midpoint, 0.5);
+    }
+  }
   return { curve, rotations, fromScale: from.scale, toScale: to.scale };
 }
 export type CinematicSegment = ReturnType<typeof createCinematicSegment>;
@@ -101,7 +110,9 @@ export function sampleCinematicSegment(
   const t = clamp01(local),
     sample = t * 128,
     index = Math.min(127, Math.floor(sample));
-  segment.curve.getPoint(easeCinematic(t), out.position);
+  if (t < 1e-6) out.position.copy(segment.curve.v0);
+  else if (t > 1 - 1e-6) out.position.copy(segment.curve.v3);
+  else segment.curve.getPointAt(easeCinematic(t), out.position);
   out.quaternion.slerpQuaternions(
     segment.rotations[index],
     segment.rotations[index + 1],

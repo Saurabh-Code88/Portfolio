@@ -217,6 +217,7 @@ function FlightShip({
   const rollStart = useRef<number | null>(null);
   const lastRoll = useRef(0);
   const displayedProgress = useRef(0);
+  const smoothedCoordinate = useRef<number | null>(null);
   const progressInitialized = useRef(false);
   const navFlight = useRef<OrbitFlight | null>(null);
   const scrollFrame = useRef<number | null>(null);
@@ -316,7 +317,7 @@ function FlightShip({
   const bezierEnd = useMemo(() => new Vector2(), []);
   const flightOrientation = useMemo(() => new Quaternion(), []);
 
-  // ── Hero dwell state: when scroll is near top, park in the hero's right half ──
+  // â”€â”€ Hero dwell state: when scroll is near top, park in the hero's right half â”€â”€
   const heroQuat = useMemo(() => new Quaternion(), []);
   const dockQuat = useMemo(() => new Quaternion().setFromEuler(new Euler(-Math.PI / 2, 0, 0)), []);
   const idleSpinRotation = useMemo(() => new Quaternion(), []);
@@ -775,7 +776,7 @@ function FlightShip({
     const p = displayedProgress.current;
     const activeFlight = phase === "idle" ? null : flight;
     // The sole spacecraft rests in the previous station artwork column.
-    const heroDwellEnd = stops.current[1] ?? 0.1; // end of hero → start of toolkit
+    const heroDwellEnd = stops.current[1] ?? 0.1; // end of hero â†’ start of toolkit
     const heroBlend = MathUtils.clamp(p / Math.max(0.001, heroDwellEnd * 0.5), 0, 1);
 
     const shipPreset = state.size.width >= HERO_SHIP_BREAKPOINT_OVERRIDES.desktop.minWidth
@@ -827,10 +828,14 @@ function FlightShip({
         cinematicNavigation.current = null;
       }
       const path = cinematicPath.current.path;
-      const coordinate = cinematicCoordinate(
+      const targetCoordinate = cinematicCoordinate(
         journeyPosition.x,
         journeyPosition.panels,
       );
+      const previousCoordinate = smoothedCoordinate.current;
+      const step = Math.min(delta, .05);
+      smoothedCoordinate.current = previousCoordinate === null || navFlight.current ? targetCoordinate : previousCoordinate + MathUtils.clamp(MathUtils.damp(previousCoordinate, targetCoordinate, 14, step) - previousCoordinate, -2 * step, 2 * step);
+      const coordinate = Math.abs(smoothedCoordinate.current - targetCoordinate) < .0001 ? targetCoordinate : smoothedCoordinate.current;
       sampleCinematicFlight(path, coordinate, cinematicPose);
       const stopIndex = Math.round(coordinate);
       const resting=updateShipArrival(arrival.current,journeyPosition.x,journeyPosition.panels.map(panel=>panel.offset),journeyPosition.width,now/1000,delta,Boolean(navFlight.current));
@@ -1068,7 +1073,7 @@ function FlightShip({
     };
 
     if (activeFlight?.sectionId === "hero" || (heroBlend < 1 && !activeFlight)) {
-      // ── Hero parking position with idle bob ──
+      // â”€â”€ Hero parking position with idle bob â”€â”€
       const bobY = Math.sin(state.clock.elapsedTime * HERO_BOB_SPEED) * HERO_BOB_AMPLITUDE;
       dockedPosition.copy(heroDockPosition);
       dockedPosition.y += bobY * 0.35;
@@ -1169,7 +1174,7 @@ function FlightShip({
       return;
     }
 
-    // ── Section orbit flight or fixed viewport parking ──
+    // â”€â”€ Section orbit flight or fixed viewport parking â”€â”€
     const sample = sampleFlight(p, stops.current);
     const camera = state.camera;
     const perspectiveCamera = camera instanceof PerspectiveCamera ? camera : null;
@@ -1466,12 +1471,12 @@ function BackgroundScene({
       <ambientLight ref={stagingFill} intensity={0.17} />
       <directionalLight ref={stagingKey} position={[-2, 3, -4]} intensity={1.75} color="#f1d2ad" />
       <pointLight ref={originalPoint} position={[3, 1.5, -4]} intensity={.55} color="#bad1e6" distance={14} />
-      <directionalLight ref={stagingRim} position={[4,6,-12]} visible={false} intensity={0} color="#b6d7ee" />
+      <directionalLight ref={stagingRim} position={[4,6,-12]} visible={false} intensity={0} color="#d6b5ee" />
       <Environment resolution={128} background={false}>
         <Lightformer form="rect" intensity={1} color="#dde6ee" position={[0, 4, 2]} scale={[6, 2, 1]} />
         <Lightformer form="rect" intensity={1.1} color="#e5edf5" position={[1.5, 3.5, 6]} scale={[4, 2, 1]} />
-        <Lightformer form="rect" intensity={.85} color="#9bbcd3" position={[4, 1, -3]} scale={[1.2, 4, 1]} />
-        <Lightformer form="rect" intensity={.45} color="#e8a045" position={[-4, 0, -3]} scale={[1.4, 3, 1]} />
+        <Lightformer form="rect" intensity={.85} color="#AC75F5" position={[4, 1, -3]} scale={[1.2, 4, 1]} />
+        <Lightformer form="rect" intensity={.45} color="#FFD58A" position={[-4, 0, -3]} scale={[1.4, 3, 1]} />
       </Environment>
       <group ref={farStars}>
         <Stars radius={34} depth={36} count={480} factor={2.1} saturation={0.18} fade speed={0.04} />

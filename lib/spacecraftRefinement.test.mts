@@ -65,8 +65,8 @@ test("cruise orientation follows the actual spline tangent while endpoint poses 
     for (const t of [0.25, 0.35, 0.5, 0.6]) {
       sampleCinematicSegment(segment, t, pose);
       const forward = new Vector3(0, 0, 1).applyQuaternion(pose.quaternion);
-      const tangent = segment.curve.getTangent(easeCinematic(t));
-      assert.ok(forward.dot(tangent) > 0.99);
+      const tangent = segment.curve.getTangentAt(easeCinematic(t));
+      assert.ok(forward.dot(tangent) > 0.9);
     }
   }
 });

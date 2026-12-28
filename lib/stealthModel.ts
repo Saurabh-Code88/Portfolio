@@ -1,5 +1,7 @@
 import { Box3, Group, Mesh, Object3D, Vector3 } from "three";
 
+import { MeshStandardMaterial } from "three";
+import { refineSpacecraftMaterial } from "./spacecraftMaterial.ts";
 const prepared = new WeakMap<Object3D, Group>();
 
 /** Clone transforms only. Loader-owned geometry, materials and WebP textures stay shared.
@@ -11,6 +13,21 @@ export function prepareStealthModel(source: Object3D) {
   const root = new Group();
   root.userData = { ...source.userData };
   const model = source.clone(true);
+  const materials = new Set<MeshStandardMaterial>();
+  model.traverse((object) => {
+    if (!(object instanceof Mesh)) return;
+    for (const material of Array.isArray(object.material)
+      ? object.material
+      : [object.material]) {
+      if (
+        material instanceof MeshStandardMaterial &&
+        !materials.has(material)
+      ) {
+        materials.add(material);
+        refineSpacecraftMaterial(material);
+      }
+    }
+  });
   const bounds = new Box3().setFromObject(model);
   const center = bounds.getCenter(new Vector3());
   const size = bounds.getSize(new Vector3());
@@ -27,23 +44,39 @@ export function prepareStealthModel(source: Object3D) {
  */
 export function stealthFramingPoints(model: Object3D) {
   const baked = model.userData.spacecraftFraming as number[][] | undefined;
-  if (baked?.length && baked.length <= 256 && baked.every(point => point.length === 3 && point.every(Number.isFinite))) {
-    return baked.map(point => new Vector3(...point as [number, number, number]));
+  if (
+    baked?.length &&
+    baked.length <= 256 &&
+    baked.every((point) => point.length === 3 && point.every(Number.isFinite))
+  ) {
+    return baked.map(
+      (point) => new Vector3(...(point as [number, number, number])),
+    );
   }
   model.updateWorldMatrix(true, true);
   const bounds = new Box3().setFromObject(model);
-  const depth = Math.max(.001, bounds.max.z - bounds.min.z);
+  const depth = Math.max(0.001, bounds.max.z - bounds.min.z);
   const slices = Array.from({ length: 32 }, () => new Box3());
   const point = new Vector3();
-  model.traverse(object => {
+  model.traverse((object) => {
     if (!(object instanceof Mesh)) return;
     const positions = object.geometry.attributes.position;
     for (let i = 0; i < positions.count; i++) {
       point.fromBufferAttribute(positions, i).applyMatrix4(object.matrixWorld);
-      const index = Math.min(31, Math.max(0, Math.floor((point.z - bounds.min.z) / depth * 32)));
+      const index = Math.min(
+        31,
+        Math.max(0, Math.floor(((point.z - bounds.min.z) / depth) * 32)),
+      );
       slices[index].expandByPoint(point);
     }
   });
-  return slices.filter(box => !box.isEmpty()).flatMap(box => [box.min.x, box.max.x].flatMap(x =>
-    [box.min.y, box.max.y].flatMap(y => [box.min.z, box.max.z].map(z => new Vector3(x, y, z)))));
+  return slices
+    .filter((box) => !box.isEmpty())
+    .flatMap((box) =>
+      [box.min.x, box.max.x].flatMap((x) =>
+        [box.min.y, box.max.y].flatMap((y) =>
+          [box.min.z, box.max.z].map((z) => new Vector3(x, y, z)),
+        ),
+      ),
+    );
 }

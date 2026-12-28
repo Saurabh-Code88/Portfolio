@@ -1,18 +1,16 @@
 # Progress
-Task: Refine the existing ONE persistent spacecraft; preserve navigation, trajectories, layout, content, HUD, backgrounds, accessibility, SEO and APIs/MCP. No deployment.
-Done: Front-facing 12.5-degree hero tilt, 1.3x projected target within the existing artwork column, bounded levitation/no continuous idle spin, composed responsive chapter poses and tangent-following quaternion transport with restrained banking.
-Done: Deep graphite PBR, soft warm key/cool rim reflections, separate cyan/red emissive mask, five raw-geometry-calibrated warm layered engine outlets with measured-motion thrust and hyperspace boost.
-Fixes: Exact return endpoints, vertical-tangent roll continuity, preview HTML portal ownership, and a bounded flame-tip fade preventing NaNs from corrupting rear-view bloom.
-Asset: Raw 1,499,924 triangles / 80,369,796 bytes -> 329,982 triangles / 11,098,180 bytes; Meshopt; original 4096px albedo/normal, 2048px ORM and selective emissive mask; raw source untouched.
-Decisions: No new dependencies or LOD/model swaps; immutable loader geometry/materials/textures shared; baked 32-slice hull framing; existing adaptive DPR retained; composer MSAA 2x. KTX2 evaluated but external KTX encoder unavailable; WebP retained.
-Files: [model renderer](components/ship/ShipModel.tsx), [propulsion](components/ship/Propulsion.tsx), [loader](components/ship/useStealthModel.ts), [preview](components/ship/ShipPreviewCanvas.tsx), [scene](components/space/SpaceBackgroundCanvas.tsx).
-Files: [model preparation](lib/stealthModel.ts), [home framing](lib/spacecraftHome.ts), [staging](lib/shipStaging.ts), [flight](lib/cinematicFlight.ts), [return](lib/stationReturn.ts), [look/nozzles](lib/spacecraftLook.ts), [thrust](lib/propulsion.ts).
-Files: [asset builder](scripts/build-spacecraft.mjs), [commands](package.json), [derived GLB](public/models/stealth-web.glb), [progress](PROGRESS.md).
-Tests: [asset](lib/spacecraftAsset.test.mts), [refinement](lib/spacecraftRefinement.test.mts), [sharing/framing](lib/stealthModel.test.mts), [home](lib/spacecraftHome.test.mts), [journey](lib/cinematicJourney.test.mts), [return](lib/chapterJourney.test.mts).
-Checks: Lint, typecheck, all 63 tests and production build pass. Lighthouse performance: home 26 (earlier recorded 44; required 90 unmet), projects 94, GhostApply 93; accessibility/best practices/SEO 100 and console-error assertions pass on all three routes. Home LCP 3.5s, TBT 1760ms; no performance-gate pass claimed.
-Browser: Final production run preserved identical sole root/mesh UUIDs through six chapters, all return phases, rapid retarget/skip, manual forward/reverse scroll and 1024px resize; no console errors. Rear-angle central-crop pixel checks passed (1793/2288 warm pixels); five aligned outlets visually verified.
-Accessibility: Actual 375px layout has no overflow and no canvas; reduced motion removes canvas while semantic content remains available.
-Performance: Final local headless Chrome / Intel UHD 620 / DPR 1: home and refined preview ~59.9 FPS vs raw ~30.2 FPS; model-ready 6.29s vs raw 21.02s / previous 3.85s. Single-run observations, not network-only timings or cross-device guarantees; geometry/texture counts stayed 12/26 across all six chapters.
-Memory: Estimated model texture RGBA8+mips 213.3 MiB vs raw 256 MiB / previous 64 MiB; geometry buffers 8.1 MiB vs raw 44.7 MiB. These are estimates, not total resident GPU memory.
-Limits: No supplied recording to inspect; no prolonged real-device leak test, cross-device FPS guarantee or exact GPU-memory measurement; texture residency is the deliberate fidelity trade-off.
-Next: Review this local commit before any deployment; resolve the homepage Lighthouse performance gate, ideally with KTX2 encoder availability and dedicated startup profiling. No push/deployment; tune hero/chapter constants, nozzle calibration or asset quality only if review requires it.
+Task: Satin-metallic stealth hull, violet/gold illumination and smoother spacecraft-specific pacing; no redesign or deployment.
+Done: Authored geometry, albedo/normal/ORM/emissive textures and single persistent model retained unchanged; no new GPU textures, environment probes or dependencies.
+Materials: Runtime shared PBR roughness .68, metallic 1, graphite factor (.34,.36,.39), environment intensity 1.15; original roughness/metalness maps retain their surface variation.
+Palette: Selective linear-space shader recolours cyan illumination/albedo into amethyst #AC75F5; secondary emissive details champagne #FFD58A; reduced emissive gain .75. Five warm propulsion outlets unchanged.
+IBL: Existing non-background 128px environment retained; reflection cards violet/gold, with existing warm key/rim and orientation/view-dependent PBR reflections. Visible background untouched.
+Axes: Existing normalized rig verified +Z nose, +Y upper hull, -Y underside, -Z rear/nozzles; no corrective axis flip needed.
+Motion: Existing spline control points and endpoints retained; position/tangent use arc-length sampling; precomputed quaternion-neighbour smoothing distributes angular acceleration through tight bends; exact endpoint poses preserved.
+Pacing: Manual chapter coordinate damped at lambda 14 with 2 chapter-units/sec speed limit and .05s delta cap; direct navigation retains its controller/durations; home pose/scale/levitation unchanged.
+Files: [material](lib/spacecraftMaterial.ts), [shared preparation](lib/stealthModel.ts), [flight](lib/cinematicFlight.ts), [scene](components/space/SpaceBackgroundCanvas.tsx), [flight tests](lib/spacecraftRefinement.test.mts), [progress](PROGRESS.md).
+Tests: All 63 pass, retaining endpoint/continuity/rapid-retarget/return/asset checks; forward attitude tolerance allows up to ~26 degrees anticipation instead of demanding instantaneous tangent lock.
+Checks: Lint, typecheck, all 63 tests and production build pass. Browser: forward/reverse navigation, scroll stress, return/skip requests, same model identity, no console errors, 375px no overflow/canvas; captured violet hull review screenshot.
+Asset: Unchanged 329,982 triangles / 11,098,180 bytes, Meshopt, 4K albedo/normal and 2K ORM/emissive; estimated texture memory remains 213.3 MiB (not actual resident VRAM).
+Limits: No recording attached; no new Lighthouse measurement (previous home 26 vs required 90 remains unresolved); no long-duration real-device leak/cross-device profiling.
+Performance: Local headless Chrome 1280x800, 2-second RAF sample ~60.2 FPS; scene geometry/texture counts constant 12/26 across nine navigation stops. Not a cross-device or long-duration benchmark.
+Next: Review local commit; do not deploy. Tune roughness/emissive gain, angular neighbourhood smoothing and manual coordinate speed only after visual review.
