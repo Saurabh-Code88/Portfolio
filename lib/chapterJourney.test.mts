@@ -106,7 +106,7 @@ test("recall centers and enlarges the ship, then arrives vertically at the uncha
   assert.ok(out.quaternion.angleTo(from.quaternion) < 1e-6);
   assert.ok(out.position.equals(from.position));
   const departureEnd = sampleReturnDeparture(recall, 1, createCinematicPose());
-  assert.equal(departureEnd.scale, Math.max(from.scale, home.scale / .8) * RETURN_LOOK.enlargement);
+  assert.equal(departureEnd.scale, Math.max(from.scale, home.scale) * RETURN_LOOK.enlargement);
   assert.equal(departureEnd.position.x, 0);
   assert.equal(departureEnd.position.y, 0);
   assert.equal(departureEnd.position.z, home.position.z);
@@ -185,23 +185,19 @@ test("rush rotation stays longitudinal and brakes to whole turns with all effect
   assert.equal(settled.stars, 0);
   assert.equal(settled.veil, 0);
 });
-test("Home holds its docking position and full orientation without idle levitation or rotation", () => {
+test("Home holds its position while inheriting the former station's restrained yaw", () => {
   const state = createShipIdle(),
     home = createHomeComposition(1280, 800).ship,
     out = createCinematicPose(),
-    q = new Quaternion();
+    q = new Quaternion(),
+    previous = home.quaternion.clone();
   for (let i = 0; i < 44 * 60; i++) {
     out.position.copy(home.position);
     out.quaternion.copy(home.quaternion);
     applyShipIdle(state, 0, 1 / 60, out, q);
     assert.ok(out.position.equals(home.position));
-    assert.ok(out.quaternion.angleTo(home.quaternion) < 1e-6);
-    assert.ok(
-      new Vector3(0, 0, 1)
-        .applyQuaternion(out.quaternion)
-        .distanceTo(new Vector3(0, 0, 1).applyQuaternion(home.quaternion)) <
-        1e-6,
-    );
+    assert.ok(out.quaternion.angleTo(previous) < .002);
+    previous.copy(out.quaternion);
   }
-  assert.equal(state.angle, 0);
+  assert.ok(state.angle > 2 && state.angle < 2.3);
 });

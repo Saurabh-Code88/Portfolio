@@ -1,4 +1,5 @@
 import { Quaternion, Vector3 } from "three";
+import { STATION_JOURNEY_SPIN } from "./station.config.ts";
 import type { FlightSectionId } from "./flightPath.ts";
 import type { CinematicPose } from "./cinematicFlight.ts";
 
@@ -29,7 +30,7 @@ export const DESTINATION_STAGES = [
     nose: [0, 1, 0],
     levitation: 0,
     period: 6,
-    axialPeriod: 0, // Docked: no automatic axial rotation.
+    axialPeriod: 2 * Math.PI / STATION_JOURNEY_SPIN, // The sole home craft retains the former station's slow yaw.
     bank: 0,
     profile: "docked",
     departure: [0.6, 0.3, 16],
@@ -146,6 +147,7 @@ export const createShipIdle = () => ({
 });
 export type ShipIdle = ReturnType<typeof createShipIdle>;
 const axial = new Vector3(0, 0, 1);
+const homeYaw = new Vector3(0, 1, 0);
 /** Called by the existing transform owner only. Base pose is freshly sampled each frame. */
 export function applyShipIdle(
   state: ShipIdle,
@@ -175,6 +177,6 @@ export function applyShipIdle(
     Math.sin((state.elapsed * Math.PI * 2) / stage.period) *
     stage.levitation *
     blend;
-  rotation.setFromAxisAngle(axial, state.angle * blend);
+  rotation.setFromAxisAngle(index === 0 ? homeYaw : axial, state.angle * blend);
   pose.quaternion.multiply(rotation).normalize();
 }

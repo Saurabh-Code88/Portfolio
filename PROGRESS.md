@@ -1,16 +1,18 @@
 # Progress
-Task: Replace station and flying ship with the supplied shared stealth model; no redesign or deployment.
-Done: Shared GLTF loading, transform-only clones, centered 2-unit normalization, measured hull/nozzles, cyan plasma, damped thrust, subtle pitch and soft rim.
-Preserved: Content, layout, backgrounds, navigation timing, paths, orbit/parking, rotation controls, adaptive quality and fallbacks.
-Files: [ShipModel](components/ship/ShipModel.tsx), [shared loader](components/ship/useStealthModel.ts), [StationModel](components/station/StationModel.tsx), [scene](components/space/SpaceBackgroundCanvas.tsx).
-Files: [model helpers](lib/stealthModel.ts), [tests](lib/stealthModel.test.mts), [flight](lib/cinematicFlight.ts), [ship configuration](lib/ship.config.ts), [scripts](package.json), [asset](public/models/stealth-web.glb).
-Checks: Lint, typecheck, 52 tests and production build pass; desktop model loading and all destination arrivals checked without console errors.
-Return: Actual trigger verified departing/hyperspace/preparing/approach/idle, ending #hero without errors.
-Accessibility: Real 375px headless check has no overflow, canvas or console errors; reduced-motion fallback retains content and disables canvas.
-Visuals: Desktop baseline/updated screenshots compared; mobile updated screenshot checked. Valid mobile baseline comparison remains outstanding.
-Lighthouse: Homepage performance 27 (fails >=90); project routes 97/98. Accessibility, best practices and SEO 100 on all three routes.
-Performance: One cached model, shared geometry/materials/textures; source payload 4.85 MB versus old assets totaling 2.97 MB. No FPS/GPU-memory improvement claimed.
-Limits: No baseline performance audit or prolonged real-GPU leak profiling; one DOM removeChild error observed during sequential debug-preview navigation needs follow-up.
-Next: Fresh session for baseline performance profiling, debug-preview teardown and real-device visual/GPU review before approval/deployment.
-Decisions: Keep supplied materials, existing paths/durations and original assets for rollback; no new dependencies or unrelated edits.
-Constants to tune after review: normalized length 2, existing station diameter 4.6, rear sampling 4%, pitch 0.045 rad, rim floor 0.35.
+Task: Correct the upgrade to ONE persistent spacecraft fulfilling both former station and flying roles.
+Done: Removed the separate station render root; the existing FlightShip controller owns the sole model across home, travel, orbit, parking, hyperspace and return.
+Home: Rotation-safe single-craft framing replaces paired-model composition; former station slow yaw and pointer controls now belong to this craft.
+Motion: Existing destination anchors, path controls, timings and triggers retained; return scale no longer compensates for a second docked ship.
+Quality: Moved the existing adaptive FPS policy into a model-free hook, preserving DPR recovery/reduction and hardware/accessibility fallbacks.
+Files: [scene](components/space/SpaceBackgroundCanvas.tsx), [quality hook](components/ship/useSpacecraftQuality.ts), [home framing](lib/spacecraftHome.ts), [state readout](lib/spacecraftMotion.ts).
+Files: [staging](lib/shipStaging.ts), [return](lib/stationReturn.ts), [home tests](lib/spacecraftHome.test.mts), [return tests](lib/chapterJourney.test.mts), [idle tests](lib/cinematicJourney.test.mts), [scripts](package.json).
+Checks: Lint, typecheck, all 56 tests and production build pass. A conflicting same-worktree dev server was stopped before final build.
+Browser: Scene inspection found exactly one root and one spacecraft mesh; BOTH UUIDs remained unchanged through every destination and departing/hyperspace/preparing/approach/idle return.
+Browser: Returned to the exact home position and scale; manual forward/reverse scroll and tablet orbit also retained one mesh and identical UUIDs, without console errors.
+Accessibility: Actual 375px check has no overflow or canvas; reduced motion disables canvas and retains semantic content. No browser console errors.
+Visuals: New desktop home/return and mobile screenshots saved for review; content, layout, typography, backgrounds, HUD, APIs and MCP untouched.
+Lighthouse: Homepage performance 44 (preceding two-instance run 27), still below required 90; project routes 99/100. Accessibility, best practices and SEO 100 on all three routes.
+Limits: No prolonged real-device GPU leak/FPS profiling; prior sequential debug-preview teardown issue is outside this correction.
+Next: Review this single-craft correction before any deployment; profile the homepage background/video separately if performance gate remains below target.
+Decisions: One transform owner and no duplicate model or keyed model swaps; quality hook and state readout do not introduce another motion clock. No new dependencies.
+Constants: Home desktop artwork column 35%-65%, tablet 55%-97%; previous yaw rate 0.05 rad/s, existing camera FOV/depth and route durations retained.

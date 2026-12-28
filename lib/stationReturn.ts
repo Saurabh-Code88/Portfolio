@@ -1,5 +1,4 @@
 import { Vector3 } from "three";
-import { HOME_COMPOSITION } from "./homeComposition.ts";
 import {
   createCinematicSegment,
   sampleCinematicSegment,
@@ -83,7 +82,7 @@ export function returnDeparture(from: CinematicPose, home: CinematicPose) {
   const to = {
     position: new Vector3(0, 0, home.position.z),
     quaternion: home.quaternion.clone(),
-    scale: Math.max(from.scale, home.scale / HOME_COMPOSITION.shipScale) * RETURN_LOOK.enlargement,
+    scale: Math.max(from.scale, home.scale) * RETURN_LOOK.enlargement,
   };
   return {
     ...createCinematicSegment(from, to, from.position.clone().lerp(to.position, .25), from.position.clone().lerp(to.position, .75), 0),

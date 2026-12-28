@@ -261,7 +261,7 @@ test("idle composes local axial rotation, fades in and holds no travel clock", (
   applyShipIdle(state, -1, 1 / 60, pose, rotation);
   assert.equal(state.weight, 0);
   applyShipIdle(state, 0, 1 / 60, pose, rotation);
-  assert.equal(state.angle, 0);
+  assert.ok(state.angle > 0 && state.angle < .001); // Former station yaw now belongs to the single home craft.
 });
 const panels = CINEMATIC_ANCHORS.map((a, i) => ({
   id: a.id,
