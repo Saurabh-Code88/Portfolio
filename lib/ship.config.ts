@@ -57,11 +57,7 @@ export const HERO_SHIP_ROTATION: readonly [number, number, number] = [-0.15, 0.5
 export const HERO_BOB_AMPLITUDE = 0.06;
 export const HERO_BOB_SPEED = 0.7;
 
-// Nozzle centers in local model coordinates.
-export const nozzleOffsets: readonly [number, number, number][] = [
-  [-0.16, -0.04, -0.78],
-  [0.16, -0.04, -0.78],
-];
+// Engine attachment points are measured from the normalized stealth hull.
 
 // Model's long axis for the preview scan.
 export const scanAxis: readonly [number, number, number] = [0, 0, 1];

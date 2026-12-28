@@ -17,6 +17,7 @@ export const createCinematicPose = (): CinematicPose => ({
 });
 const forward = new Vector3(0, 0, 1),
   up = new Vector3(0, 1, 0),
+  right = new Vector3(1, 0, 0),
   origin = new Vector3();
 /** Curve geometry and orientation samples are constructed only on layout/navigation changes. */
 export function createCinematicSegment(
@@ -35,7 +36,8 @@ export function createCinematicSegment(
   const rotations: Quaternion[] = [];
   const matrix = new Matrix4(),
     tangent = new Vector3(),
-    roll = new Quaternion();
+    roll = new Quaternion(),
+    pitch = new Quaternion();
   const before = new Vector3(),
     after = new Vector3();
   const times = [0, 0.2, 0.48, 0.76, 1];
@@ -56,7 +58,8 @@ export function createCinematicSegment(
           forward,
           (bank * 0.5 + curvature * 0.2) * Math.sin(Math.PI * t) ** 2,
         ),
-      );
+      )
+      .multiply(pitch.setFromAxisAngle(right, -0.045 * Math.sin(2 * Math.PI * t)));
   });
   // Sequential quaternion keyframes avoid hemisphere flips from re-blending a changing look direction.
   for (let i = 0; i <= 128; i++) {

@@ -157,7 +157,7 @@ class StationErrorBoundary extends Component<{ children: ReactNode }, { hasError
   }
 
   componentDidCatch(error: Error) {
-    console.error("[station] failed to load or render /models/station.glb", error);
+    console.error("[station] failed to load or render /models/stealth-web.glb", error);
   }
 
   render() {
@@ -854,7 +854,9 @@ function FlightShip({
       -frustumWidth / 2 + horizontalRadius + margin,
       frustumWidth / 2 - horizontalRadius - margin,
     );
-    const stationHeight = desiredWidth * STATION_HEIGHT_RATIO;
+    const measuredStation = stationHull.current;
+    const stationRatio = (measuredStation.max.y - measuredStation.min.y) / Math.max(0.001, measuredStation.max.x - measuredStation.min.x, measuredStation.max.z - measuredStation.min.z);
+    const stationHeight = desiredWidth * (Number.isFinite(stationRatio) ? stationRatio : STATION_HEIGHT_RATIO);
     const heroAspectScale = Math.max(1, aspect / 1.6);
     let dockScale = Math.min(DOCK_HOVER_HEIGHT, shipPreset.scale * heroAspectScale);
     const dockedHoverOffset = Math.min(
@@ -1108,7 +1110,11 @@ function FlightShip({
         journey.documentDistance;
       flightScreenVelocity.set(0, 0);
       warp.current = 0;
-      if (returning.current.phase==="idle") enginePower.current=atStop ? 0.55 : 0.85;
+      if (returning.current.phase==="idle") {
+        const progress = navigation ? transit : local;
+        const thrust = atStop ? 0.45 : 0.55 + 0.4 * Math.sin(Math.PI * progress) ** 2;
+        enginePower.current = MathUtils.damp(enginePower.current, thrust, 6, delta);
+      }
       if (trail.current) trail.current.visible = false;
       const destinationIndex = navigation
         ? FLIGHT_SECTION_IDS.indexOf(navigation.sectionId)
@@ -1576,7 +1582,7 @@ function BackgroundScene({
       stagingKey.current.color.lerpColors(originalKeyColor,stagedKeyColor,lightBlend);
     }
     if (stagingFill.current) stagingFill.current.intensity=.24+(.26+.14*departureLight)*lightBlend+.22*returnLight;
-    if (stagingRim.current) { stagingRim.current.intensity=(1.4+departureLight)*lightBlend+.6*returnLight; stagingRim.current.visible=lightBlend>0; }
+    if (stagingRim.current) { stagingRim.current.intensity=.35+(1.05+departureLight)*lightBlend+.6*returnLight; stagingRim.current.visible=true; }
     if (originalPoint.current) {
       originalPoint.current.intensity=1.25*(1-lightBlend)+3.2*returnLight;
       originalPoint.current.position.set(3*(1-returnLight),1.5-3.5*returnLight,-4+8*returnLight);
