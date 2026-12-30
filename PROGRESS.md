@@ -1,7 +1,16 @@
 # Progress
-Task: Reduce all visible portfolio typography by 20% while preserving layout and design.
-Done: Scaled declared font-size values in app/globals.css to 80%; set body base type to 0.8rem so inherited content also reduces.
-Preserved: Non-font CSS declarations, spacing, dimensions, colors, artwork, and responsive/layout structure.
-Validation: Verified normalized CSS differs only in font-size/font declarations; diff check clean. Lint/typecheck/tests/build unavailable because npm ci could not complete in this isolated worktree; node_modules absent.
-Next: Review at 375px and 1280px after dependencies are available.
-Decision: Font size only; no content or visual layout edits.
+Task: Minimal final polish; preserve approved model, Home/Projects/Contact presentation, amber-gold propulsion, metallic hull and single-craft rear-facing return. No deployment.
+Preserved: One persistent mesh/root; unchanged GLB (329,982 triangles / 11,098,180 bytes), authored textures, environments, HUD, section content, navigation hooks and APIs/MCP. No dependencies or extra rendering passes.
+Materials: Roughness .49 plus .055 bias in authored rougher regions retains smoother details; cockpit/front gradient #E64B18 -> #FF852E -> #FFBA65, emissive gain .60; subtle deep-red accents retained. Exhaust RGB constants unchanged.
+Flight: Projects-to-Research controls form a broader level sweep; symmetric precomputed quaternion projection caps neighbouring samples at .16 radians while preserving endpoints, uprightness and the existing forward-flight guard. No extra animation clock.
+Arrival: Full existing 2.3s approach now used for settling/turning; coordinated 48-to-54 FOV plus .5-unit camera clearance softens projected size change; cruise remains exactly rear-facing. Existing scroll damping, durations and skip behavior retained.
+Exhaust: Same five calibrated origins/material instances/colour values; 32-sided shared shell and restrained alpha striation soften polygonal edges without new passes.
+Composition: Toolkit +3.6% scale and slightly raised; Research +6% scale; Experience slightly more frontal. Home/Projects/Contact resting parameters untouched.
+Labels: Arriving home replaces Approaching the station; Home label offset below the hull. At 1280x800, actual projected vertex hull bottom 615.2px, label top 643.9px (~29px clearance).
+Files: [material](lib/spacecraftMaterial.ts), [plasma](components/ship/Propulsion.tsx), [label spacing](app/globals.css), [status copy](content/expedition.ts), [progress](PROGRESS.md).
+Files: [curve/orientation](lib/cinematicFlight.ts), [resting/path controls](lib/shipStaging.ts), [arrival](lib/stationReturn.ts), [camera](components/space/SpaceBackgroundCanvas.tsx), [regression checks](lib/spacecraftRefinement.test.mts).
+Checks: Lint/typecheck, all 64 tests and production build pass; a test-only unused variable warning was removed and targeted lint rechecked clean. Stronger angular-travel checks retain prior inversion/forward/endpoint checks.
+Browser: Final Chrome rerun passes 12 navigation stops including every forward/reverse pair, slow/rapid/reverse scroll, stable rear-facing hyperspace, return/skip and identical root/mesh IDs. No console errors; no overflow at 1024px/375px, mobile canvas-free fallback intact.
+Performance: Short local headless Chrome sample 57.1 FPS median, 35.2ms p95; geometry/texture counts stable. No cross-device guarantee or long-duration GPU leak measurement.
+Limits: Recording unavailable, so the exact 21.66-22.00s clip was not reviewed. Initial headless model-ready timeout resolved on retry with explicit WebGL fallback allowed. Prior homepage Lighthouse performance 26/90 remains unresolved; not rerun in this targeted pass.
+Next: Review saved Home/chase/arrival screenshots and local commit before deployment; tune only approved roughness, illumination, angular cap, framing and label clearance if needed.

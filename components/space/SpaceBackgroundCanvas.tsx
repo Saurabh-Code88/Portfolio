@@ -1,11 +1,10 @@
 "use client";
 import { DESTINATION_STAGES, applyShipIdle, createShipIdle, stageWorldPoint } from "@/lib/shipStaging";
-import { stationDeparture } from "@/lib/backgroundJourney";
-import { advanceStationReturn, cancelStationReturn, canStartStationReturn, createStationReturn, returnDeparture, sampleReturnDeparture, stationApproach, sampleStationApproach, stationReturnAppearance, stationReturnStatus, RETURN_TIMING } from "@/lib/stationReturn";
+import { advanceStationReturn, cancelStationReturn, canStartStationReturn, createStationReturn, returnDeparture, sampleReturnDeparture, sampleReturnCruise, stationApproach, sampleStationApproach, stationReturnAppearance, stationReturnStatus, RETURN_TIMING } from "@/lib/stationReturn";
 
-import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import { createShipArrival, updateShipArrival } from "@/lib/shipArrival";
-import { HOME_COMPOSITION, createHomeComposition, fitStationDrag, SHIP_HULL, STATION_HULL, projectedBounds } from "@/lib/homeComposition";
+import { HOME_COMPOSITION, SHIP_HULL, projectedBounds } from "@/lib/homeComposition";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, Sparkles, Stars } from "@react-three/drei";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
@@ -29,7 +28,10 @@ import {
   Vector3,
 } from "three";
 import { ShipModel } from "@/components/ship/ShipModel";
-import { StationModel, type StationRenderQuality } from "@/components/station/StationModel";
+import type { StationRenderQuality } from "@/components/station/StationModel";
+import { useSpacecraftQuality } from "@/components/ship/useSpacecraftQuality";
+import { createSpacecraftHome } from "@/lib/spacecraftHome";
+import { spacecraftState } from "@/lib/spacecraftMotion";
 import { getDesktopJourneyFlightGeometry, getHorizontalJourneyProjectedRect, journeyRevealPosition } from "@/lib/horizontalJourney";
 import { cinematicCoordinate, cinematicTransitProgress, cinematicTransitArrived } from "@/lib/cinematicTimeline";
 import { cinematicDiagnostics } from "@/lib/cinematicDiagnostics";
@@ -39,11 +41,7 @@ import { FLIGHT_SECTION_IDS, flightCurve, flightProgressStore, getFlightSectionI
 import {
   HERO_SHIP_BREAKPOINT_OVERRIDES,
   HERO_SHIP_CAMERA_TARGET_Y,
-  HERO_SHIP_HEADER_HEIGHT,
-  HERO_SHIP_NOSE_OFFSET,
   HERO_SHIP_POSITION,
-  HERO_SHIP_TOP_RESERVE,
-  HERO_SHIP_TOP_CLEARANCE,
   HERO_BOB_AMPLITUDE,
   HERO_BOB_SPEED,
   LOW_POWER_CORE_THRESHOLD,
@@ -65,25 +63,14 @@ import {
   SETTLE_DURATION,
   TRAVEL_DURATION,
 } from "@/lib/ship.config";
-import {
-  DOCK_HOVER_HEIGHT,
-  DOCK_ENGINE_CLEARANCE,
-  STATION_BREAKPOINT_OVERRIDES,
-  STATION_DIAMETER,
-  STATION_HEIGHT_RATIO,
-  STATION_HERO_CAMERA_FOV,
-  STATION_SCALE,
-  STATION_POSITION,
-  STATION_YAW_DRIFT,
-  STATION_JOURNEY_SPIN,
-} from "@/lib/station.config";
+import { STATION_HERO_CAMERA_FOV } from "@/lib/station.config";
 import {
   MODEL_DRAG_SENSITIVITY,
   MODEL_ROTATION_IDLE_RESET_SECONDS,
   MODEL_ROTATION_INERTIA_DAMPING,
 } from "@/lib/rotation.config";
 
-type ModelKey = "ship" | "station";
+type ModelKey = "ship";
 type OrbitFlight = {
   from: number;
   to: number;
@@ -149,22 +136,6 @@ function worldToScreen(camera: PerspectiveCamera, position: Vector3, width: numb
   const projected = position.clone().project(camera);
   return target.set((projected.x + 1) * width / 2, (1 - projected.y) * height / 2);
 }
-class StationErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
-  state = { hasError: false };
-
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-
-  componentDidCatch(error: Error) {
-    console.error("[station] failed to load or render /models/station.glb", error);
-  }
-
-  render() {
-    return this.state.hasError ? null : this.props.children;
-  }
-}
-
 type RotationMotion = {
   pointerId: number | null;
   previous: { x: number; y: number; time: number } | null;
@@ -236,20 +207,17 @@ function FlightShip({
 }) {
   const group = useRef<Group>(null);
   const shipUserGroup = useRef<Group>(null);
-  const stationGroup = useRef<Group>(null);
-  const stationUserGroup = useRef<Group>(null);
   const camera = useThree((state) => state.camera);
   const canvasSize = useThree((state) => state.size);
   const gl = useThree((state) => state.gl);
 
-  const heroCameraZ = useRef(camera.position.z);
-  const shipNoseOffset = useRef(HERO_SHIP_NOSE_OFFSET);
-  const [stationReady, setStationReady] = useState(false);
+  useSpacecraftQuality(onStationQualityChange);
   const trail = useRef<Group>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const rollStart = useRef<number | null>(null);
   const lastRoll = useRef(0);
   const displayedProgress = useRef(0);
+  const smoothedCoordinate = useRef<number | null>(null);
   const progressInitialized = useRef(false);
   const navFlight = useRef<OrbitFlight | null>(null);
   const scrollFrame = useRef<number | null>(null);
@@ -283,22 +251,14 @@ function FlightShip({
   },[]);
   const arrival = useRef(createShipArrival());
   const shipHull = useRef(SHIP_HULL.clone());
-  const stationHull = useRef(STATION_HULL.clone());
-  const stationPoints = useRef<Vector3[] | null>(null);
-  const dragFit = useRef({key:"",scale:1});
-  const stationHullMeasured=useCallback((points:Vector3[])=>{
-    // Already a compact full-yaw envelope; independent of triangle count.
-    stationPoints.current=points;
-    homeLayout.current=null;
-  },[]);
-  const homeLayout = useRef<{key:string; value:ReturnType<typeof createHomeComposition>} | null>(null);
+  const shipFramingPoints = useRef<Vector3[] | undefined>(undefined);
+  const homeLayout = useRef<{key:string; value:ReturnType<typeof createSpacecraftHome>} | null>(null);
   const idleRotation = useMemo(() => new Quaternion(), []);
   const priorStagingProgress = useRef(0);
   const priorRestBlend = useRef(0);
   const handoffRestElapsed = useRef(0);
 
 
-  const stationSpin = useRef(0);
   const hoverBlend = useRef(0);
   const tailPoint = useMemo(() => new Vector3(), []);
   const manualHandoff = useRef<{ progress: number; position: Vector3; quaternion: Quaternion; scale: number } | null>(null);
@@ -312,7 +272,7 @@ function FlightShip({
     fromQuaternion: Quaternion;
     bounds: Pick<OrbitBounds, "left" | "right">;
   } | null>(null);
-  const rotationMotion = useRef<Record<ModelKey, RotationMotion>>({ ship: createRotationMotion(), station: createRotationMotion() });
+  const rotationMotion = useRef<Record<ModelKey, RotationMotion>>({ ship: createRotationMotion() });
   const suppressNextClick = useRef(false);
   const raycaster = useMemo(() => new Raycaster(), []);
   const normalizedPointer = useMemo(() => new Vector2(), []);
@@ -337,11 +297,7 @@ function FlightShip({
   const cameraLookAt = useMemo(() => new Vector3(), []);
   const shipTarget = useMemo(() => new Vector3(), []);
   const dockedPosition = useMemo(() => new Vector3(), []);
-  const stationPosition = useMemo(() => new Vector3(), []);
   const heroDockPosition = useMemo(() => new Vector3(), []);
-  const dockLocal = useMemo(() => new Vector3(), []);
-  const dockOffset = useMemo(() => new Vector3(), []);
-  const stationEuler = useMemo(() => new Euler(), []);
   const freePosition = useMemo(() => new Vector3(), []);
   const flightWorld = useMemo(() => new Vector3(), []);
   const flightAhead = useMemo(() => new Vector3(), []);
@@ -361,7 +317,7 @@ function FlightShip({
   const bezierEnd = useMemo(() => new Vector2(), []);
   const flightOrientation = useMemo(() => new Quaternion(), []);
 
-  // ── Hero dwell state: when scroll is near top, park in the hero's right half ──
+  // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Hero dwell state: when scroll is near top, park in the hero's right half ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
   const heroQuat = useMemo(() => new Quaternion(), []);
   const dockQuat = useMemo(() => new Quaternion().setFromEuler(new Euler(-Math.PI / 2, 0, 0)), []);
   const idleSpinRotation = useMemo(() => new Quaternion(), []);
@@ -376,24 +332,16 @@ function FlightShip({
       tailX: (tailPoint.x + 1) * canvasSize.width / 2,
       tailY: (1 - tailPoint.y) * canvasSize.height / 2 });
   }, [camera, canvasSize, tailPoint, group]);
-  const modelLoaded = useCallback(() => { ready.current = true; setStationReady(true); }, [ready]);
-  const modelMeasured = useCallback((bounds: { nose: number; box: Box3 }) => {
+  const modelLoaded = useCallback(() => { ready.current = true; cinematicDiagnostics.stationLoaded = true; }, [ready]);
+  const modelMeasured = useCallback((bounds: { nose: number; box: Box3; points?: Vector3[] }) => {
     shipHull.current.copy(bounds.box);
-    homeLayout.current=null;
-    if (Number.isFinite(bounds.nose) && bounds.nose > 0) shipNoseOffset.current = bounds.nose;
-  }, []);
-
-  const stationMeasured = useCallback((size: readonly [number,number,number]) => {
-    cinematicDiagnostics.stationLoaded=true;
-    const factor=STATION_DIAMETER/Math.max(size[0],size[2]);
-    stationHull.current.set(new Vector3(...size).multiplyScalar(-factor/2), new Vector3(...size).multiplyScalar(factor/2));
+    shipFramingPoints.current = bounds.points;
     homeLayout.current=null;
   }, []);
 
   useEffect(() => {
     const roots = (): { key: ModelKey; root: Group }[] => [
       ...(shipUserGroup.current ? [{ key: "ship" as const, root: shipUserGroup.current }] : []),
-      ...(stationUserGroup.current ? [{ key: "station" as const, root: stationUserGroup.current }] : []),
     ];
     const hitModel = (event: PointerEvent): ModelKey | null => {
       if(returning.current.phase!=="idle") return null;
@@ -406,7 +354,7 @@ function FlightShip({
       camera.updateMatrixWorld();
       raycaster.setFromCamera(normalizedPointer, camera);
       for (const { key, root } of roots()) {
-        if (!root.visible || (key === "station" && !stationGroup.current?.visible)) continue;
+        if (!root.visible) continue;
         root.updateWorldMatrix(true, true);
         if (raycaster.intersectObject(root, true).length > 0) return key;
       }
@@ -433,7 +381,7 @@ function FlightShip({
         const dy = event.clientY - previous.y;
         if (Math.hypot(dx, dy) > 0.25) motion.moved = true;
         const dt = Math.max(0.008, (now - previous.time) / 1000);
-        const userGroup = draggingKey === "ship" ? shipUserGroup.current : stationUserGroup.current;
+        const userGroup = shipUserGroup.current;
         if (userGroup) {
           dragYaw.setFromAxisAngle(rotationAxisY, dx * MODEL_DRAG_SENSITIVITY);
           dragPitch.setFromAxisAngle(rotationAxisX, dy * MODEL_DRAG_SENSITIVITY);
@@ -710,7 +658,7 @@ function FlightShip({
       const from={position:group.current.position.clone(),quaternion:group.current.quaternion.clone(),scale:group.current.scale.x};
       if(shipUserGroup.current) {from.quaternion.multiply(shipUserGroup.current.quaternion);shipUserGroup.current.quaternion.identity();}
       rotationMotion.current.ship.velocity.set(0,0,0);rotationMotion.current.ship.pointerId=null;
-      returnPaths.current={departure:returnDeparture(from,homeLayout.current?.value.ship ?? from),approach:null};
+      returnPaths.current={departure:returnDeparture(from,homeLayout.current?.value.pose ?? from),approach:null};
       returning.current={phase:"departing",started:performance.now(),reset:false};
       document.body.dataset.stationReturn="departing";
       stationReturnStatus.publish("departing");
@@ -784,9 +732,8 @@ function FlightShip({
     const now = performance.now();
     const interactiveRoots: Record<ModelKey, Group | null> = {
       ship: shipUserGroup.current,
-      station: stationUserGroup.current,
     };
-    for (const key of ["ship", "station"] as const) {
+    for (const key of ["ship"] as const) {
       const motion = rotationMotion.current[key];
       const root = interactiveRoots[key];
       if (!root || motion.pointerId !== null) continue;
@@ -828,98 +775,30 @@ function FlightShip({
     }
     const p = displayedProgress.current;
     const activeFlight = phase === "idle" ? null : flight;
-    // Hero dwell: keep the station and docked ship centred in the composition.
-    const heroDwellEnd = stops.current[1] ?? 0.1; // end of hero → start of toolkit
+    // The sole spacecraft rests in the previous station artwork column.
+    const heroDwellEnd = stops.current[1] ?? 0.1; // end of hero ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ start of toolkit
     const heroBlend = MathUtils.clamp(p / Math.max(0.001, heroDwellEnd * 0.5), 0, 1);
 
-    const stationPreset = state.size.width >= STATION_BREAKPOINT_OVERRIDES.desktop.minWidth
-      ? STATION_BREAKPOINT_OVERRIDES.desktop
-      : STATION_BREAKPOINT_OVERRIDES.tablet;
     const shipPreset = state.size.width >= HERO_SHIP_BREAKPOINT_OVERRIDES.desktop.minWidth
-      ? HERO_SHIP_BREAKPOINT_OVERRIDES.desktop
-      : HERO_SHIP_BREAKPOINT_OVERRIDES.tablet;
-    const aspect = Number.isFinite(state.viewport.aspect) ? Math.max(0.1, state.viewport.aspect) : 1;
-    const cameraDistance = Math.max(0.1, (Number.isFinite(heroCameraZ.current) ? heroCameraZ.current : 8) - stationPreset.position[2]);
-    const frustumHeight = 2 * cameraDistance * Math.tan(STATION_HERO_CAMERA_FOV * Math.PI / 360);
-    const frustumWidth = frustumHeight * aspect;
-    const desiredWidth = Math.min(
-      frustumWidth * stationPreset.widthFraction * STATION_SCALE * stationPreset.scale,
-      frustumWidth * 0.47,
-    );
-    let stationWorldScale = desiredWidth / (STATION_DIAMETER * STATION_SCALE);
-    const horizontalRadius = desiredWidth / 2;
-    const margin = frustumWidth * 0.005;
-    const stationX = MathUtils.clamp(
-      frustumWidth * stationPreset.position[0],
-      -frustumWidth / 2 + horizontalRadius + margin,
-      frustumWidth / 2 - horizontalRadius - margin,
-    );
-    const stationHeight = desiredWidth * STATION_HEIGHT_RATIO;
+      ? HERO_SHIP_BREAKPOINT_OVERRIDES.desktop : HERO_SHIP_BREAKPOINT_OVERRIDES.tablet;
+    const aspect = state.size.width / Math.max(1, state.size.height);
     const heroAspectScale = Math.max(1, aspect / 1.6);
-    let dockScale = Math.min(DOCK_HOVER_HEIGHT, shipPreset.scale * heroAspectScale);
-    const dockedHoverOffset = Math.min(
-      DOCK_HOVER_HEIGHT,
-      dockScale * 0.78 + DOCK_ENGINE_CLEARANCE,
-    );
-    dockLocal.set(...stationPreset.dockPoint);
+    const framingRotation = heroBlend < .001 && !activeFlight && returning.current.phase === "idle"
+      ? shipUserGroup.current?.quaternion ?? identityRotation : identityRotation;
+    const homeKey = `${state.size.width}:${state.size.height}:${framingRotation.toArray().map(n => n.toFixed(3)).join()}`;
+    if (homeLayout.current?.key !== homeKey) homeLayout.current = {
+      key: homeKey, value: createSpacecraftHome(state.size.width, state.size.height, shipHull.current, shipFramingPoints.current, framingRotation),
+    };
+    const home = homeLayout.current.value;
+    heroDockPosition.copy(home.pose.position);
+    const dockScale = home.pose.scale;
+    dockQuat.copy(home.pose.quaternion);
     const journey = desktopJourney.current;
     const journeyPosition = journeyRevealPosition.getSnapshot();
     const sharedProgress = journey ? MathUtils.clamp(journeyPosition
       ? journeyPosition.x / Math.max(1, journey.horizontalDistance)
       : (window.scrollY - journey.start) / journey.verticalDistance, 0, 1) : 0;
     if (activeFlight) hoverBlend.current = 0;
-    if (journey) stationSpin.current += Math.min(delta, .05) * STATION_JOURNEY_SPIN;
-    stationEuler.set(
-      journey ? HOME_COMPOSITION.stationPitch : stationPreset.rotation[0],
-      stationPreset.rotation[1] + (journey ? HOME_COMPOSITION.stationYaw : 0) + (journey ? stationSpin.current : state.clock.elapsedTime * STATION_YAW_DRIFT),
-      stationPreset.rotation[2],
-    );
-    dockOffset.copy(dockLocal).applyEuler(stationEuler).multiplyScalar(stationWorldScale);
-    const headerAndGap = HERO_SHIP_HEADER_HEIGHT + state.size.height * HERO_SHIP_TOP_CLEARANCE;
-    const targetShipNoseY = frustumHeight / 2
-      - (headerAndGap / Math.max(1, state.size.height)) * frustumHeight;
-    const desiredStationY = targetShipNoseY
-      - (shipNoseOffset.current + HERO_SHIP_TOP_RESERVE) * dockScale
-      - dockedHoverOffset
-      - dockOffset.y
-      + frustumHeight * (stationPreset.position[1] - STATION_POSITION[1]);
-    const stationY = MathUtils.clamp(
-      desiredStationY,
-      -frustumHeight / 2 + stationHeight / 2 + margin,
-      frustumHeight / 2 - stationHeight / 2 - margin,
-    );
-    stationPosition.set(stationX, stationY, stationPreset.position[2]);
-    heroDockPosition.copy(stationPosition).add(dockOffset);
-    heroDockPosition.y += dockedHoverOffset;
-    if (journey) {
-      const user=stationUserGroup.current?.quaternion ?? new Quaternion();
-      const homeKey=`${state.size.width}:${state.size.height}`;
-      if(homeLayout.current?.key!==homeKey) homeLayout.current={key:homeKey,value:createHomeComposition(state.size.width,state.size.height,shipHull.current,stationHull.current,undefined,stationPoints.current)};
-      const home=homeLayout.current.value;
-      stationPosition.copy(home.station.position);
-      stationWorldScale=home.station.scale;
-      if(user.angleTo(identityRotation)>.002) {
-        const rotation=new Quaternion().setFromEuler(stationEuler).multiply(user);
-        const key=homeKey+rotation.toArray().map(n=>n.toFixed(3)).join();
-        if(dragFit.current.key!==key) dragFit.current={key,scale:fitStationDrag(home,stationHull.current,rotation,state.size.width,state.size.height,shipHull.current,stationPoints.current)};
-        stationWorldScale=dragFit.current.scale;
-      }
-      heroDockPosition.copy(home.ship.position);
-      dockScale=home.ship.scale;
-    }
-    const departure = journey ? stationDeparture(sharedProgress, 0, journey.stops[1]) : 0;
-
-    if (journey) {
-      stationPosition.x -= departure * frustumWidth * 1.4;
-      stationPosition.z -= departure * 8;
-      stationWorldScale *= 1 - departure * .7;
-    }
-    if (stationGroup.current) {
-      stationGroup.current.visible = departure < 1;
-      stationGroup.current.position.copy(stationPosition);
-      stationGroup.current.rotation.copy(stationEuler);
-      stationGroup.current.scale.setScalar(stationWorldScale);
-    }
 
     const manualCamera = state.camera;
     if (
@@ -941,7 +820,7 @@ function FlightShip({
           key,
           path: createCinematicFlight(manualCamera.aspect, manualCamera.fov, {
             position: heroDockPosition,
-            quaternion: homeLayout.current?.value.ship.quaternion ?? dockQuat,
+            quaternion: homeLayout.current?.value.pose.quaternion ?? dockQuat,
             scale: dockScale,
           }),
         };
@@ -949,10 +828,14 @@ function FlightShip({
         cinematicNavigation.current = null;
       }
       const path = cinematicPath.current.path;
-      const coordinate = cinematicCoordinate(
+      const targetCoordinate = cinematicCoordinate(
         journeyPosition.x,
         journeyPosition.panels,
       );
+      const previousCoordinate = smoothedCoordinate.current;
+      const step = Math.min(delta, .05);
+      smoothedCoordinate.current = previousCoordinate === null || navFlight.current ? targetCoordinate : previousCoordinate + MathUtils.clamp(MathUtils.damp(previousCoordinate, targetCoordinate, 14, step) - previousCoordinate, -2 * step, 2 * step);
+      const coordinate = Math.abs(smoothedCoordinate.current - targetCoordinate) < .0001 ? targetCoordinate : smoothedCoordinate.current;
       sampleCinematicFlight(path, coordinate, cinematicPose);
       const stopIndex = Math.round(coordinate);
       const resting=updateShipArrival(arrival.current,journeyPosition.x,journeyPosition.panels.map(panel=>panel.offset),journeyPosition.width,now/1000,delta,Boolean(navFlight.current));
@@ -1037,7 +920,7 @@ function FlightShip({
         }
         if(returningState.phase==="approach" && previous!=="approach") {
           if(!ready) document.body.dataset.returnPoster="true";
-          sampleReturnDeparture(returnPaths.current.departure,1,cinematicPose);
+          sampleReturnCruise(returnPaths.current.departure,1,cinematicPose);
           returnPaths.current.approach=stationApproach(path.anchors[0],cinematicPose);
         }
         const phase=returningState.phase;
@@ -1050,15 +933,14 @@ function FlightShip({
         if(document.body.dataset.stationReturn!==phase) document.body.dataset.stationReturn=phase;
         stationReturnStatus.publish(phase);
         if(phase==="departing") sampleReturnDeparture(returnPaths.current.departure,elapsed/RETURN_TIMING.departure,cinematicPose);
-        else if(phase==="hyperspace"||phase==="preparing") sampleReturnDeparture(returnPaths.current.departure,1,cinematicPose);
+        else if(phase==="hyperspace"||phase==="preparing") sampleReturnCruise(returnPaths.current.departure,phase==="preparing" ? 1 : elapsed/RETURN_TIMING.hyperspace,cinematicPose);
         else if(phase==="approach" && returnPaths.current.approach) sampleStationApproach(returnPaths.current.approach,elapsed/RETURN_TIMING.approach,cinematicPose);
         else {
           cinematicPose.position.copy(path.anchors[0].position);cinematicPose.quaternion.copy(path.anchors[0].quaternion);cinematicPose.scale=path.anchors[0].scale;
           stagingIdle.current=createShipIdle();cancelReturn();
           document.querySelector<HTMLElement>(".chapter-introduction h1")?.focus({preventScroll:true});
         }
-        cinematicPose.quaternion.multiply(idleRotation.setFromAxisAngle(localForward,look.spin)).normalize();
-        if (stationGroup.current) stationGroup.current.position.y -= look.stationRise;
+        if (manualCamera instanceof PerspectiveCamera) { const cruise = phase === "hyperspace" ? smoothstep(Math.min(1,elapsed/RETURN_TIMING.hyperspace)) : phase === "preparing" ? 1 : phase === "approach" ? 1-smoothstep(Math.min(1,elapsed/RETURN_TIMING.approach)) : 0; manualCamera.fov = STATION_HERO_CAMERA_FOV + 6*cruise; manualCamera.position.z = 8 + .5*cruise; manualCamera.lookAt(0,0,0); manualCamera.updateProjectionMatrix(); }
         enginePower.current=MathUtils.damp(enginePower.current,look.engine,6,delta);
       }
       if(document.body.hasAttribute("data-return-poster")) {
@@ -1099,6 +981,7 @@ function FlightShip({
                 : local < 0.92
                   ? "approach"
                   : "settle";
+      group.current.userData.motionState = spacecraftState(flightPhase, atStop && !moving, stopIndex === 0, returning.current.phase);
       document.body.classList.remove(
         "orbit-flight-active",
         "orbit-flight-behind",
@@ -1108,7 +991,11 @@ function FlightShip({
         journey.documentDistance;
       flightScreenVelocity.set(0, 0);
       warp.current = 0;
-      if (returning.current.phase==="idle") enginePower.current=atStop ? 0.55 : 0.85;
+      if (returning.current.phase==="idle") {
+        const progress = navigation ? transit : local;
+        const thrust = atStop ? 0.45 : 0.55 + 0.4 * Math.sin(Math.PI * progress) ** 2;
+        enginePower.current = MathUtils.damp(enginePower.current, thrust, 6, delta);
+      }
       if (trail.current) trail.current.visible = false;
       const destinationIndex = navigation
         ? FLIGHT_SECTION_IDS.indexOf(navigation.sectionId)
@@ -1135,18 +1022,18 @@ function FlightShip({
         arrivalBlend: resting.blend,
         modelScale: cinematicPose.scale,
         levitation: stableStop ? cinematicPose.position.y-path.anchors[stopIndex].position.y : 0,
-        stationUserAngle: stationUserGroup.current?.quaternion.angleTo(identityRotation) ?? 0,
-        stationRenderedScale:stationGroup.current?.scale.x ?? 0,
-        homeStationY: homeLayout.current?.value.station.position.y ?? 0,
-        homeStationScale:homeLayout.current?.value.station.scale ?? 0,
+        stationUserAngle: shipUserGroup.current?.quaternion.angleTo(identityRotation) ?? 0,
+        stationRenderedScale:group.current.scale.x,
+        homeStationY: homeLayout.current?.value.pose.position.y ?? 0,
+        homeStationScale:homeLayout.current?.value.pose.scale ?? 0,
         homeStationPitch:HOME_COMPOSITION.stationPitch,
-        homeMultiplier: homeLayout.current?.value.multiplier ?? 0,
+        homeMultiplier: homeLayout.current?.value.pose.scale ?? 0,
         shipHull: shipHull.current.min.toArray().join()+";"+shipHull.current.max.toArray().join(),
-        stationHull: stationHull.current.min.toArray().join()+";"+stationHull.current.max.toArray().join(),
-        homeShipWidth: homeLayout.current?.value.shipBounds.width ?? 0,
-        homeShipHeight: homeLayout.current?.value.shipBounds.height ?? 0,
-        homeStationWidth: homeLayout.current?.value.stationBounds.width ?? 0,
-        homeStationHeight: homeLayout.current?.value.stationBounds.height ?? 0,
+        stationHull: shipHull.current.min.toArray().join()+";"+shipHull.current.max.toArray().join(),
+        homeShipWidth: homeLayout.current?.value.bounds.width ?? 0,
+        homeShipHeight: homeLayout.current?.value.bounds.height ?? 0,
+        homeStationWidth: homeLayout.current?.value.bounds.width ?? 0,
+        homeStationHeight: homeLayout.current?.value.bounds.height ?? 0,
         progress: coordinate / 5,
         x: group.current.position.x,
         y: group.current.position.y,
@@ -1156,7 +1043,7 @@ function FlightShip({
         ),
         phase: flightPhase,
         destination,
-        stationVisible: departure < 1,
+        stationVisible: stableStop && stopIndex === 0,
         drawCalls: state.gl.info.render.calls,
         triangles: state.gl.info.render.triangles,
         restingAnchor: DESTINATION_STAGES[stopIndex]?.anchor.join(", ") ?? "transit",
@@ -1186,13 +1073,10 @@ function FlightShip({
     };
 
     if (activeFlight?.sectionId === "hero" || (heroBlend < 1 && !activeFlight)) {
-      // ── Hero parking position with idle bob ──
+      // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Hero parking position with idle bob ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
       const bobY = Math.sin(state.clock.elapsedTime * HERO_BOB_SPEED) * HERO_BOB_AMPLITUDE;
-      dockedPosition.set(
-        stationPosition.x + dockOffset.x,
-        stationPosition.y + dockOffset.y + dockedHoverOffset + bobY * 0.35,
-        stationPosition.z + dockOffset.z,
-      );
+      dockedPosition.copy(heroDockPosition);
+      dockedPosition.y += bobY * 0.35;
       freePosition.set(
         HERO_SHIP_POSITION[0] * heroAspectScale + pointer.current.x * -0.06,
         HERO_SHIP_POSITION[1] + bobY + pointer.current.y * -0.04,
@@ -1285,11 +1169,12 @@ function FlightShip({
         manualNeedsHandoff.current = false;
         document.body.classList.remove("orbit-flight-active", "orbit-flight-behind");
       }
+      group.current.userData.motionState = spacecraftState(phase, !activeFlight, heroBlend < .001, returning.current.phase);
       publishShipFlight(frameSnapshot);
       return;
     }
 
-    // ── Section orbit flight or fixed viewport parking ──
+    // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Section orbit flight or fixed viewport parking ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
     const sample = sampleFlight(p, stops.current);
     const camera = state.camera;
     const perspectiveCamera = camera instanceof PerspectiveCamera ? camera : null;
@@ -1477,23 +1362,13 @@ function FlightShip({
       manualHandoff.current = null;
       document.body.classList.remove("orbit-flight-active", "orbit-flight-behind");
     }
+    group.current.userData.motionState = spacecraftState(phase, !activeFlight, heroBlend < .001, returning.current.phase);
     publishShipFlight(frameSnapshot);
   });
 
   return (
     <>
-      <group ref={stationGroup}>
-        <group ref={stationUserGroup}>
-          {stationReady && (
-            <StationErrorBoundary>
-              <Suspense fallback={null}>
-                <StationModel onQualityChange={onStationQualityChange} onBounds={stationMeasured} onHull={canvasSize.width>=1024 ? stationHullMeasured : undefined} />
-              </Suspense>
-            </StationErrorBoundary>
-          )}
-        </group>
-      </group>
-      <group ref={group}>
+      <group ref={group} name="portfolio-spacecraft">
         <group ref={shipUserGroup}>
           <Suspense fallback={null}>
             <ShipModel labels={false} onLoad={modelLoaded} onBounds={modelMeasured} enginePower={enginePower} />
@@ -1519,8 +1394,8 @@ function BackgroundScene({
   const stagingFill = useRef<AmbientLight>(null);
   const stagingRim = useRef<DirectionalLight>(null);
   const originalPoint = useRef<PointLight>(null);
-  const originalKeyColor = useMemo(()=>new Color("#e8a045"),[]);
-  const stagedKeyColor = useMemo(()=>new Color("#fff1dc"),[]);
+  const originalKeyColor = useMemo(()=>new Color("#f1d2ad"),[]);
+  const stagedKeyColor = useMemo(()=>new Color("#ffe1b0"),[]);
   const [bloomEnabled, setBloomEnabled] = useState(false);
   const loaded = useRef(false);
   const warp = useRef(0);
@@ -1568,17 +1443,17 @@ function BackgroundScene({
     // Desktop Home needs a frontal key: the legacy key was behind the camera-facing hull.
     const lightBlend=journey && enabled ? 1 : 0;
     const departureLight=journey ? smoothstep(Math.min(1,coordinate/.3)) : 0;
-    // Reuse the existing return clock and lights; normal chapter lighting is unchanged.
+    // Reuse the existing light rig and return clock; keep warm reflections subtle.
     const returnLight=lightBlend*Number(document.documentElement.style.getPropertyValue("--return-light"));
     if (stagingKey.current) {
       stagingKey.current.position.set(-2+(5+3*departureLight)*lightBlend,3+(2+3*departureLight)*lightBlend,-4+16*lightBlend);
-      stagingKey.current.intensity=2.1+(1.1-.4*departureLight)*lightBlend+.7*returnLight;
+      stagingKey.current.intensity=1.75+(.8+.25*departureLight+.45*Math.sin(Math.min(1,coordinate/5)*Math.PI))*lightBlend+.7*returnLight;
       stagingKey.current.color.lerpColors(originalKeyColor,stagedKeyColor,lightBlend);
     }
-    if (stagingFill.current) stagingFill.current.intensity=.24+(.26+.14*departureLight)*lightBlend+.22*returnLight;
-    if (stagingRim.current) { stagingRim.current.intensity=(1.4+departureLight)*lightBlend+.6*returnLight; stagingRim.current.visible=lightBlend>0; }
+    if (stagingFill.current) stagingFill.current.intensity=.17+(.16+.1*departureLight)*lightBlend+.2*returnLight;
+    if (stagingRim.current) { stagingRim.current.intensity=.5+(.85+.55*departureLight)*lightBlend+.6*returnLight; stagingRim.current.visible=true; }
     if (originalPoint.current) {
-      originalPoint.current.intensity=1.25*(1-lightBlend)+3.2*returnLight;
+      originalPoint.current.intensity=.55*(1-lightBlend)+2.4*returnLight;
       originalPoint.current.position.set(3*(1-returnLight),1.5-3.5*returnLight,-4+8*returnLight);
     }
     if (farStars.current) {
@@ -1593,14 +1468,15 @@ function BackgroundScene({
 
   return (
     <>
-      <ambientLight ref={stagingFill} intensity={0.24} />
-      <directionalLight ref={stagingKey} position={[-2, 3, -4]} intensity={2.1} color="#e8a045" />
-      <pointLight ref={originalPoint} position={[3, 1.5, -4]} intensity={1.25} color="#6cb8ff" distance={14} />
-      <directionalLight ref={stagingRim} position={[4,6,-12]} visible={false} intensity={0} color="#b6d7ee" />
+      <ambientLight ref={stagingFill} intensity={0.17} />
+      <directionalLight ref={stagingKey} position={[-2, 3, -4]} intensity={1.75} color="#f1d2ad" />
+      <pointLight ref={originalPoint} position={[3, 1.5, -4]} intensity={.55} color="#bad1e6" distance={14} />
+      <directionalLight ref={stagingRim} position={[4,6,-12]} visible={false} intensity={0} color="#e5bda0" />
       <Environment resolution={128} background={false}>
-        <Lightformer form="rect" intensity={0.7} color="#fff0d9" position={[0, 4, 1]} scale={[6, 1.4, 1]} />
-        <Lightformer form="rect" intensity={1.15} color="#6cb8ff" position={[4, 1, -3]} scale={[1.2, 4, 1]} />
-        <Lightformer form="rect" intensity={0.9} color="#e8a045" position={[-4, 0, -3]} scale={[1.4, 3, 1]} />
+        <Lightformer form="rect" intensity={1} color="#dde6ee" position={[0, 4, 2]} scale={[6, 2, 1]} />
+        <Lightformer form="rect" intensity={1.1} color="#e5edf5" position={[1.5, 3.5, 6]} scale={[4, 2, 1]} />
+        <Lightformer form="rect" intensity={.85} color="#C45A42" position={[4, 1, -3]} scale={[1.2, 4, 1]} />
+        <Lightformer form="rect" intensity={1.1} color="#FFD58A" position={[-4, 0, -3]} scale={[1.4, 3, 1]} />
       </Environment>
       <group ref={farStars}>
         <Stars radius={34} depth={36} count={480} factor={2.1} saturation={0.18} fade speed={0.04} />
@@ -1611,7 +1487,7 @@ function BackgroundScene({
       <HyperspaceStreaks ready={loaded} warp={warp} />
       <FlightShip ready={loaded} progress={progress} warp={warp} onStationQualityChange={onStationQualityChange} />
       {bloomEnabled && (
-        <EffectComposer>
+        <EffectComposer multisampling={2}>
           <Bloom luminanceThreshold={1} luminanceSmoothing={0.08} intensity={0.8} mipmapBlur />
         </EffectComposer>
       )}

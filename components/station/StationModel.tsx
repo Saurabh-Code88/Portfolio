@@ -1,41 +1,14 @@
 "use client";
 
 import { modelHull } from "@/lib/modelHull";
-import { useGLTF } from "@react-three/drei";
+import { useStealthModel } from "@/components/ship/useStealthModel";
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { Box3, Group, Material, Mesh, Object3D, Quaternion, Texture, Vector3 } from "three";
+import { Box3, Group, Mesh, Object3D, Quaternion, Vector3 } from "three";
 import {
   STATION_DIAMETER,
   STATION_SCALE,
 } from "@/lib/station.config";
-
-function cloneTexturedScene(source: Group) {
-  const clone = source.clone(true);
-  clone.traverse((object) => {
-    if (!(object instanceof Mesh)) return;
-    object.geometry = object.geometry.clone();
-    const cloneMaterial = (material: Material) => {
-      const copy = material.clone() as Material & Record<string, unknown>;
-      for (const [key, value] of Object.entries(copy)) if (value instanceof Texture) copy[key] = value.clone();
-      return copy;
-    };
-    object.material = Array.isArray(object.material) ? object.material.map(cloneMaterial) : cloneMaterial(object.material);
-  });
-  return clone;
-}
-
-function disposeScene(model: Group) {
-  model.traverse((object) => {
-    if (!(object instanceof Mesh)) return;
-    object.geometry.dispose();
-    const materials = Array.isArray(object.material) ? object.material : [object.material];
-    materials.forEach((material) => {
-      for (const value of Object.values(material)) if (value instanceof Texture) value.dispose();
-      material.dispose();
-    });
-  });
-}
 
 export type StationRenderQuality = "normal" | "reduced";
 
@@ -60,15 +33,13 @@ export function StationModel({
   onQualityChange?: (quality: StationRenderQuality) => void;
   onBounds?: (size: readonly [number, number, number]) => void;
 }) {
-  const { scene } = useGLTF("/models/station.glb", true, true);
-  const model = useMemo(() => cloneTexturedScene(scene), [scene]);
+  const model = useStealthModel();
   const group = useRef<Group>(null);
   const frameWindow = useRef({ elapsed: 0, count: 0, lowWindows: 0, recoveryWindows: 0, quality: "normal" as StationRenderQuality, lastQualityChangeAt: Number.NEGATIVE_INFINITY });
   const lowFpsSimulation = useRef({ enabled: false, startedAt: 0 });
   const monitorStartedAt = useRef(0);
   const hasLoggedMount = useRef(false);
   const lifecycleLogTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const deferredDisposals = useRef(new Map<Group, ReturnType<typeof setTimeout>>());
   const diagnosticElapsed = useRef(0);
   const previousSnapshot = useRef<Map<string, { position: number[]; quaternion: number[]; scale: number[]; visible: boolean }> | null>(null);
   const diagnosticWarnings = useRef(new Set<string>());
@@ -118,22 +89,6 @@ export function StationModel({
   useEffect(() => {
     onBounds?.([size.x, size.y, size.z]);
   }, [onBounds, preview, size]);
-
-  useEffect(() => {
-    const disposalTimers = deferredDisposals.current;
-    const existingTimer = disposalTimers.get(model);
-    if (existingTimer) {
-      clearTimeout(existingTimer);
-      disposalTimers.delete(model);
-    }
-    return () => {
-      const timer = setTimeout(() => {
-        disposeScene(model);
-        disposalTimers.delete(model);
-      }, 0);
-      disposalTimers.set(model, timer);
-    };
-  }, [model]);
 
   useEffect(() => {
     normalizedModel.current?.updateWorldMatrix(true, true);
